@@ -1,0 +1,178 @@
+@import url("https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Great+Vibes&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Merienda:wght@300..900&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rajdhani:wght@300;400;500;600;700&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Smooch+Sans:wght@100..900&family=Yuji+Mai&display=swap");
+/* @import url("https://fonts.googleapis.com/css2?family=Ancizar+Sans:ital,wght@0,100..1000;1,100..1000&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Great+Vibes&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&family=Merienda:wght@300..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Rajdhani:wght@300;400;500;600;700&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Smooch+Sans:wght@100..900&family=Space+Grotesk:wght@300..700&family=Yuji+Mai&display=swap"); */
+@import "tailwindcss";
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* --- Reference Tokens (raw values) --- */
+:root {
+  --color-ref-blue-50: #EBF1FC;
+  --color-ref-blue-100: #C2D5F5;
+  --color-ref-blue-200: #A0C0F0;
+  --color-ref-blue-400: #5B8EE0;
+  --color-ref-blue-600: #2D5FC4;
+  --color-ref-blue-800: #1B3A7A;
+  --color-ref-blue-900: #0B1F4A;
+
+  --color-ref-bronze-50: #FDF9F3;
+  --color-ref-bronze-200: #E8CBA3;
+  --color-ref-bronze-400: #D3A068;
+  --color-ref-bronze-600: #A8733C;
+  --color-ref-bronze-800: #6D4620;
+  --color-ref-bronze-900: #422911;
+
+  --color-ref-steel-50: #fdfdfd;
+  --color-ref-steel-200: #B8C4D4;
+  --color-ref-steel-400: #8A9BB4;
+  --color-ref-steel-600: #6E7E94;
+  --color-ref-steel-800: #3A4558;
+  --color-ref-steel-900: #1C1F28;
+
+  --color-ref-black-base: #070503;
+  /* Slightly warmer dark background for bronze */
+  --color-ref-black-surface: #0E0A06;
+  --color-ref-black-card: #14100C;
+}
+
+@theme {
+  --color-bg-base: var(--bg-main);
+  --color-bg-surface: var(--color-bg-surface-dyn);
+  --color-bg-card: var(--bg-card);
+  --color-bg-card-hover: var(--bg-card-hover);
+  --color-bg-overlay: var(--color-ref-bronze-900);
+
+  /* Primary Brand mapped to Bronze */
+  --color-brand-primary: var(--color-ref-bronze-400);
+  --color-brand-primary-hover: var(--color-ref-bronze-200);
+  --color-brand-muted: var(--color-ref-bronze-800);
+  --color-brand-subtle: var(--color-ref-bronze-900);
+
+  /* Accent mapped to Blue (for contrasting highlights if needed) */
+  --color-accent-primary: var(--color-ref-blue-400);
+  --color-accent-muted: var(--color-ref-blue-600);
+  --color-accent-subtle: var(--color-ref-blue-900);
+
+  --color-text-primary: var(--text-main);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-accent: var(--color-ref-blue-400);
+  --color-text-brand: var(--color-ref-bronze-400);
+
+  --color-border-default: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-brand: var(--color-ref-bronze-600);
+  --color-border-accent: var(--color-ref-blue-400);
+}
+
+:root {
+  background-color: var(--color-bg-base);
+  --bg-main: var(--color-ref-black-base);
+  --color-bg-surface-dyn: var(--color-ref-black-surface);
+  --bg-card: var(--color-ref-black-card);
+  --bg-card-hover: #232736;
+
+  --text-main: var(--color-ref-steel-50);
+  --text-secondary: var(--color-ref-steel-200);
+  --text-muted: var(--color-ref-steel-600);
+
+  --border: var(--color-ref-steel-800);
+  --border-subtle: #232736;
+  --grid-line: var(--border);
+  /* Default fallback for dark mode */
+
+  --header-height: 80px;
+}
+
+/* Light Theme Variables */
+:root[data-theme="light"],
+.light-theme {
+  background-color: var(--bg-main);
+  --bg-main: #F8FAFC;
+  /* premium slate-50 background */
+  --color-bg-surface-dyn: #F1F5F9;
+  --bg-card: #FFFFFF;
+  /* pure white card surface */
+  --bg-card-hover: #F8FAFC;
+  --gold-primary: #D4AF37;
+  /* main accent */
+  --gold-soft: #B8860B;
+  /* slightly darker gold for light mode */
+  --text-main: #000000;
+  /* pure black for primary text */
+  --text-secondary: #000000;
+  /* pure black for secondary text */
+  --text-muted: #475569;
+  --border: rgba(15, 23, 42, 0.08);
+  /* highly subtle border for an elegant light theme */
+  --border-subtle: rgba(15, 23, 42, 0.04);
+  --grid-line: rgba(15, 23, 42, 0.06);
+  /* very faint, elegant silver lines for the hero grid */
+}
+
+/* Hide the dark background video completely in light mode so the white theme is perfectly clean and text pops */
+:root[data-theme="light"] .theme-bg-image,
+.light-theme .theme-bg-image {
+  display: none !important;
+}
+
+/* Add a line below every section */
+main>* {
+  border-bottom: 1px solid var(--border);
+}
+
+main>*:last-child {
+  border-bottom: none;
+}
+
+/* Premium Light Mode Shadows */
+:root[data-theme="light"] .shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.08) !important;
+}
+
+:root[data-theme="light"] .shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.01) !important;
+}
+
+:root[data-theme="light"] .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.05), 0 4px 6px -4px rgba(15, 23, 42, 0.02) !important;
+}
+
+/* Theme Image Adjustments */
+.theme-bg-image {
+  opacity: 0.15;
+  mix-blend-mode: screen;
+}
+
+:root[data-theme="light"] .theme-bg-image {
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  filter: grayscale(100%) contrast(1.1);
+}
+
+.theme-core-visual {
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 45px rgba(212, 175, 55, 0.45));
+}
+
+:root[data-theme="light"] .theme-core-visual {
+  mix-blend-mode: multiply;
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.1));
+}
+
+/* For Chrome, Safari, Edge, and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* For Firefox */
+.no-scrollbar {
+  scrollbar-width: none;
+  /* Optional: Ensure it remains scrollable on touch devices */
+  -ms-overflow-style: none; 
+}
