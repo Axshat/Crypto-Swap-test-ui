@@ -60,8 +60,10 @@ export default function Toggle({ enabled, onToggle }) {
       <button
         type="button"
         onClick={() => onToggle(!enabled)}
-        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-300 cursor-pointer ${
-          enabled ? "bg-gradient-to-r from-[#FFE596] via-[#C8952E] to-[#8C6212]" : "bg-[#2A1D06]"
+        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-300 cursor-pointer border ${
+          enabled
+            ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] border-[#42d6ac]/60 shadow-[0_0_12px_rgba(66,214,172,0.35)]"
+            : "bg-[#0a1d1f] border-[#42d6ac]/25"
         }`}
       >
         <span

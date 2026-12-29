@@ -604,6 +604,8 @@ main.swap-home > .swap-hero-layout {
   }
 
   .swap-widget-panel {
+    display: flex;
+    flex-direction: column;
     padding: 28px 22px 24px !important;
     min-height: 100dvh;
     border: none !important;
@@ -619,6 +621,7 @@ main.swap-home > .swap-hero-layout {
   .swap-card-body {
     position: relative;
     z-index: 10;
+    margin: auto 0;
     padding: 18px;
     border: 1.5px solid rgba(66, 214, 172, 0.48);
     border-radius: 22px;

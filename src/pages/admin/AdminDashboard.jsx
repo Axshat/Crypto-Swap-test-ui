@@ -588,15 +588,15 @@ export default function AdminDashboard() {
       {fullPageLoader && <FullPageLoader />}
 
       <div
-        className={`relative min-h-screen w-full transition-colors duration-300 ${theme === "dark" ? "bg-[#020617] text-white" : "bg-slate-50 text-slate-900"}`}
+        className={`relative min-h-screen w-full transition-colors duration-300 ${theme === "dark" ? "bg-[#050d0e] text-[#e6f4f0]" : "bg-slate-50 text-slate-900"}`}
       >
         {/* 🌌 IMMERSIVE GLOBAL BACKGROUND GLOWS */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
           <div
-            className={`absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] blur-[150px] rounded-full transition-all duration-300 ${theme === "dark" ? "bg-brand-primary/[0.03]" : "bg-brand-primary/[0.01]"}`}
+            className={`absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] blur-[150px] rounded-full transition-all duration-300 ${theme === "dark" ? "bg-[#42d6ac]/[0.06]" : "bg-[#42d6ac]/[0.03]"}`}
           />
           <div
-            className={`absolute bottom-[20%] right-[-10%] w-[60vw] h-[60vw] blur-[180px] rounded-full transition-all duration-300 ${theme === "dark" ? "bg-brand-primary/[0.03]" : "bg-brand-primary/[0.01]"}`}
+            className={`absolute bottom-[20%] right-[-10%] w-[60vw] h-[60vw] blur-[180px] rounded-full transition-all duration-300 ${theme === "dark" ? "bg-[#1f9d7a]/[0.06]" : "bg-[#1f9d7a]/[0.02]"}`}
           />
         </div>
 
@@ -610,22 +610,22 @@ export default function AdminDashboard() {
           <div className="max-w-7xl mx-auto w-full">
             {/* HEADER SECTION */}
             <div
-              className={`flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12 border-b pb-8 transition-colors duration-300 ${theme === "dark" ? "border-white/5" : "border-slate-200"}`}
+              className={`flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12 border-b pb-8 transition-colors duration-300 ${theme === "dark" ? "border-[#42d6ac]/15" : "border-slate-200"}`}
             >
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2 h-2 rounded-full bg-brand-primary animate-pulse" />
-                  <span className="text-xs uppercase tracking-[0.25em] text-brand-primary font-bold">
-                    Admin Panel
+                  <span className="w-2 h-2 rounded-full bg-[#42d6ac] animate-pulse shadow-[0_0_8px_#42d6ac]" />
+                  <span className="text-xs uppercase tracking-[0.25em] text-[#42d6ac] font-bold">
+                    Kryvex Admin
                   </span>
                 </div>
                 <h1
-                  className={`text-4xl font-black transition-colors ${theme === "dark" ? "bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent" : "text-slate-900"}`}
+                  className={`text-4xl font-black transition-colors ${theme === "dark" ? "bg-gradient-to-r from-[#e6f4f0] via-[#a4f4dd] to-[#42d6ac] bg-clip-text text-transparent" : "text-slate-900"}`}
                 >
                   DeFi Control Center
                 </h1>
                 <p
-                  className={`text-sm mt-1 transition-colors ${theme === "dark" ? "text-slate-400" : "text-slate-600"}`}
+                  className={`text-sm mt-1 transition-colors ${theme === "dark" ? "text-[#86b8ac]" : "text-slate-600"}`}
                 >
                   Configure active markets, adjust oracle prices, and audit
                   protocol swap logs.
@@ -633,15 +633,15 @@ export default function AdminDashboard() {
               </div>
 
               <div
-                className={`lg:hidden flex flex-wrap items-center gap-3 border rounded-2xl p-1.5 backdrop-blur-md transition-colors ${theme === "dark" ? "bg-[#0b0f19]/80 border-white/10" : "bg-white border-slate-200 shadow-sm"}`}
+                className={`lg:hidden flex flex-wrap items-center gap-3 border rounded-2xl p-1.5 backdrop-blur-md transition-colors ${theme === "dark" ? "bg-[#081516]/85 border-[#42d6ac]/25" : "bg-white border-slate-200 shadow-sm"}`}
               >
                 <div className="grid grid-cols-2 gap-1.5 flex-1 flex">
                   <button
                     onClick={() => setActiveTab("tokens")}
                     className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeTab === "tokens"
-                        ? "bg-gradient-to-r from-brand-primary to-brand-primary text-black shadow-lg"
+                        ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] text-[#041210] shadow-[0_0_15px_rgba(66,214,172,0.3)]"
                         : theme === "dark"
-                          ? "text-slate-400 hover:text-white"
+                          ? "text-[#86b8ac] hover:text-[#e6f4f0]"
                           : "text-slate-600 hover:text-slate-900"
                       }`}
                   >
@@ -650,9 +650,9 @@ export default function AdminDashboard() {
                   <button
                     onClick={() => setActiveTab("transactions")}
                     className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeTab === "transactions"
-                        ? "bg-gradient-to-r from-brand-primary to-brand-primary-hover text-white shadow-lg"
+                        ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] text-[#041210] shadow-[0_0_15px_rgba(66,214,172,0.3)]"
                         : theme === "dark"
-                          ? "text-slate-400 hover:text-white"
+                          ? "text-[#86b8ac] hover:text-[#e6f4f0]"
                           : "text-slate-600 hover:text-slate-900"
                       }`}
                   >

@@ -67,22 +67,22 @@ const RescueTokenAndOwnership = ({
   };
 
   return (
-    <div className="w-full max-w-md lg:max-w-7xl mx-auto mb-8 p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-[32px] border border-[#7C5A14]/40 bg-[#050401]/90 backdrop-blur-xl shadow-[0_0_35px_rgba(200,149,46,0.12)] transition-all duration-300">
+    <div className="w-full max-w-md lg:max-w-7xl mx-auto mb-8 p-4 sm:p-6 lg:p-8 rounded-2xl sm:rounded-[32px] border border-[#42d6ac]/30 bg-[#081516]/75 backdrop-blur-xl shadow-[0_20px_55px_rgba(0,0,0,0.45),0_0_28px_rgba(66,214,172,0.12)] transition-all duration-300">
       
       {/* Container Layout: Mobile (Vertical Stack) -> Desktop (Horizontal Split) */}
       <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-stretch">
         
         {/* Navigation Section */}
         {/* Mobile: Horizontal Tab Bar | Desktop: Vertical Control Panel */}
-        <div className="w-full lg:w-1/3 p-1.5 sm:p-2 lg:p-3 rounded-xl sm:rounded-3xl border border-[#7C5A14]/40 bg-[#0A0600]/90 text-[#FFF5DC] backdrop-blur-md flex flex-col justify-between">
+        <div className="w-full lg:w-1/3 p-1.5 sm:p-2 lg:p-3 rounded-xl sm:rounded-3xl border border-[#42d6ac]/25 bg-[#061112]/90 text-[#e6f4f0] backdrop-blur-md flex flex-col justify-between">
           <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => handleTabChange("rescueEth")}
-              className={`w-full py-3 px-3 rounded-lg sm:rounded-2xl font-black uppercase tracking-wider text-[10px] sm:text-[11px] lg:text-xs transition-all duration-200 text-center lg:text-left ${
+              className={`w-full py-3 px-3 rounded-lg sm:rounded-2xl font-black uppercase tracking-wider text-[10px] sm:text-[11px] lg:text-xs transition-all duration-200 text-center lg:text-left cursor-pointer ${
                 tab === "rescueEth"
-                  ? "bg-gradient-to-r lg:bg-gradient-to-b from-[#FFE596] via-[#C8952E] to-[#8C6212] text-black shadow-[0_0_18px_rgba(200,149,46,0.5)]"
-                  : "bg-transparent text-[#D4B36A] hover:text-[#FFF5DC] hover:bg-[#7C5A14]/10"
+                  ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] text-[#041210] shadow-[0_0_18px_rgba(66,214,172,0.35)]"
+                  : "bg-transparent text-[#86b8ac] hover:text-[#e6f4f0] hover:bg-[#42d6ac]/10"
               }`}
             >
               Rescue ETH
@@ -91,10 +91,10 @@ const RescueTokenAndOwnership = ({
             <button
               type="button"
               onClick={() => handleTabChange("rescueTokens")}
-              className={`w-full py-3 px-3 rounded-lg sm:rounded-2xl font-black uppercase tracking-wider text-[10px] sm:text-[11px] lg:text-xs transition-all duration-200 text-center lg:text-left ${
+              className={`w-full py-3 px-3 rounded-lg sm:rounded-2xl font-black uppercase tracking-wider text-[10px] sm:text-[11px] lg:text-xs transition-all duration-200 text-center lg:text-left cursor-pointer ${
                 tab === "rescueTokens"
-                  ? "bg-gradient-to-r lg:bg-gradient-to-b from-[#FFE596] via-[#C8952E] to-[#8C6212] text-black shadow-[0_0_18px_rgba(200,149,46,0.5)]"
-                  : "bg-transparent text-[#D4B36A] hover:text-[#FFF5DC] hover:bg-[#7C5A14]/10"
+                  ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] text-[#041210] shadow-[0_0_18px_rgba(66,214,172,0.35)]"
+                  : "bg-transparent text-[#86b8ac] hover:text-[#e6f4f0] hover:bg-[#42d6ac]/10"
               }`}
             >
               Rescue Tokens
@@ -103,10 +103,10 @@ const RescueTokenAndOwnership = ({
             <button
               type="button"
               onClick={() => handleTabChange("transfer")}
-              className={`w-full py-3 px-3 rounded-lg sm:rounded-2xl font-black uppercase tracking-wider text-[10px] sm:text-[11px] lg:text-xs transition-all duration-200 text-center lg:text-left ${
+              className={`w-full py-3 px-3 rounded-lg sm:rounded-2xl font-black uppercase tracking-wider text-[10px] sm:text-[11px] lg:text-xs transition-all duration-200 text-center lg:text-left cursor-pointer ${
                 tab === "transfer"
-                  ? "bg-gradient-to-r lg:bg-gradient-to-b from-[#FFE596] via-[#C8952E] to-[#8C6212] text-black shadow-[0_0_18px_rgba(200,149,46,0.5)]"
-                  : "bg-transparent text-[#D4B36A] hover:text-[#FFF5DC] hover:bg-[#7C5A14]/10"
+                  ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] text-[#041210] shadow-[0_0_18px_rgba(66,214,172,0.35)]"
+                  : "bg-transparent text-[#86b8ac] hover:text-[#e6f4f0] hover:bg-[#42d6ac]/10"
               }`}
             >
               Transfer Ownership
@@ -114,17 +114,17 @@ const RescueTokenAndOwnership = ({
           </div>
           
           {/* Desktop-only Context Tag */}
-          <div className="hidden lg:block p-3 mt-4 rounded-xl border border-[#7C5A14]/20 bg-[#050401]/50 text-[11px] text-[#D4B36A]/70">
+          <div className="hidden lg:block p-3 mt-4 rounded-xl border border-[#42d6ac]/15 bg-[#050d0e]/70 text-[11px] text-[#86b8ac]/80">
             Select an action mode to execute administrative smart contract calls.
           </div>
         </div>
 
         {/* Dynamic Form Area */}
         {/* Mobile: Full Width Card | Desktop: Takes remaining 2/3 width */}
-        <div className="w-full lg:w-2/3 p-4 sm:p-6 lg:p-8 space-y-4 lg:space-y-6 rounded-xl sm:rounded-3xl border border-[#7C5A14]/40 bg-[#0A0600]/90 text-[#FFF5DC] backdrop-blur-md shadow-[inset_0_2px_8px_rgba(0,0,0,0.8)] flex flex-col justify-between">
+        <div className="w-full lg:w-2/3 p-4 sm:p-6 lg:p-8 space-y-4 lg:space-y-6 rounded-xl sm:rounded-3xl border border-[#42d6ac]/25 bg-[#061112]/90 text-[#e6f4f0] backdrop-blur-md shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] flex flex-col justify-between">
           
           <div className="space-y-4 lg:space-y-5">
-            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#D4B36A] pb-2 border-b border-[#7C5A14]/30">
+            <h3 className="text-xs sm:text-sm font-bold uppercase tracking-widest text-[#42d6ac] pb-2 border-b border-[#42d6ac]/20">
               {tab === "rescueEth" && "ETH Rescue Configuration"}
               {tab === "rescueTokens" && "Token Rescue Configuration"}
               {tab === "transfer" && "Transfer Contract Ownership"}
@@ -159,7 +159,7 @@ const RescueTokenAndOwnership = ({
           <button
             type="button"
             onClick={handleOnClick}
-            className="w-full py-3.5 mt-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#FFE596] via-[#C8952E] to-[#8C6212] hover:brightness-110 active:scale-[0.99] text-black font-black uppercase tracking-widest text-[11px] lg:text-xs shadow-[0_0_20px_rgba(200,149,46,0.4)] transition-all duration-200 disabled:opacity-50"
+            className="w-full py-3.5 mt-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] hover:brightness-110 active:scale-[0.99] text-[#041210] font-black uppercase tracking-widest text-[11px] lg:text-xs shadow-[0_0_20px_rgba(66,214,172,0.35)] transition-all duration-200 disabled:opacity-50 cursor-pointer"
           >
             Submit Transaction
           </button>
