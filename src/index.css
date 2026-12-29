@@ -596,7 +596,7 @@ main.swap-home > .swap-hero-layout {
   }
 
   .swap-widget-shell {
-    max-width: 440px !important;
+    max-width: 500px !important;
     padding: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
@@ -612,14 +612,18 @@ main.swap-home > .swap-hero-layout {
   }
 
   .swap-card-body {
-    padding: 14px;
-    border: 1px solid rgba(88, 157, 145, 0.22);
-    border-radius: 20px;
+    padding: 18px;
+    border: 1.5px solid rgba(66, 214, 172, 0.48);
+    border-radius: 22px;
     background: rgba(8, 21, 22, 0.92);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    box-shadow:
+      0 20px 55px rgba(0, 0, 0, 0.65),
+      0 0 28px rgba(66, 214, 172, 0.18),
+      inset 0 1px 0 rgba(164, 244, 221, 0.14);
   }
 
   .swap-mobile-heading {
+    position: relative;
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
@@ -627,6 +631,8 @@ main.swap-home > .swap-hero-layout {
   }
 
   .swap-mobile-brand {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -643,31 +649,38 @@ main.swap-home > .swap-hero-layout {
   }
 
   .swap-mobile-wallet {
+    position: relative;
+    z-index: 1;
     padding: 6px 11px;
     font-size: 11px;
   }
 
   .swap-mobile-art {
-    width: 100%;
-    height: clamp(132px, 44vw, 188px);
-    grid-column: 1 / -1;
-    margin: 4px 0 -16px;
-    border-radius: 14px;
+    position: absolute;
+    top: -16px;
+    left: -16px;
+    right: -16px;
+    width: calc(100% + 32px);
+    height: clamp(190px, 56vw, 250px);
     object-fit: cover;
-    object-position: center 48%;
+    object-position: center 35%;
     mix-blend-mode: screen;
-    -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+    opacity: 0.9;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
     pointer-events: none;
+    z-index: 0;
   }
 
   .swap-mobile-title {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     grid-column: 1 / -1;
     gap: 8px;
-    margin: 0 2px 14px;
+    margin: clamp(82px, 26vw, 118px) 2px 14px;
   }
 
   .swap-mobile-eyebrow {
@@ -704,34 +717,34 @@ main.swap-home > .swap-hero-layout {
   }
 
   .swap-inputs {
-    gap: 8px !important;
+    gap: 10px !important;
   }
 
   .swap-field {
-    padding: 12px 14px !important;
-    border-radius: 14px !important;
+    padding: 16px 18px !important;
+    border-radius: 16px !important;
   }
 
   .swap-field label {
-    font-size: 12px !important;
+    font-size: 13px !important;
   }
 
   .swap-field > div:first-child > span {
-    max-width: 150px;
-    font-size: 11px !important;
+    max-width: 170px;
+    font-size: 12px !important;
   }
 
   .swap-field .h-10 {
-    height: 40px;
+    height: 44px;
   }
 
   .swap-amount-input {
-    font-size: clamp(24px, 7vw, 30px) !important;
+    font-size: clamp(26px, 7.5vw, 34px) !important;
   }
 
   .swap-token-button {
-    gap: 6px !important;
-    padding: 6px 10px !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
   }
 
   .swap-token-icon {
