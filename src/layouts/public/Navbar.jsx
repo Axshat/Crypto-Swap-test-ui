@@ -32,9 +32,9 @@ export default function Navbar() {
       <div className="site-navbar-inner max-w-7xl mx-auto px-4 sm:px-6 md:px-8 h-20 flex items-center justify-between">
         {/* LOGO */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <span className="brand-logo-frame group-hover:scale-105 transition-transform duration-300">
-            <img className="brand-logo" src="/brand/logo.png" alt="" />
-          </span>
+          {/* <span className="brand-logo-frame group-hover:scale-105 transition-transform duration-300"> */}
+            <img className="brand-logo h-15 w-15" src="/brand/logo.png" alt="" />
+          {/* </span> */}
           <span className="brand-wordmark">KRYVEX</span>
         </Link>
 
