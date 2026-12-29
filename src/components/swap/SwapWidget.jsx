@@ -309,7 +309,10 @@ export default function SwapWidget() {
 
   return (
     <div className="swap-widget-shell relative w-full max-w-[360px] xs:max-w-[400px] sm:max-w-[460px] md:max-w-[480px] mx-auto rounded-[28px] sm:rounded-[36px] p-[2px] bg-gradient-to-b from-[#FFE596] via-[#C8952E] to-[#604207] shadow-[0_0_35px_rgba(200,149,46,0.2)] sm:shadow-[0_0_50px_rgba(200,149,46,0.25)]">
-      <div className="swap-widget-panel bg-gradient-to-b from-[#8C6212] via-[#2F1E02] to-[#0A0600] rounded-[26px] sm:rounded-[34px] w-full h-full p-4 sm:p-6 shadow-inner">
+      <div
+        className="swap-widget-panel bg-gradient-to-b from-[#8C6212] via-[#2F1E02] to-[#0A0600] bg-cover bg-center bg-no-repeat rounded-[26px] sm:rounded-[34px] w-full h-full p-4 sm:p-6 shadow-inner"
+        style={{ backgroundImage: "url('/mobile/kryvex-bg.png')" }}
+      >
         <div className="swap-mobile-heading">
           <div className="swap-mobile-brand">
             <span className="swap-mobile-logo-frame">
@@ -328,11 +331,6 @@ export default function SwapWidget() {
               ? `${address.substring(0, 5)}...${address.substring(address.length - 4)}`
               : "Connect Wallet"}
           </button>
-          <img
-            className="swap-mobile-art"
-            src="/mobile/HeroCardBorder.png"
-            alt=""
-          />
           <div className="swap-mobile-title">
             <div>
               <span className="swap-mobile-eyebrow">BFT / USDT</span>

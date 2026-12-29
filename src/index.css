@@ -605,9 +605,14 @@ main.swap-home > .swap-hero-layout {
 
   .swap-widget-panel {
     padding: 28px 22px 24px !important;
+    min-height: 100dvh;
     border: none !important;
     border-radius: 0 !important;
-    background: transparent !important;
+    background-color: transparent !important;
+    background-image: url('/mobile/kryvex-bg.png') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
     box-shadow: none !important;
   }
 
@@ -617,7 +622,8 @@ main.swap-home > .swap-hero-layout {
     padding: 18px;
     border: 1.5px solid rgba(66, 214, 172, 0.48);
     border-radius: 22px;
-    background: rgba(8, 21, 22, 0.96);
+    background: rgba(8, 21, 22, 0.72);
+    backdrop-filter: blur(8px);
     box-shadow:
       0 20px 55px rgba(0, 0, 0, 0.65),
       0 0 28px rgba(66, 214, 172, 0.18),
