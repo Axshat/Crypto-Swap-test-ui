@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRYVEX — Crypto Swap</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            kryvex: {
+              blue: '#025d94',
+              blueHover: '#034f7d',
+              cyan: '#00b4ff',
+              navy: '#060d1f',
+              surface: '#0c162e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth custom gradients for Light and Dark modes */
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .app-bg-light {
+      background:
+        radial-gradient(circle at 18% 82%, rgba(210, 224, 255, 0.72) 0%, rgba(255, 255, 255, 0) 55%),
+        radial-gradient(circle at 86% 88%, rgba(220, 214, 255, 0.72) 0%, rgba(255, 255, 255, 0) 58%),
+        linear-gradient(180deg, #ffffff 0%, #f7f9fe 48%, #e4eafe 100%);
+    }
+
+    .dark .app-bg-light {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(0, 140, 255, 0.16) 0%, rgba(6, 13, 31, 0) 48%),
+        radial-gradient(circle at 82% 80%, rgba(0, 212, 255, 0.12) 0%, rgba(6, 13, 31, 0) 52%),
+        linear-gradient(180deg, #040914 0%, #071024 55%, #091730 100%);
+    }
+
+    /* Hide number input spinners */
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type='number'] {
+      -moz-appearance: textfield;
+    }
+
+    /* Smooth rotation for swap arrows */
+    .swap-icon-rotate {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .rotated {
+      transform: rotate(180deg);
+    }
+
+    /* Subtle fade/slide animations */
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-modal {
+      animation: modalIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -14px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+    .animate-toast {
+      animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+    .animate-spin-fast {
+      animation: spin 0.75s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-slate-950/95 sm:p-4 transition-colors duration-300">
+  <!-- Mobile / Centered App Shell (~420px max-width on desktop, full width on mobile) -->
+  <div
+    id="app-shell"
+    class="app-bg-light relative w-full sm:max-w-[420px] min-h-screen sm:min-h-[820px] sm:rounded-[30px] sm:border sm:border-slate-200/80 dark:sm:border-cyan-500/20 sm:shadow-[0_24px_70px_rgba(0,0,0,0.45)] flex flex-col overflow-hidden transition-all duration-300"
+  >
+    <!-- Top Navigation Bar -->
+    <header
+      class="w-full px-5 pt-4 pb-3.5 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-[#071024]/75 backdrop-blur-md z-20"
+    >
+      <!-- Left: Logo Badge + KRYVEX Brand Name -->
+      <div class="flex items-center gap-2.5 select-none">
+        <div
+          class="w-9 h-9 rounded-full flex items-center justify-center bg-white dark:bg-[#060f24] border border-slate-200/90 dark:border-cyan-400/40 shadow-sm overflow-hidden"
+        >
+          <!-- Stylized Metallic Blue 'K' Orbital SVG Emblem -->
+          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="KRYVEX Logo">
+            <defs>
+              <linearGradient id="kvxMetal" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0b3b66" />
+                <stop offset="50%" stop-color="#0ea5e9" />
+                <stop offset="100%" stop-color="#025d94" />
+              </linearGradient>
+              <linearGradient id="kvxOrbit" x1="6" y1="42" x2="58" y2="18" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0284c7" />
+                <stop offset="50%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#0ea5e9" />
+              </linearGradient>
+            </defs>
+            <!-- Outer ring segments -->
+            <path d="M12 22 A23 23 0 0 1 48 14" stroke="url(#kvxOrbit)" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M52 40 A23 23 0 0 1 16 50" stroke="url(#kvxOrbit)" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Orbital swoosh -->
+            <ellipse
+              cx="32"
+              cy="32"
+              rx="25"
+              ry="10"
+              transform="rotate(-32 32 32)"
+              stroke="url(#kvxOrbit)"
+              stroke-width="2.4"
+              stroke-opacity="0.85"
+            />
+            <!-- Stylized K -->
+            <path d="M19 16L27 16V29L40 16H49L35 30L49 48H40L30 34L27 37V48H19V16Z" fill="url(#kvxMetal)" />
+            <!-- Orbital node dot -->
+            <circle cx="48" cy="24" r="3.4" fill="#38bdf8" />
+          </svg>
+        </div>
+        <span class="font-bold text-[15px] tracking-[0.06em] text-slate-900 dark:text-slate-50 uppercase">
+          KRYVEX
+        </span>
+      </div>
+
+      <!-- Right: Theme Toggle + Wallet Pill -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle Button -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          class="w-9 h-9 rounded-full flex items-center justify-center border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900/90 text-slate-700 dark:text-cyan-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-xs active:scale-95"
+        >
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"
+            />
+          </svg>
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="w-[17px] h-[17px] hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <!-- Wallet Address Pill -->
+        <button
+          id="wallet-btn"
+          type="button"
+          class="h-9 px-3 rounded-full flex items-center gap-2 border border-sky-200/90 dark:border-cyan-500/30 bg-[#dbe9fb]/80 dark:bg-cyan-950/50 hover:bg-[#cfe1fa] dark:hover:bg-cyan-900/60 transition-all active:scale-95"
+        >
+          <span class="w-2 h-2 rounded-full bg-sky-500 dark:bg-cyan-400 shadow-[0_0_8px_rgba(14,165,233,0.8)]"></span>
+          <span
+            id="wallet-address-label"
+            class="font-mono text-[12px] font-medium text-slate-700 dark:text-cyan-100"
+          >
+            0x71C...9A4E
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-4 pt-6 pb-8 flex flex-col">
+      <!-- Swap Card -->
+      <section
+        class="relative w-full rounded-[24px] bg-white/85 dark:bg-[#0c162e]/85 backdrop-blur-xl border border-[#dbe3ee] dark:border-slate-700/70 shadow-[0_12px_36px_rgba(15,23,42,0.06)] dark:shadow-[0_16px_44px_rgba(0,0,0,0.4)] p-4 sm:p-5 transition-colors duration-300"
+      >
+        <!-- Card Header Row -->
+        <div class="flex items-center justify-between mb-4 px-0.5 relative">
+          <h1 class="text-[20px] font-bold tracking-tight text-slate-900 dark:text-white">
+            Swap
+          </h1>
+
+          <!-- Slippage Pill Button -->
+          <button
+            id="slippage-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-[#d6e0ec] dark:border-slate-700 bg-slate-50/90 dark:bg-slate-800/80 hover:bg-slate-100 dark:hover:bg-slate-700/80 text-slate-600 dark:text-slate-300 font-mono text-[11.5px] font-medium transition-all active:scale-95"
+          >
+            <span id="slippage-display">0.5%</span>
+            <!-- Sliders Icon -->
+            <svg class="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <circle cx="9" cy="6" r="2" fill="currentColor" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <circle cx="15" cy="12" r="2" fill="currentColor" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+              <circle cx="11" cy="18" r="2" fill="currentColor" />
+            </svg>
+          </button>
+
+          <!-- Slippage Popover -->
+          <div
+            id="slippage-popover"
+            class="hidden absolute right-0 top-9 w-64 rounded-2xl bg-white dark:bg-[#0f1c38] border border-slate-200 dark:border-slate-700 shadow-xl p-3.5 z-30 animate-modal"
+          >
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-xs font-semibold text-slate-800 dark:text-slate-100">Slippage Tolerance</span>
+              <button
+                id="close-slippage"
+                type="button"
+                class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs"
+              >
+                ✕
+              </button>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5">
+              <button
+                data-slippage="0.1"
+                class="slippage-opt py-1.5 rounded-xl text-xs font-mono font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                0.1%
+              </button>
+              <button
+                data-slippage="0.5"
+                class="slippage-opt py-1.5 rounded-xl text-xs font-mono font-medium border border-sky-500 bg-sky-50 dark:bg-cyan-500/20 text-sky-700 dark:text-cyan-300 transition-colors"
+              >
+                0.5%
+              </button>
+              <button
+                data-slippage="1.0"
+                class="slippage-opt py-1.5 rounded-xl text-xs font-mono font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                1.0%
+              </button>
+              <input
+                id="custom-slippage"
+                type="number"
+                step="0.1"
+                min="0.05"
+                max="50"
+                placeholder="%"
+                class="w-full px-2 py-1.5 rounded-xl text-xs font-mono text-center border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:border-sky-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Swap Boxes Wrapper -->
+        <div class="relative flex flex-col gap-2.5">
+          <!-- "You pay" Box -->
+          <div
+            class="rounded-[18px] bg-[#f3f6fb] dark:bg-[#111f3d] border border-[#d7e1ee] dark:border-slate-700/80 px-4 py-3.5 transition-colors focus-within:border-sky-400 dark:focus-within:border-cyan-500/70"
+          >
+            <!-- Top Row -->
+            <div class="flex items-center justify-between text-[12px] mb-2">
+              <span class="font-medium text-slate-700 dark:text-slate-300">You pay</span>
+              <button
+                id="pay-balance-btn"
+                type="button"
+                title="Click to use maximum balance"
+                class="font-mono text-[11.5px] text-slate-500 dark:text-slate-400 hover:text-sky-700 dark:hover:text-cyan-300 transition-colors cursor-pointer"
+              >
+                Bal: <span id="pay-balance-text">4.8200 ETH</span>
+              </button>
+            </div>
+
+            <!-- Middle Row: Input + Token Selector -->
+            <div class="flex items-center justify-between gap-3">
+              <input
+                id="pay-input"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                value="1.25"
+                placeholder="0.0"
+                class="w-full bg-transparent text-[26px] font-bold font-mono tracking-tight text-slate-900 dark:text-white focus:outline-none"
+              />
+              <button
+                id="pay-token-btn"
+                type="button"
+                class="shrink-0 inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-[#d5dfe9] dark:border-slate-600 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-95"
+              >
+                <span
+                  id="pay-token-icon"
+                  class="w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] font-bold bg-[#025d94]"
+                >
+                  E
+                </span>
+                <span id="pay-token-symbol" class="text-[14px] font-bold text-slate-900 dark:text-white">
+                  ETH
+                </span>
+              </button>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="flex items-center justify-between mt-2">
+              <span id="pay-usd" class="font-mono text-[12px] text-slate-500 dark:text-slate-400">
+                ~$4,352.74
+              </span>
+            </div>
+          </div>
+
+          <!-- Swap Direction Button (Overlapping Center) -->
+          <button
+            id="swap-direction-btn"
+            type="button"
+            aria-label="Swap tokens"
+            class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white dark:bg-[#0c162e] border border-[#d5e0ec] dark:border-slate-600 shadow-[0_4px_12px_rgba(15,23,42,0.08)] flex items-center justify-center text-[#0277a8] dark:text-cyan-400 hover:bg-sky-50 dark:hover:bg-slate-800 hover:border-sky-300 transition-all active:scale-90"
+          >
+            <svg
+              id="swap-arrows-icon"
+              class="w-4 h-4 swap-icon-rotate"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 16V4M7 4L3 8M7 4l4 4" />
+              <path d="M17 8v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+          </button>
+
+          <!-- "You receive" Box -->
+          <div
+            class="rounded-[18px] bg-[#f3f6fb] dark:bg-[#111f3d] border border-[#d7e1ee] dark:border-slate-700/80 px-4 py-3.5 transition-colors focus-within:border-sky-400 dark:focus-within:border-cyan-500/70"
+          >
+            <!-- Top Row -->
+            <div class="flex items-center justify-between text-[12px] mb-2">
+              <span class="font-medium text-slate-700 dark:text-slate-300">You receive</span>
+              <span class="font-mono text-[11.5px] text-slate-500 dark:text-slate-400">
+                Bal: <span id="receive-balance-text">1,240.50 USDC</span>
+              </span>
+            </div>
+
+            <!-- Middle Row: Output/Input + Token Selector -->
+            <div class="flex items-center justify-between gap-3">
+              <input
+                id="receive-input"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                value="4350.12"
+                placeholder="0.0"
+                class="w-full bg-transparent text-[26px] font-bold font-mono tracking-tight text-slate-900 dark:text-white focus:outline-none"
+              />
+              <button
+                id="receive-token-btn"
+                type="button"
+                class="shrink-0 inline-flex items-center gap-2 pl-2 pr-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-[#d5dfe9] dark:border-slate-600 shadow-xs hover:bg-slate-50 dark:hover:bg-slate-700 transition-all active:scale-95"
+              >
+                <span
+                  id="receive-token-icon"
+                  class="w-6 h-6 rounded-full flex items-center justify-center text-white text-[11px] font-bold bg-[#0d7c74]"
+                >
+                  U
+                </span>
+                <span id="receive-token-symbol" class="text-[14px] font-bold text-slate-900 dark:text-white">
+                  USDC
+                </span>
+              </button>
+            </div>
+
+            <!-- Bottom Row -->
+            <div class="flex items-center justify-between mt-2">
+              <span id="receive-usd" class="font-mono text-[12px] text-slate-500 dark:text-slate-400">
+                ~$4,350.12
+              </span>
+              <span class="font-mono text-[11.5px] font-semibold text-emerald-600 dark:text-emerald-400">
+                0.00% Fee
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rate & Gas Bar -->
+        <div
+          class="mt-3.5 px-3.5 py-2.5 rounded-full bg-[#f4f7fc] dark:bg-[#101d39] border border-[#dce4ef] dark:border-slate-700/80 flex items-center justify-between font-mono text-[11.5px]"
+        >
+          <span id="rate-text" class="text-slate-700 dark:text-slate-200 font-medium">
+            1 ETH = 3,480.10 USDC
+          </span>
+          <span id="gas-text" class="text-slate-500 dark:text-slate-400">
+            Gas ~$2.41
+          </span>
+        </div>
+
+        <!-- Primary CTA Button -->
+        <button
+          id="swap-cta-btn"
+          type="button"
+          class="mt-4 w-full h-12 rounded-full bg-[#025d94] hover:bg-[#034f7d] dark:bg-gradient-to-r dark:from-[#0284c7] dark:to-[#00a8e8] dark:hover:brightness-110 text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(2,93,148,0.28)] dark:shadow-[0_6px_22px_rgba(0,168,232,0.3)] flex items-center justify-center gap-2.5 transition-all active:scale-[0.985] cursor-pointer"
+        >
+          <span id="cta-spinner" class="hidden w-4 h-4 border-2 border-white/35 border-t-white rounded-full animate-spin-fast"></span>
+          <span id="cta-text">Swap ETH for USDC</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Toast Notification Banner -->
+    <div
+      id="toast"
+      class="hidden fixed sm:absolute top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-medium shadow-lg flex items-center gap-2 whitespace-nowrap animate-toast"
+    >
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+      <span id="toast-message">Swap confirmed!</span>
+    </div>
+
+    <!-- Token Selector Modal -->
+    <div
+      id="token-modal"
+      class="hidden fixed sm:absolute inset-0 z-40 bg-slate-900/45 dark:bg-black/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4"
+    >
+      <div
+        class="w-full sm:max-w-[360px] rounded-t-[26px] sm:rounded-[24px] bg-white dark:bg-[#0d1933] border border-slate-200 dark:border-slate-700 shadow-2xl p-5 animate-modal"
+      >
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="text-[16px] font-bold text-slate-900 dark:text-white">Select a token</h2>
+          <button
+            id="close-token-modal"
+            type="button"
+            class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            ✕
+          </button>
+        </div>
+
+        <input
+          id="token-search"
+          type="text"
+          placeholder="Search name or symbol..."
+          class="w-full px-3.5 py-2.5 mb-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-sky-500"
+        />
+
+        <div id="token-list" class="flex flex-col gap-1 max-h-64 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+
+    <!-- Wallet Modal -->
+    <div
+      id="wallet-modal"
+      class="hidden fixed sm:absolute inset-0 z-40 bg-slate-900/40 dark:bg-black/60 backdrop-blur-xs flex items-center justify-center p-4"
+    >
+      <div
+        class="w-full max-w-[320px] rounded-[24px] bg-white dark:bg-[#0d1933] border border-slate-200 dark:border-slate-700 shadow-2xl p-5 animate-modal"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <h2 class="text-[15px] font-bold text-slate-900 dark:text-white">Connected Wallet</h2>
+          </div>
+          <button
+            id="close-wallet-modal"
+            type="button"
+            class="w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 mb-3.5">
+          <p class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Address</p>
+          <p class="font-mono text-sm font-semibold text-slate-900 dark:text-cyan-200 break-all">
+            0x71C9482B110F3E829A4E
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="copy-address-btn"
+            type="button"
+            class="py-2.5 rounded-xl bg-sky-50 dark:bg-cyan-500/15 text-sky-700 dark:text-cyan-300 border border-sky-200 dark:border-cyan-500/30 text-xs font-semibold hover:bg-sky-100 dark:hover:bg-cyan-500/25 transition-colors"
+          >
+            Copy Address
+          </button>
+          <button
+            id="disconnect-btn"
+            type="button"
+            class="py-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30 text-xs font-semibold hover:bg-rose-100 dark:hover:bg-rose-500/25 transition-colors"
+          >
+            Disconnect
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Token Registry with realistic USD prices, balances, and colors
+    const TOKENS = {
+      ETH: {
+        symbol: 'ETH',
+        name: 'Ethereum',
+        letter: 'E',
+        color: '#025d94',
+        price: 3480.1,
+        balance: 4.82,
+        decimals: 4,
+      },
+      USDC: {
+        symbol: 'USDC',
+        name: 'USD Coin',
+        letter: 'U',
+        color: '#0d7c74',
+        price: 1.0,
+        balance: 1240.5,
+        decimals: 2,
+      },
+      BTC: {
+        symbol: 'BTC',
+        name: 'Bitcoin (wBTC)',
+        letter: 'B',
+        color: '#d97706',
+        price: 96420.0,
+        balance: 0.145,
+        decimals: 4,
+      },
+      SOL: {
+        symbol: 'SOL',
+        name: 'Solana',
+        letter: 'S',
+        color: '#6d28d9',
+        price: 194.65,
+        balance: 18.4,
+        decimals: 2,
+      },
+      USDT: {
+        symbol: 'USDT',
+        name: 'Tether USD',
+        letter: 'T',
+        color: '#059669',
+        price: 1.0,
+        balance: 3150.0,
+        decimals: 2,
+      },
+    };
+
+    // App State
+    const state = {
+      payToken: 'ETH',
+      receiveToken: 'USDC',
+      slippage: 0.5,
+      activeSide: 'pay', // which token button opened the modal
+      walletConnected: true,
+      fullAddress: '0x71C9482B110F3E829A4E',
+      isSwapping: false,
+    };
+
+    // DOM Elements
+    const el = {
+      payInput: document.getElementById('pay-input'),
+      receiveInput: document.getElementById('receive-input'),
+      payUsd: document.getElementById('pay-usd'),
+      receiveUsd: document.getElementById('receive-usd'),
+      payBalText: document.getElementById('pay-balance-text'),
+      receiveBalText: document.getElementById('receive-balance-text'),
+      payBalBtn: document.getElementById('pay-balance-btn'),
+      payTokenBtn: document.getElementById('pay-token-btn'),
+      receiveTokenBtn: document.getElementById('receive-token-btn'),
+      payTokenIcon: document.getElementById('pay-token-icon'),
+      receiveTokenIcon: document.getElementById('receive-token-icon'),
+      payTokenSymbol: document.getElementById('pay-token-symbol'),
+      receiveTokenSymbol: document.getElementById('receive-token-symbol'),
+      rateText: document.getElementById('rate-text'),
+      gasText: document.getElementById('gas-text'),
+      swapDirBtn: document.getElementById('swap-direction-btn'),
+      swapArrowsIcon: document.getElementById('swap-arrows-icon'),
+      ctaBtn: document.getElementById('swap-cta-btn'),
+      ctaText: document.getElementById('cta-text'),
+      ctaSpinner: document.getElementById('cta-spinner'),
+      themeToggle: document.getElementById('theme-toggle'),
+      iconMoon: document.getElementById('icon-moon'),
+      iconSun: document.getElementById('icon-sun'),
+      slippageBtn: document.getElementById('slippage-btn'),
+      slippagePopover: document.getElementById('slippage-popover'),
+      slippageDisplay: document.getElementById('slippage-display'),
+      closeSlippage: document.getElementById('close-slippage'),
+      customSlippage: document.getElementById('custom-slippage'),
+      tokenModal: document.getElementById('token-modal'),
+      closeTokenModal: document.getElementById('close-token-modal'),
+      tokenSearch: document.getElementById('token-search'),
+      tokenList: document.getElementById('token-list'),
+      walletBtn: document.getElementById('wallet-btn'),
+      walletModal: document.getElementById('wallet-modal'),
+      closeWalletModal: document.getElementById('close-wallet-modal'),
+      copyAddressBtn: document.getElementById('copy-address-btn'),
+      disconnectBtn: document.getElementById('disconnect-btn'),
+      walletAddressLabel: document.getElementById('wallet-address-label'),
+      toast: document.getElementById('toast'),
+      toastMsg: document.getElementById('toast-message'),
+    };
+
+    // Format Helpers
+    const fmtUSD = (val) =>
+      '~$' +
+      (isNaN(val) || val <= 0
+        ? '0.00'
+        : val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+
+    const fmtBal = (token) =>
+      token.balance.toLocaleString('en-US', {
+        minimumFractionDigits: token.decimals,
+        maximumFractionDigits: token.decimals,
+      }) +
+      ' ' +
+      token.symbol;
+
+    const showToast = (msg, isError = false) => {
+      el.toastMsg.textContent = msg;
+      el.toast.classList.remove('hidden', 'bg-emerald-600', 'bg-rose-600');
+      el.toast.classList.add(isError ? 'bg-rose-600' : 'bg-emerald-600');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.toast.classList.add('hidden');
+      }, 2800);
+    };
+
+    // Render Tokens, Balances, and Rate Bar
+    function renderUI() {
+      const p = TOKENS[state.payToken];
+      const r = TOKENS[state.receiveToken];
+
+      el.payTokenIcon.textContent = p.letter;
+      el.payTokenIcon.style.backgroundColor = p.color;
+      el.payTokenSymbol.textContent = p.symbol;
+      el.payBalText.textContent = fmtBal(p);
+
+      el.receiveTokenIcon.textContent = r.letter;
+      el.receiveTokenIcon.style.backgroundColor = r.color;
+      el.receiveTokenSymbol.textContent = r.symbol;
+      el.receiveBalText.textContent = fmtBal(r);
+
+      const rate = p.price / r.price;
+      const rateFormatted =
+        rate >= 1
+          ? rate.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          : rate.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 6 });
+      el.rateText.textContent = `1 ${p.symbol} = ${rateFormatted} ${r.symbol}`;
+
+      el.ctaText.textContent = state.walletConnected
+        ? `Swap ${p.symbol} for ${r.symbol}`
+        : 'Connect Wallet';
+    }
+
+    // Recalculate from Pay input -> Receive input
+    function calcFromPay() {
+      const p = TOKENS[state.payToken];
+      const r = TOKENS[state.receiveToken];
+      const val = parseFloat(el.payInput.value);
+      if (isNaN(val) || val <= 0) {
+        el.receiveInput.value = '';
+        el.payUsd.textContent = '~$0.00';
+        el.receiveUsd.textContent = '~$0.00';
+        return;
+      }
+      const usdPay = val * p.price;
+      const receiveAmt = usdPay / r.price;
+      el.payUsd.textContent = fmtUSD(usdPay);
+      el.receiveUsd.textContent = fmtUSD(receiveAmt * r.price);
+      el.receiveInput.value =
+        r.price >= 100 ? receiveAmt.toFixed(5) : receiveAmt.toFixed(2);
+    }
+
+    // Recalculate from Receive input -> Pay input
+    function calcFromReceive() {
+      const p = TOKENS[state.payToken];
+      const r = TOKENS[state.receiveToken];
+      const val = parseFloat(el.receiveInput.value);
+      if (isNaN(val) || val <= 0) {
+        el.payInput.value = '';
+        el.payUsd.textContent = '~$0.00';
+        el.receiveUsd.textContent = '~$0.00';
+        return;
+      }
+      const usdRec = val * r.price;
+      const payAmt = usdRec / p.price;
+      el.receiveUsd.textContent = fmtUSD(usdRec);
+      el.payUsd.textContent = fmtUSD(payAmt * p.price);
+      el.payInput.value =
+        p.price >= 100 ? payAmt.toFixed(5) : payAmt.toFixed(2);
+    }
+
+    // Event Listeners: Inputs
+    el.payInput.addEventListener('input', calcFromPay);
+    el.receiveInput.addEventListener('input', calcFromReceive);
+
+    // Click Balance to fill Max
+    el.payBalBtn.addEventListener('click', () => {
+      el.payInput.value = TOKENS[state.payToken].balance;
+      calcFromPay();
+    });
+
+    // Swap Direction Button
+    el.swapDirBtn.addEventListener('click', () => {
+      el.swapArrowsIcon.classList.toggle('rotated');
+      const tmp = state.payToken;
+      state.payToken = state.receiveToken;
+      state.receiveToken = tmp;
+      const oldRec = el.receiveInput.value;
+      el.payInput.value = oldRec || '1';
+      renderUI();
+      calcFromPay();
+    });
+
+    // Theme Toggle
+    el.themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      el.iconMoon.classList.toggle('hidden', isDark);
+      el.iconSun.classList.toggle('hidden', !isDark);
+    });
+
+    // Slippage Popover
+    el.slippageBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      el.slippagePopover.classList.toggle('hidden');
+    });
+    el.closeSlippage.addEventListener('click', () => {
+      el.slippagePopover.classList.add('hidden');
+    });
+    document.querySelectorAll('.slippage-opt').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.slippage = parseFloat(btn.dataset.slippage);
+        el.slippageDisplay.textContent = `${state.slippage}%`;
+        el.customSlippage.value = '';
+        document.querySelectorAll('.slippage-opt').forEach((b) => {
+          b.className =
+            'slippage-opt py-1.5 rounded-xl text-xs font-mono font-medium border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+        });
+        btn.className =
+          'slippage-opt py-1.5 rounded-xl text-xs font-mono font-medium border border-sky-500 bg-sky-50 dark:bg-cyan-500/20 text-sky-700 dark:text-cyan-300 transition-colors';
+        el.slippagePopover.classList.add('hidden');
+      });
+    });
+    el.customSlippage.addEventListener('input', () => {
+      const val = parseFloat(el.customSlippage.value);
+      if (!isNaN(val) && val > 0 && val <= 50) {
+        state.slippage = val;
+        el.slippageDisplay.textContent = `${val}%`;
+      }
+    });
+
+    // Token Selector Modal
+    function renderTokenList(filter = '') {
+      el.tokenList.innerHTML = '';
+      const q = filter.trim().toLowerCase();
+      Object.values(TOKENS)
+        .filter((t) => t.symbol.toLowerCase().includes(q) || t.name.toLowerCase().includes(q))
+        .forEach((t) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className =
+            'w-full flex items-center justify-between px-3 py-2.5 rounded-2xl hover:bg-slate-100 dark:hover:bg-slate-800/80 transition-colors text-left';
+          btn.innerHTML = `
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold" style="background:${t.color}">${t.letter}</span>
+              <div>
+                <div class="text-sm font-bold text-slate-900 dark:text-white">${t.symbol}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400">${t.name}</div>
+              </div>
+            </div>
+            <div class="text-right font-mono">
+              <div class="text-xs font-semibold text-slate-800 dark:text-slate-100">${t.balance.toFixed(t.decimals)}</div>
+              <div class="text-[11px] text-slate-400">$${t.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            if (state.activeSide === 'pay') {
+              if (t.symbol === state.receiveToken) state.receiveToken = state.payToken;
+              state.payToken = t.symbol;
+            } else {
+              if (t.symbol === state.payToken) state.payToken = state.receiveToken;
+              state.receiveToken = t.symbol;
+            }
+            el.tokenModal.classList.add('hidden');
+            renderUI();
+            calcFromPay();
+          });
+          el.tokenList.appendChild(btn);
+        });
+    }
+
+    el.payTokenBtn.addEventListener('click', () => {
+      state.activeSide = 'pay';
+      el.tokenSearch.value = '';
+      renderTokenList();
+      el.tokenModal.classList.remove('hidden');
+    });
+    el.receiveTokenBtn.addEventListener('click', () => {
+      state.activeSide = 'receive';
+      el.tokenSearch.value = '';
+      renderTokenList();
+      el.tokenModal.classList.remove('hidden');
+    });
+    el.closeTokenModal.addEventListener('click', () => el.tokenModal.classList.add('hidden'));
+    el.tokenSearch.addEventListener('input', (e) => renderTokenList(e.target.value));
+
+    // Wallet Modal
+    el.walletBtn.addEventListener('click', () => {
+      if (!state.walletConnected) {
+        state.walletConnected = true;
+        el.walletAddressLabel.textContent = '0x71C...9A4E';
+        renderUI();
+        showToast('Wallet connected!');
+        return;
+      }
+      el.walletModal.classList.remove('hidden');
+    });
+    el.closeWalletModal.addEventListener('click', () => el.walletModal.classList.add('hidden'));
+    el.copyAddressBtn.addEventListener('click', () => {
+      const temp = document.createElement('input');
+      temp.value = state.fullAddress;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast('Address copied to clipboard');
+      el.walletModal.classList.add('hidden');
+    });
+    el.disconnectBtn.addEventListener('click', () => {
+      state.walletConnected = false;
+      el.walletAddressLabel.textContent = 'Connect';
+      el.walletModal.classList.add('hidden');
+      renderUI();
+      showToast('Wallet disconnected');
+    });
+
+    // Primary Swap Action
+    el.ctaBtn.addEventListener('click', () => {
+      if (state.isSwapping) return;
+      if (!state.walletConnected) {
+        state.walletConnected = true;
+        el.walletAddressLabel.textContent = '0x71C...9A4E';
+        renderUI();
+        showToast('Wallet connected!');
+        return;
+      }
+
+      const p = TOKENS[state.payToken];
+      const r = TOKENS[state.receiveToken];
+      const payAmt = parseFloat(el.payInput.value);
+      const recAmt = parseFloat(el.receiveInput.value);
+
+      if (isNaN(payAmt) || payAmt <= 0) {
+        showToast('Enter a valid amount', true);
+        return;
+      }
+      if (payAmt > p.balance) {
+        showToast(`Insufficient ${p.symbol} balance`, true);
+        return;
+      }
+
+      // Simulated transaction confirmation
+      state.isSwapping = true;
+      el.ctaSpinner.classList.remove('hidden');
+      el.ctaText.textContent = 'Confirming swap...';
+      el.ctaBtn.disabled = true;
+
+      setTimeout(() => {
+        p.balance = Math.max(0, p.balance - payAmt);
+        r.balance += recAmt;
+
+        state.isSwapping = false;
+        el.ctaSpinner.classList.add('hidden');
+        el.ctaBtn.disabled = false;
+        renderUI();
+        showToast(`Swapped ${payAmt} ${p.symbol} for ${recAmt.toLocaleString('en-US', { maximumFractionDigits: 2 })} ${r.symbol}`);
+      }, 1150);
+    });
+
+    // Close modals/popovers on outside click
+    document.addEventListener('click', (e) => {
+      if (!el.slippagePopover.contains(e.target) && !el.slippageBtn.contains(e.target)) {
+        el.slippagePopover.classList.add('hidden');
+      }
+    });
+
+    // Initialize matching screenshot values
+    renderUI();
+  </script>
+</body>
+</html>
