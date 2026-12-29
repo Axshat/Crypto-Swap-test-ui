@@ -10,37 +10,37 @@ const SwapStatusFunctions = ({ theme, setFullPageLoader }) => {
   const swapContractAddress = import.meta.env.VITE_SWAP_CONTRACT_ADDRESS;
 
   const [usdtToBftFeeEnabled, setUsdtToBftFeeEnabled] = useState(false);
-  const [bftToUsdtFeeEnabled, setBftToUsdtFeeEnabled] = useState(false);
-  const [usdtToBftFeeBps, setUsdtToBftFeeBps] = useState(0);
-  const [bftToUsdtFeeBps, setBftToUsdtFeeBps] = useState(0);
-  const [usdtToBftSwapEnabled, setUsdtToBftSwapEnabled] = useState(true);
-  const [bftToUsdtSwapEnabled, setBftToUsdtSwapEnabled] = useState(true);
+  const [KryvexswpToUsdtFeeEnabled, setKryvexswpToUsdtFeeEnabled] = useState(false);
+  const [usdtToKryvexswpFeeBps, setUsdtToKryvexswpFeeBps] = useState(0);
+  const [KryvexswpToUsdtFeeBps, setKryvexswpToUsdtFeeBps] = useState(0);
+  const [usdtToKryvexswpSwapEnabled, setUsdtToKryvexswpSwapEnabled] = useState(true);
+  const [KryvexswpToUsdtSwapEnabled, setKryvexswpToUsdtSwapEnabled] = useState(true);
 
   const getFeeStatus = async () => {
     try {
       const provider = new ethers.providers.Web3Provider(walletProvider);
       const contract = new Contract(swapContractAddress, SwapAbi, provider);
       const [
-        usdtToBftEnabled,
-        bftToUsdtEnabled,
-        usdtToBftBps,
-        bftToUsdtBps,
-        usdtToBftSwapOn,
-        bftToUsdtSwapOn,
+        usdtToKryvexswpEnabled,
+        KryvexswpToUsdtEnabled,
+        usdtToKryvexswpBps,
+        KryvexswpToUsdtBps,
+        usdtToKryvexswpSwapOn,
+        KryvexswpToUsdtSwapOn,
       ] = await Promise.all([
-        contract.usdtToBftFeeEnabled(),
-        contract.bftToUsdtFeeEnabled(),
-        contract.usdtToBftFeeBps(),
-        contract.bftToUsdtFeeBps(),
-        contract.usdtToBftSwapEnabled(),
-        contract.bftToUsdtSwapEnabled(),
+        contract.usdtToKryvexswpFeeEnabled(),
+        contract.KryvexswpToUsdtFeeEnabled(),
+        contract.usdtToKryvexswpFeeBps(),
+        contract.KryvexswpToUsdtFeeBps(),
+        contract.usdtToKryvexswpSwapEnabled(),
+        contract.KryvexswpToUsdtSwapEnabled(),
       ]);
-      setUsdtToBftFeeEnabled(usdtToBftEnabled);
-      setBftToUsdtFeeEnabled(bftToUsdtEnabled);
-      setUsdtToBftFeeBps(Number(usdtToBftBps));
-      setBftToUsdtFeeBps(Number(bftToUsdtBps));
-      setUsdtToBftSwapEnabled(usdtToBftSwapOn);
-      setBftToUsdtSwapEnabled(bftToUsdtSwapOn);
+      setUsdtToKryvexswpFeeEnabled(usdtToKryvexswpEnabled);
+      setKryvexswpToUsdtFeeEnabled(KryvexswpToUsdtEnabled);
+      setUsdtToKryvexswpFeeBps(Number(usdtToKryvexswpBps));
+      setKryvexswpToUsdtFeeBps(Number(KryvexswpToUsdtBps));
+      setUsdtToKryvexswpSwapEnabled(usdtToKryvexswpSwapOn);
+      setKryvexswpToUsdtSwapEnabled(KryvexswpToUsdtSwapOn);
     } catch (err) {
       console.error("Failed to fetch fee status:", err);
     }
@@ -51,16 +51,16 @@ const SwapStatusFunctions = ({ theme, setFullPageLoader }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [walletProvider]);
 
-  const handleToggleUsdtToBft = async (newValue) => {
+  const handleToggleUsdtToKryvexswp = async (newValue) => {
     setFullPageLoader(true);
     try {
       const provider = new ethers.providers.Web3Provider(walletProvider);
       const signer = await provider.getSigner();
       const contract = new Contract(swapContractAddress, SwapAbi, signer);
-      const tx = await contract.setUsdtToBftFeeEnabled(newValue);
+      const tx = await contract.setUsdtToKryvexswpFeeEnabled(newValue);
       await tx.wait();
-      setUsdtToBftFeeEnabled(newValue);
-      toast.success(`USDT→BFT fee ${newValue ? "enabled" : "disabled"}`, {
+      setUsdtToKryvexswpFeeEnabled(newValue);
+      toast.success(`USDT→Kryvexswp fee ${newValue ? "enabled" : "disabled"}`, {
         position: "top-center",
       });
     } catch (err) {
@@ -73,16 +73,16 @@ const SwapStatusFunctions = ({ theme, setFullPageLoader }) => {
     }
   };
 
-  const handleToggleBftToUsdt = async (newValue) => {
+  const handleToggleKryvexswpToUsdt = async (newValue) => {
     setFullPageLoader(true);
     try {
       const provider = new ethers.providers.Web3Provider(walletProvider);
       const signer = await provider.getSigner();
       const contract = new Contract(swapContractAddress, SwapAbi, signer);
-      const tx = await contract.setBftToUsdtFeeEnabled(newValue);
+      const tx = await contract.setKryvexswpToUsdtFeeEnabled(newValue);
       await tx.wait();
-      setBftToUsdtFeeEnabled(newValue);
-      toast.success(`BFT→USDT fee ${newValue ? "enabled" : "disabled"}`, {
+      setKryvexswpToUsdtFeeEnabled(newValue);
+      toast.success(`Kryvexswp→USDT fee ${newValue ? "enabled" : "disabled"}`, {
         position: "top-center",
       });
     } catch (err) {
@@ -95,16 +95,16 @@ const SwapStatusFunctions = ({ theme, setFullPageLoader }) => {
     }
   };
 
-  const handleToggleUsdtToBftSwap = async (newValue) => {
+  const handleToggleUsdtToKryvexswpSwap = async (newValue) => {
     setFullPageLoader(true);
     try {
       const provider = new ethers.providers.Web3Provider(walletProvider);
       const signer = await provider.getSigner();
       const contract = new Contract(swapContractAddress, SwapAbi, signer);
-      const tx = await contract.setUsdtToBftSwapEnabled(newValue);
+      const tx = await contract.setUsdtToKryvexswpSwapEnabled(newValue);
       await tx.wait();
-      setUsdtToBftSwapEnabled(newValue);
-      toast.success(`USDT→BFT swaps ${newValue ? "resumed" : "paused"}`, {
+      setUsdtToKryvexswpSwapEnabled(newValue);
+      toast.success(`USDT→Kryvexswp swaps ${newValue ? "resumed" : "paused"}`, {
         position: "top-center",
       });
     } catch (err) {
@@ -117,16 +117,16 @@ const SwapStatusFunctions = ({ theme, setFullPageLoader }) => {
     }
   };
 
-  const handleToggleBftToUsdtSwap = async (newValue) => {
+  const handleToggleKryvexswpToUsdtSwap = async (newValue) => {
     setFullPageLoader(true);
     try {
       const provider = new ethers.providers.Web3Provider(walletProvider);
       const signer = await provider.getSigner();
       const contract = new Contract(swapContractAddress, SwapAbi, signer);
-      const tx = await contract.setBftToUsdtSwapEnabled(newValue);
+      const tx = await contract.setKryvexswpToUsdtSwapEnabled(newValue);
       await tx.wait();
-      setBftToUsdtSwapEnabled(newValue);
-      toast.success(`BFT→USDT swaps ${newValue ? "resumed" : "paused"}`, {
+      setKryvexswpToUsdtSwapEnabled(newValue);
+      toast.success(`Kryvexswp→USDT swaps ${newValue ? "resumed" : "paused"}`, {
         position: "top-center",
       });
     } catch (err) {
@@ -145,53 +145,53 @@ const SwapStatusFunctions = ({ theme, setFullPageLoader }) => {
         <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
-            USDT→BFT Fee Status
+            USDT→Kryvexswp Fee Status
           </p>
           <p className="mb-4 text-xs text-[#86b8ac]">
-            Rate: <span className="font-bold text-[#e6f4f0]">{(usdtToBftFeeBps / 100).toString()}%</span>
+            Rate: <span className="font-bold text-[#e6f4f0]">{(usdtToKryvexswpFeeBps / 100).toString()}%</span>
           </p>
-          <Toggle enabled={usdtToBftFeeEnabled} onToggle={handleToggleUsdtToBft} />
+          <Toggle enabled={usdtToKryvexswpFeeEnabled} onToggle={handleToggleUsdtToKryvexswp} />
         </div>
 
         <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
-            BFT→USDT Fee Status
+            Kryvexswp→USDT Fee Status
           </p>
           <p className="mb-4 text-xs text-[#86b8ac]">
-            Rate: <span className="font-bold text-[#e6f4f0]">{(bftToUsdtFeeBps / 100).toString()}%</span>
+            Rate: <span className="font-bold text-[#e6f4f0]">{(KryvexswpToUsdtFeeBps / 100).toString()}%</span>
           </p>
-          <Toggle enabled={bftToUsdtFeeEnabled} onToggle={handleToggleBftToUsdt} />
+          <Toggle enabled={KryvexswpToUsdtFeeEnabled} onToggle={handleToggleKryvexswpToUsdt} />
         </div>
 
         <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
-            USDT→BFT Swap Status
+            USDT→Kryvexswp Swap Status
           </p>
           <p className="mb-4 text-xs text-[#86b8ac]">
-            {usdtToBftSwapEnabled ? (
+            {usdtToKryvexswpSwapEnabled ? (
               <span className="font-bold text-[#42d6ac]">Active</span>
             ) : (
               <span className="font-bold text-amber-300">Paused</span>
             )}
           </p>
-          <Toggle enabled={usdtToBftSwapEnabled} onToggle={handleToggleUsdtToBftSwap} />
+          <Toggle enabled={usdtToKryvexswpSwapEnabled} onToggle={handleToggleUsdtToKryvexswpSwap} />
         </div>
 
         <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
           <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
-            BFT→USDT Swap Status
+            Kryvexswp→USDT Swap Status
           </p>
           <p className="mb-4 text-xs text-[#86b8ac]">
-            {bftToUsdtSwapEnabled ? (
+            {KryvexswpToUsdtSwapEnabled ? (
               <span className="font-bold text-[#42d6ac]">Active</span>
             ) : (
               <span className="font-bold text-amber-300">Paused</span>
             )}
           </p>
-          <Toggle enabled={bftToUsdtSwapEnabled} onToggle={handleToggleBftToUsdtSwap} />
+          <Toggle enabled={KryvexswpToUsdtSwapEnabled} onToggle={handleToggleBftToUsdtSwap} />
         </div>
       </div>
     </div>

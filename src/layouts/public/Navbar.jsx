@@ -28,14 +28,15 @@ export default function Navbar() {
   //   }`;
 
   return (
-    <nav className="site-navbar w-full fixed top-0 left-0 z-30">
-      <div className="site-navbar-inner max-w-7xl mx-auto px-4 sm:px-6 md:px-8 h-20 flex items-center justify-between">
+    <nav className="w-full fixed top-0 left-0 z-30 bg-[#FAF6EC]/95 backdrop-blur-xs border-b-2 border-[#141B4D] font-sans">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 h-20 flex items-center justify-between">
         {/* LOGO */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          {/* <span className="brand-logo-frame group-hover:scale-105 transition-transform duration-300"> */}
-            <img className="brand-logo h-15 w-15" src="/brand/logo.png" alt="" />
-          {/* </span> */}
-          <span className="brand-wordmark">KRYVEX</span>
+          <img
+            src="/toknix-logo.jpg"
+            alt="TOKNIX"
+            className="h-10 sm:h-11 w-auto object-contain rounded-lg border-2 border-[#141B4D] shadow-[2px_2px_0px_#141B4D] bg-white px-1.5 py-0.5"
+          />
         </Link>
 
         {/* DESKTOP MENU */}
@@ -68,21 +69,20 @@ export default function Navbar() {
           {!address ? (
             <button
               onClick={() => { open() }}
-              className="connect-wallet-btn relative overflow-hidden bg-brand-primary hover:bg-brand-primary-hover text-white px-6 py-3 rounded-2xl text-sm font-bold shadow-[0_0_20px_var(--color-brand-primary)] opacity-90 hover:opacity-100 transition-all duration-300 hover:scale-105 cursor-pointer"
+              className="font-mono bg-[#FFE066] hover:brightness-105 text-[#141B4D] px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0px_#141B4D] transition-all cursor-pointer"
             >
-              <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.25),transparent)] translate-x-[-120%] hover:translate-x-[120%] transition-transform duration-1000" />
-              <span className="relative z-10">Connect Wallet</span>
+              Connect Wallet
             </button>
           ) : (
             <div>
               {/* Connected Button */}
               <button
                 onClick={() => setShowDropdown(!showDropdown)}
-                className="wallet-address-btn relative overflow-hidden bg-bg-surface border border-border-subtle text-text-primary px-5 py-2.5 rounded-2xl text-sm font-bold flex items-center gap-2 hover:bg-bg-card-hover transition-colors cursor-pointer"
+                className="font-mono bg-[#FFE066] text-[#141B4D] px-4 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] flex items-center gap-2 hover:brightness-105 transition-all cursor-pointer"
               >
-                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                <div className="w-2 h-2 rounded-full bg-[#1D4ED8]"></div>
                 {`${address?.substring(0, 6)}...${address?.substring(address.length - 4)}`}
-                <span className="text-xs text-text-muted">▼</span>
+                <span className="text-[10px]">▼</span>
               </button>
 
               {/* Dropdown Menu */}

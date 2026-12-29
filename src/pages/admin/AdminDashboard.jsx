@@ -140,46 +140,46 @@ export default function AdminDashboard() {
       const latestBlock = await provider.getBlockNumber();
       const fromBlock = Math.max(0, latestBlock - 200_000);
 
-      const [usdtToBftLogs, bftToUsdtLogs] = await Promise.all([
-        contract.queryFilter(contract.filters.swapUSDTtoBFT(), fromBlock, latestBlock),
-        contract.queryFilter(contract.filters.swapBFTtoUSDT(), fromBlock, latestBlock),
+      const [usdtToKryvexswpLogs, KryvexswpToUsdtLogs] = await Promise.all([
+        contract.queryFilter(contract.filters.swapUSDTtoKryvexswp(), fromBlock, latestBlock),
+        contract.queryFilter(contract.filters.swapKryvexswptoUSDT(), fromBlock, latestBlock),
       ]);
 
       const blockNumbers = [
-        ...new Set([...usdtToBftLogs, ...bftToUsdtLogs].map((log) => log.blockNumber)),
+        ...new Set([...usdtToKryvexswpLogs, ...KryvexswpToUsdtLogs].map((log) => log.blockNumber)),
       ];
       const blocks = await Promise.all(blockNumbers.map((bn) => provider.getBlock(bn)));
       const timestampByBlock = Object.fromEntries(
         blocks.map((b) => [b.number, b.timestamp * 1000]),
       );
 
-      const usdtToBftTxs = usdtToBftLogs.map((log) => ({
+      const usdtToKryvexswpTxs = usdtToKryvexswpLogs.map((log) => ({
         id: `${log.transactionHash}-${log.logIndex}`,
         timestamp: timestampByBlock[log.blockNumber],
         user: log.args.user,
         tokenIn: "USDT",
-        tokenOut: "BFT",
+        tokenOut: "Kryvexswp",
         amountIn: ethers.utils.formatUnits(log.args.amountUSDT, 18),
-        amountOut: ethers.utils.formatUnits(log.args.amountBFT, 18),
+        amountOut: ethers.utils.formatUnits(log.args.amountKryvexswp, 18),
         feeUSDT: ethers.utils.formatUnits(log.args.feeUSDT, 18),
         txHash: log.transactionHash,
         isDemo: false,
       }));
 
-      const bftToUsdtTxs = bftToUsdtLogs.map((log) => ({
+      const KryvexswpToUsdtTxs = KryvexswpToUsdtLogs.map((log) => ({
         id: `${log.transactionHash}-${log.logIndex}`,
         timestamp: timestampByBlock[log.blockNumber],
         user: log.args.user,
-        tokenIn: "BFT",
+        tokenIn: "Kryvexswp",
         tokenOut: "USDT",
-        amountIn: ethers.utils.formatUnits(log.args.amountBFT, 18),
+        amountIn: ethers.utils.formatUnits(log.args.amountKryvexswp, 18),
         amountOut: ethers.utils.formatUnits(log.args.amountUSDT, 18),
         feeUSDT: ethers.utils.formatUnits(log.args.feeUSDT, 18),
         txHash: log.transactionHash,
         isDemo: false,
       }));
 
-      const combined = [...usdtToBftTxs, ...bftToUsdtTxs].sort(
+      const combined = [...usdtToKryvexswpTxs, ...KryvexswpToUsdtTxs].sort(
         (a, b) => b.timestamp - a.timestamp,
       );
       setTransactions(combined);
@@ -856,11 +856,11 @@ export default function AdminDashboard() {
                         >
                           <span className="text-brand-primary">USDT</span>
                           <span className="text-slate-500">→</span>
-                          <span className="text-brand-primary">BFT</span>
+                          <span className="text-brand-primary">Kryvexswp</span>
                         </h3>
                         {renderTxTable(
                           filteredTxs.filter((tx) => tx.tokenIn === "USDT"),
-                          "No USDT→BFT swaps found in the logs.",
+                          "No USDT→Kryvexswp swaps found in the logs.",
                         )}
                       </div>
 
@@ -869,13 +869,13 @@ export default function AdminDashboard() {
                           className={`text-sm font-black uppercase tracking-wider mb-4 flex items-center gap-2 ${theme === "dark" ? "text-white" : "text-slate-900"
                             }`}
                         >
-                          <span className="text-brand-primary">BFT</span>
+                          <span className="text-brand-primary">Kryvexswp</span>
                           <span className="text-slate-500">→</span>
                           <span className="text-brand-primary">USDT</span>
                         </h3>
                         {renderTxTable(
-                          filteredTxs.filter((tx) => tx.tokenIn === "BFT"),
-                          "No BFT→USDT swaps found in the logs.",
+                          filteredTxs.filter((tx) => tx.tokenIn === "Kryvexswp"),
+                          "No Kryvexswp→USDT swaps found in the logs.",
                         )}
                       </div>
                     </div>

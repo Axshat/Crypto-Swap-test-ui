@@ -3,30 +3,9 @@ import SwapWidget from "../../../components/swap/SwapWidget";
 
 const SwapHome = () => {
   return (
-    <main className="swap-home">
-      <div className="swap-hero-layout">
-        <section className="swap-hero-copy" aria-labelledby="swap-hero-title">
-          <div className="swap-eyebrow">
-            <span className="swap-status-dot" />
-            Liquid swap protocol
-          </div>
-          <h1 id="swap-hero-title">
-            <span>Liquid</span> Swap
-          </h1>
-          <p className="swap-hero-subtitle">
-            Instant. Decentralized. Low slippage.
-          </p>
-          <a className="swap-primary-link" href="#swap-widget">
-            Start swapping
-          </a>
-          <p className="swap-hero-details">
-            Secure wallet connection <span>•</span> On-chain execution{" "}
-            <span>•</span> Fast settlement
-          </p>
-        </section>
-        <div className="swap-widget-position" id="swap-widget">
-          <SwapWidget />
-        </div>
+    <main className="min-h-screen bg-[#FAF6EC] lg:bg-[url('/desktop-bg.jpg')] lg:bg-cover lg:bg-center lg:bg-no-repeat text-[#141B4D] pt-24 pb-12 px-4 sm:px-6 md:px-8 font-sans flex items-center">
+      <div className="w-full max-w-5xl mx-auto" id="swap-widget">
+        <SwapWidget />
       </div>
     </main>
   );

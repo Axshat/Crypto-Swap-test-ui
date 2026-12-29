@@ -27,7 +27,7 @@ const metadata = {
   name: "Kryvex",
   description: "Kryvex Swap Network",
   url: "https://kryvexswap.com", // must be a full URL; origin must match your domain & subdomain
-  icons: ["https://kryvexswap.com/logoimg.xpng"], // must point to an image, not a page
+  icons: ["https://kryvexswap.com/logo.png"], // must point to an image, not a page
 };
 
 const env = import.meta.env.VITE_ENV;

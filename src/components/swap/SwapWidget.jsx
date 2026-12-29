@@ -19,11 +19,11 @@ export default function SwapWidget() {
   const swapContractAddress = import.meta.env.VITE_SWAP_CONTRACT_ADDRESS;
   const mockUsdtContractAddress = import.meta.env
     .VITE_MOCKUSDT_CONTRACT_ADDRESS;
-  const mockBftContractAddress = import.meta.env.VITE_MOCKBFT_CONTRACT_ADDRESS;
+  const mockKryvexswpContractAddress = import.meta.env.VITE_MOCKKRYVEXSWP_CONTRACT_ADDRESS;
 
   const debounceRef = useRef(null);
   const [isRotated, setIsRotated] = useState(false);
-  const [sellAsset, setSellAsset] = useState("BFT");
+  const [sellAsset, setSellAsset] = useState("Kryvexswp");
   const [getAsset, setGetAsset] = useState("USDT");
   const [sellAmount, setSellAmount] = useState("");
   const [getAmount, setGetAmount] = useState("");
@@ -35,16 +35,16 @@ export default function SwapWidget() {
   const [isTokenModalOpen, setIsTokenModalOpen] = useState(false);
   const [modalTarget, setModalTarget] = useState(null);
   const [mockUsdtBalance, setMockUsdtBalance] = useState("");
-  const [mockBftBalance, setMockBftBalance] = useState("");
+  const [mockKryvexswpBalance, setMockKryvexswpBalance] = useState("");
   const [getSwapRate, setGetSwapRate] = useState("");
   const [minSwapAmountUSDT, setMinSwapAmountUSDT] = useState("0");
   const [maxSwapAmountUSDT, setMaxSwapAmountUSDT] = useState("0");
-  const [usdtToBftFeeEnabled, setUsdtToBftFeeEnabled] = useState(false);
-  const [bftToUsdtFeeEnabled, setBftToUsdtFeeEnabled] = useState(false);
-  const [usdtToBftFeeBps, setUsdtToBftFeeBps] = useState(0);
-  const [bftToUsdtFeeBps, setBftToUsdtFeeBps] = useState(0);
-  const [usdtToBftSwapEnabled, setUsdtToBftSwapEnabled] = useState(true);
-  const [bftToUsdtSwapEnabled, setBftToUsdtSwapEnabled] = useState(true);
+  const [usdtToKryvexswpFeeEnabled, setUsdtToKryvexswpFeeEnabled] = useState(false);
+  const [KryvexswpToUsdtFeeEnabled, setKryvexswpToUsdtFeeEnabled] = useState(false);
+  const [usdtToKryvexswpFeeBps, setUsdtToKryvexswpFeeBps] = useState(0);
+  const [KryvexswpToUsdtFeeBps, setKryvexswpToUsdtFeeBps] = useState(0);
+  const [usdtToKryvexswpSwapEnabled, setUsdtToKryvexswpSwapEnabled] = useState(true);
+  const [KryvexswpToUsdtSwapEnabled, setKryvexswpToUsdtSwapEnabled] = useState(true);
   const [txState, setTxState] = useState({ status: "idle", hash: "", error: "" });
 
   const TOKENS = [
@@ -56,11 +56,11 @@ export default function SwapWidget() {
       address: mockUsdtContractAddress,
     },
     {
-      symbol: "BFT",
-      name: "Bitfly Token",
-      balance: mockBftBalance,
+      symbol: "Kryvexswp",
+      name: "Kryvex Token",
+      balance: mockKryvexswpBalance,
       decimals: 18,
-      address: mockBftContractAddress,
+      address: mockKryvexswpContractAddress,
     },
   ];
 
@@ -90,7 +90,7 @@ export default function SwapWidget() {
       const signer = await provider.getSigner();
       const swapContract = new ethers.Contract(swapContractAddress, SwapAbi, signer);
       const preview = await swapContract.previewSwapAtoB(parsedAmount);
-      const formatted = ethers.utils.formatUnits(preview.amountBFT, 18);
+      const formatted = ethers.utils.formatUnits(preview.amountKryvexswp, 18);
       setSellAmount(formatted);
     } catch (error) {
       console.error("Error in getPreviewSwapBtoA:", error);
@@ -121,7 +121,7 @@ export default function SwapWidget() {
     const provider = new ethers.providers.Web3Provider(walletProvider);
     const signer = await provider.getSigner();
     const tokenContract = new ethers.Contract(
-      isRotated ? mockUsdtContractAddress : mockBftContractAddress,
+      isRotated ? mockUsdtContractAddress : mockKryvexswpContractAddress,
       TokenAbi,
       signer,
     );
@@ -146,7 +146,7 @@ export default function SwapWidget() {
 
       const swap = isRotated
         ? await swapContract.swapUSDT(parsedAmount, { gasLimit: 210000 })
-        : await swapContract.swapBFT(parsedAmount, { gasLimit: 210000 });
+        : await swapContract.swapKryvexswp(parsedAmount, { gasLimit: 210000 });
 
       setTxState({ status: "pending", hash: swap.hash, error: "" });
       const receipt = await swap.wait();
@@ -199,8 +199,8 @@ export default function SwapWidget() {
       const usdtBalance = await getTokenBalance(mockUsdtContractAddress);
       setMockUsdtBalance(ethers.utils.formatUnits(usdtBalance, 18));
 
-      const bftBalance = await getTokenBalance(mockBftContractAddress);
-      setMockBftBalance(ethers.utils.formatUnits(bftBalance, 18));
+      const KryvexswpBalance = await getTokenBalance(mockKryvexswpContractAddress);
+      setMockKryvexswpBalance(ethers.utils.formatUnits(KryvexswpBalance, 18));
     } catch (error) {
       console.error("Error fetching balances:", error);
     }
@@ -244,17 +244,17 @@ export default function SwapWidget() {
           const provider = new ethers.providers.Web3Provider(walletProvider);
           const signer = await provider.getSigner();
           const contract = new Contract(swapContractAddress, SwapAbi, signer);
-          const [usdtToBftEnabled, bftToUsdtEnabled, usdtToBftBps, bftToUsdtBps] =
+          const [usdtToKryvexswpEnabled, KryvexswpToUsdtEnabled, usdtToKryvexswpBps, KryvexswpToUsdtBps] =
             await Promise.all([
-              contract.usdtToBftFeeEnabled(),
-              contract.bftToUsdtFeeEnabled(),
-              contract.usdtToBftFeeBps(),
-              contract.bftToUsdtFeeBps(),
+              contract.usdtToKryvexswpFeeEnabled(),
+              contract.KryvexswpToUsdtFeeEnabled(),
+              contract.usdtToKryvexswpFeeBps(),
+              contract.KryvexswpToUsdtFeeBps(),
             ]);
-          setUsdtToBftFeeEnabled(usdtToBftEnabled);
-          setBftToUsdtFeeEnabled(bftToUsdtEnabled);
-          setUsdtToBftFeeBps(Number(usdtToBftBps));
-          setBftToUsdtFeeBps(Number(bftToUsdtBps));
+          setUsdtToKryvexswpFeeEnabled(usdtToKryvexswpEnabled);
+          setKryvexswpToUsdtFeeEnabled(KryvexswpToUsdtEnabled);
+          setUsdtToKryvexswpFeeBps(Number(usdtToKryvexswpBps));
+          setKryvexswpToUsdtFeeBps(Number(KryvexswpToUsdtBps));
         } catch (error) {
           console.log(error);
         }
@@ -266,12 +266,12 @@ export default function SwapWidget() {
           const provider = new ethers.providers.Web3Provider(walletProvider);
           const signer = await provider.getSigner();
           const contract = new Contract(swapContractAddress, SwapAbi, signer);
-          const [usdtToBftOn, bftToUsdtOn] = await Promise.all([
-            contract.usdtToBftSwapEnabled(),
-            contract.bftToUsdtSwapEnabled(),
+          const [usdtToKryvexswpOn, KryvexswpToUsdtOn] = await Promise.all([
+            contract.usdtToKryvexswpSwapEnabled(),
+            contract.KryvexswpToUsdtSwapEnabled(),
           ]);
-          setUsdtToBftSwapEnabled(usdtToBftOn);
-          setBftToUsdtSwapEnabled(bftToUsdtOn);
+          setUsdtToKryvexswpSwapEnabled(usdtToKryvexswpOn);
+          setKryvexswpToUsdtSwapEnabled(KryvexswpToUsdtOn);
         } catch (error) {
           console.log(error);
         }
@@ -281,7 +281,7 @@ export default function SwapWidget() {
   }, [isConnected]);
 
   const sellDisplayValue = isRotated || sellAsset === "USDT" ? getAmount : sellAmount;
-  const getDisplayValue = isRotated || getAsset === "BFT" ? sellAmount : getAmount;
+  const getDisplayValue = isRotated || getAsset === "Kryvexswp" ? sellAmount : getAmount;
   const usdtInputAmount = sellAsset === "USDT" ? sellDisplayValue : getDisplayValue;
 
   const usdtAmountNum = parseFloat(usdtInputAmount);
@@ -297,8 +297,8 @@ export default function SwapWidget() {
       : "";
 
   const pauseError = isRotated
-    ? !usdtToBftSwapEnabled && "USDT→BFT swaps are currently paused"
-    : !bftToUsdtSwapEnabled && "BFT→USDT swaps are currently paused";
+    ? !usdtToKryvexswpSwapEnabled && "USDT→Kryvexswp swaps are currently paused"
+    : !KryvexswpToUsdtSwapEnabled && "Kryvexswp→USDT swaps are currently paused";
 
   const getInputFontSize = (amount) => {
     const len = String(amount || "").length;
@@ -308,62 +308,79 @@ export default function SwapWidget() {
   };
 
   return (
-    <div className="swap-widget-shell relative w-full max-w-[360px] xs:max-w-[400px] sm:max-w-[460px] md:max-w-[480px] mx-auto rounded-[28px] sm:rounded-[36px] p-[2px] bg-gradient-to-b from-[#FFE596] via-[#C8952E] to-[#604207] shadow-[0_0_35px_rgba(200,149,46,0.2)] sm:shadow-[0_0_50px_rgba(200,149,46,0.25)]">
-      <div
-        className="swap-widget-panel bg-gradient-to-b from-[#8C6212] via-[#2F1E02] to-[#0A0600] bg-cover bg-center bg-no-repeat rounded-[26px] sm:rounded-[34px] w-full h-full p-4 sm:p-6 shadow-inner"
-        style={{ backgroundImage: "url('/mobile/kryvex-bg.png')" }}
-      >
-        <div className="swap-mobile-heading">
-          <div className="swap-mobile-brand">
-            <span className="swap-mobile-logo-frame">
-              <img src="/brand/logo.png" alt="" />
+    <div className="relative w-full max-w-[440px] lg:max-w-5xl mx-auto font-sans text-[#141B4D] space-y-4">
+      {/* TOP RISOGRAPH BANNER CARD */}
+      <div className="rounded-[18px] bg-[#141B4D] border-2 border-[#141B4D] shadow-[6px_6px_0px_#141B4D] overflow-hidden flex flex-col lg:flex-row">
+        <div className="relative h-24 lg:h-auto lg:w-[38%] bg-gradient-to-br from-[#FDE68A]/50 via-[#FAF6EC] to-[#BFDBFE]/50 flex items-center justify-center overflow-hidden p-4 border-b-2 lg:border-b-0 lg:border-r-2 border-[#141B4D]">
+          {/* Risograph halftone/orbit rings */}
+          <div className="w-20 h-20 rounded-full border-2 border-dashed border-[#1D4ED8]/50 flex items-center justify-center animate-[spin_24s_linear_infinite]">
+            <div className="w-12 h-12 rounded-full border-2 border-[#FF4D2D]/60" />
+          </div>
+          <div className="absolute flex items-center gap-6">
+            <span className="w-9 h-9 rounded-full bg-[#1D4ED8] border-2 border-[#141B4D] shadow-[2px_2px_0px_#141B4D] text-white font-mono font-bold text-xs flex items-center justify-center -rotate-6">
+              K
             </span>
-            <span>KRYVEX</span>
+            <span className="w-9 h-9 rounded-full bg-[#FF4D2D] border-2 border-[#141B4D] shadow-[2px_2px_0px_#141B4D] text-white font-mono font-bold text-xs flex items-center justify-center rotate-6">
+              $
+            </span>
+          </div>
+        </div>
+        <div className="flex-1 text-[#FAF6EC] p-4 sm:p-5 lg:p-6 flex flex-col justify-center gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FFE066] text-[#141B4D]">
+              Workbench Mode
+            </span>
+            <span className="font-mono text-xs text-[#FFE066] font-bold">
+              1 USDT = {getSwapRate || "1.0"} Kryvexswp
+            </span>
+          </div>
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
+            Side-by-Side Token Press
+          </h2>
+          <p className="text-xs sm:text-sm text-[#FAF6EC]/80 max-w-xl">
+            Compare input and settlement side by side on a wide desk with instant on-chain execution.
+          </p>
+        </div>
+      </div>
+
+      {/* MAIN SWAP TICKET CARD */}
+      <div className="rounded-[18px] bg-[#FAF6EC] border-2 border-[#141B4D] shadow-[6px_6px_0px_#141B4D] p-4 sm:p-5 lg:p-6">
+        {/* HEADER */}
+        <div className="flex items-center justify-between mb-4 px-1">
+          <div className="flex items-center gap-3">
+            <h3 className="font-bold text-xl sm:text-2xl text-[#141B4D] tracking-tight">
+              Swap Ticket
+            </h3>
+            <span className="hidden sm:inline-flex font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-white text-[#141B4D] border-2 border-[#141B4D]">
+              {sellAsset} / {getAsset}
+            </span>
           </div>
           <button
             type="button"
-            className="swap-mobile-wallet"
             onClick={() => open()}
-            aria-label={address ? "Manage connected wallet" : "Connect wallet"}
+            className="sm:hidden font-mono text-xs font-bold px-3 py-1.5 rounded-full bg-[#FFE066] text-[#141B4D] border-2 border-[#141B4D] shadow-[2px_2px_0px_#141B4D] hover:brightness-105 active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#141B4D] transition-all cursor-pointer"
           >
-            <i />
             {address
               ? `${address.substring(0, 5)}...${address.substring(address.length - 4)}`
               : "Connect Wallet"}
           </button>
-          <div className="swap-mobile-title">
-            <div>
-              <span className="swap-mobile-eyebrow">BFT / USDT</span>
-              <h1>Liquid Swap</h1>
-            </div>
-            <span className="swap-mobile-slippage">Low slippage</span>
-          </div>
         </div>
 
-        {/* HEADER */}
-        <div className="swap-desktop-heading flex items-center justify-between mb-3.5 sm:mb-5 px-1">
-          <h3 className="font-black text-2xl sm:text-3xl text-transparent bg-clip-text bg-gradient-to-b from-[#FFF2CE] to-[#C8952E] drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-            Swap
-          </h3>
-          <span className="swap-desktop-pair">BFT <i /> USDT</span>
-        </div>
-
-        {/* SWAP CARD BODY */}
-        <div className="swap-card-body">
-          {/* SWAP INPUTS */}
-          <div className="swap-inputs flex flex-col items-center gap-2 relative">
+        {/* SWAP CARD BODY: STACKED ON MOBILE, SIDE-BY-SIDE ON DESKTOP */}
+        <div>
+          <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_180px] items-center gap-2.5 lg:gap-3 relative">
           {/* SELL BOX */}
-          <div className="swap-field w-full rounded-[18px] sm:rounded-[22px] py-3 px-3.5 sm:py-4 sm:px-5 bg-[#050401]/90 border border-[#7C5A14]/40 shadow-[inset_0_2px_8px_rgba(0,0,0,0.8)] hover:border-[#C8952E]/60 transition-colors">
-            <div className="flex justify-between items-center mb-1.5 text-sm sm:text-base">
-              <label className="font-bold text-[#D4B36A]">You pay</label>
-              <span className="text-[#D4B36A] font-semibold text-xs sm:text-sm truncate max-w-[160px] sm:max-w-[220px]">
-                Balance: {sellAsset === "BFT" ? (mockBftBalance || "0") : (mockUsdtBalance || "0")}
+          <div className="w-full min-w-0 rounded-[14px] py-3.5 px-4 sm:py-4 sm:px-5 bg-white border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] transition-colors">
+            <div className="flex justify-between items-center mb-2 text-xs sm:text-sm font-mono">
+              <label className="font-bold uppercase tracking-wider text-[#141B4D]/70">SEND</label>
+              <span className="text-[#141B4D]/80 font-bold text-xs truncate max-w-[170px] sm:max-w-[230px]">
+                Bal: {sellAsset === "Kryvexswp" ? (mockKryvexswpBalance || "0") : (mockUsdtBalance || "0")}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
               {sellAmountLoader ? (
                 <div className="flex-1 flex items-center gap-2 min-w-0 h-10 sm:h-12">
-                  <div className="w-5 h-5 border-2 border-[#C8952E]/30 border-t-[#C8952E] rounded-full animate-spin" />
+                  <div className="w-5 h-5 border-2 border-[#141B4D]/30 border-t-[#141B4D] rounded-full animate-spin" />
                 </div>
               ) : (
                 <input
@@ -375,7 +392,7 @@ export default function SwapWidget() {
                       : handleSellChange(e.target.value);
                   }}
                   style={{ fontSize: getInputFontSize(sellAmount) }}
-                  className="swap-amount-input flex-1 min-w-0 h-10 sm:h-12 bg-transparent outline-none font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#FFF5DC] to-[#C8952E] placeholder:text-[#8C6F32] caret-[#FFF5DC]"
+                  className="swap-amount-input font-mono flex-1 min-w-0 h-10 sm:h-12 bg-transparent outline-none font-bold text-[#141B4D] placeholder:text-[#141B4D]/30 caret-[#FF4D2D]"
                   placeholder="0"
                 />
               )}
@@ -385,13 +402,13 @@ export default function SwapWidget() {
                   setModalTarget("sell");
                   setIsTokenModalOpen(true);
                 }}
-                className="swap-token-button flex-shrink-0 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-gradient-to-b from-[#2A1D06] to-[#120B02] border border-[#A27727] hover:border-[#FFE596] shadow-md transition-all cursor-pointer"
+                className="swap-token-button flex-shrink-0 flex items-center gap-2 px-3.5 py-1.5 sm:py-2 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] border-2 border-[#141B4D] shadow-[2px_2px_0px_#141B4D] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#141B4D] transition-all cursor-pointer"
               >
-                <span className="swap-token-icon w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-[#FFE596] to-[#8C6212] text-black flex items-center justify-center text-xs sm:text-sm font-black shadow-inner">
+                <span className="swap-token-icon w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white text-[#141B4D] flex items-center justify-center text-xs font-bold border border-[#141B4D]">
                   {sellAsset[0]}
                 </span>
-                <span className="swap-token-symbol text-sm sm:text-base font-black text-white">{sellAsset}</span>
-                <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#D4B36A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <span className="swap-token-symbol font-mono text-xs sm:text-sm font-bold text-white">{sellAsset}</span>
+                <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
@@ -399,42 +416,42 @@ export default function SwapWidget() {
           </div>
 
           {/* CENTER SWAP BUTTON */}
-          <div className="relative h-0 w-full flex justify-center z-10">
+          <div className="relative h-0 lg:h-auto w-full lg:w-auto flex justify-center z-10">
             <button
               onClick={handleSwapAssets}
               type="button"
-              className="swap-direction-button absolute -top-4.5 sm:-top-5 w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-[#FFE596] bg-gradient-to-b from-[#8C6212] to-[#1F1403] flex items-center justify-center hover:scale-105 active:scale-95 shadow-[0_4px_12px_rgba(0,0,0,0.6)] transition-all cursor-pointer"
+              className="absolute -top-4.5 sm:-top-5 lg:static w-9 h-9 sm:w-10 sm:h-10 rounded-full border-2 border-[#141B4D] bg-[#FF4D2D] hover:bg-[#E63E20] flex items-center justify-center hover:scale-105 active:scale-95 shadow-[2px_2px_0px_#141B4D] transition-all cursor-pointer"
             >
-              <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#FFE596]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
+              <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white lg:rotate-90" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5" />
               </svg>
             </button>
           </div>
 
           {/* GET BOX */}
-          <div className="swap-field w-full rounded-[18px] sm:rounded-[22px] py-3 px-3.5 sm:py-4 sm:px-5 bg-[#050401]/90 border border-[#7C5A14]/40 shadow-[inset_0_2px_8px_rgba(0,0,0,0.8)] hover:border-[#C8952E]/60 transition-colors">
-            <div className="flex justify-between items-center mb-1.5 text-sm sm:text-base">
-              <label className="font-bold text-[#D4B36A]">You receive</label>
-              <span className="text-[#D4B36A] font-semibold text-xs sm:text-sm truncate max-w-[160px] sm:max-w-[220px]">
-                Balance: {getAsset === "BFT" ? (mockBftBalance || "0") : (mockUsdtBalance || "0")}
+          <div className="w-full min-w-0 rounded-[14px] py-3.5 px-4 sm:py-4 sm:px-5 bg-white border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] transition-colors">
+            <div className="flex justify-between items-center mb-2 text-xs sm:text-sm font-mono">
+              <label className="font-bold uppercase tracking-wider text-[#141B4D]/70">RECEIVE</label>
+              <span className="text-[#141B4D]/80 font-bold text-xs truncate max-w-[170px] sm:max-w-[230px]">
+                Bal: {getAsset === "Kryvexswp" ? (mockKryvexswpBalance || "0") : (mockUsdtBalance || "0")}
               </span>
             </div>
             <div className="flex items-center justify-between gap-2">
               {getAmountLoader ? (
                 <div className="flex-1 flex items-center gap-2 min-w-0 h-10 sm:h-12">
-                  <div className="w-5 h-5 border-2 border-[#C8952E]/30 border-t-[#C8952E] rounded-full animate-spin" />
+                  <div className="w-5 h-5 border-2 border-[#141B4D]/30 border-t-[#141B4D] rounded-full animate-spin" />
                 </div>
               ) : (
                 <input
                   type="text"
-                  value={isRotated || getAsset === "BFT" ? sellAmount : getAmount}
+                  value={isRotated || getAsset === "Kryvexswp" ? sellAmount : getAmount}
                   onChange={(e) => {
-                    isRotated || getAsset === "BFT"
+                    isRotated || getAsset === "Kryvexswp"
                       ? handleSellChange(e.target.value)
                       : handleGetChange(e.target.value);
                   }}
                   style={{ fontSize: getInputFontSize(getAmount) }}
-                  className="swap-amount-input flex-1 min-w-0 h-10 sm:h-12 bg-transparent outline-none font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#FFF5DC] to-[#C8952E] placeholder:text-[#8C6F32] caret-[#FFF5DC]"
+                  className="swap-amount-input font-mono flex-1 min-w-0 h-10 sm:h-12 bg-transparent outline-none font-bold text-[#141B4D] placeholder:text-[#141B4D]/30 caret-[#FF4D2D]"
                   placeholder="0"
                 />
               )}
@@ -444,57 +461,25 @@ export default function SwapWidget() {
                   setModalTarget("get");
                   setIsTokenModalOpen(true);
                 }}
-                className="swap-token-button flex-shrink-0 flex items-center gap-2 sm:gap-2.5 px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-gradient-to-b from-[#2A1D06] to-[#120B02] border border-[#A27727] hover:border-[#FFE596] shadow-md transition-all cursor-pointer"
+                className="swap-token-button flex-shrink-0 flex items-center gap-2 px-3.5 py-1.5 sm:py-2 rounded-full bg-[#141B4D] hover:bg-[#1E2970] border-2 border-[#141B4D] shadow-[2px_2px_0px_#141B4D] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#141B4D] transition-all cursor-pointer"
               >
-                <span className="swap-token-icon w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-[#FFE596] to-[#8C6212] text-black flex items-center justify-center text-xs sm:text-sm font-black shadow-inner">
+                <span className="swap-token-icon w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white text-[#141B4D] flex items-center justify-center text-xs font-bold border border-[#141B4D]">
                   {getAsset[0]}
                 </span>
-                <span className="swap-token-symbol text-sm sm:text-base font-black text-white">{getAsset}</span>
-                <svg className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#D4B36A]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <span className="swap-token-symbol font-mono text-xs sm:text-sm font-bold text-white">{getAsset}</span>
+                <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                 </svg>
               </button>
             </div>
           </div>
-        </div>
 
-        {/* DETAILS SECTION */}
-        <div className="swap-details mt-4 sm:mt-5 px-1 space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-[#D4B36A]">
-          <div className="swap-rate-row flex justify-between items-center">
-            <span className="font-medium text-xs sm:text-sm">Rate</span>
-            <span className="font-bold text-xs sm:text-sm text-white">1 USDT = {getSwapRate || "1.0"} BFT</span>
-          </div>
-          <div className="swap-limits-row flex justify-between items-center">
-            <span className="font-medium text-xs sm:text-sm">Limits</span>
-            <span className="font-bold text-xs sm:text-sm text-white">
-              {minSwapAmountUSDT || "1.0"} - {maxNum > 0 ? maxSwapAmountUSDT : "10000000.0"} USDT
-            </span>
-          </div>
-          <div className="swap-fee-row flex justify-between items-center">
-            <span className="font-medium text-xs sm:text-sm">Fee ({isRotated ? "USDT → BFT" : "BFT → USDT"})</span>
-            <span className="font-bold text-xs sm:text-sm text-white">
-              {(isRotated ? usdtToBftFeeEnabled : bftToUsdtFeeEnabled)
-                ? `${((isRotated ? usdtToBftFeeBps : bftToUsdtFeeBps) / 100).toString()}%`
-                : "0%"}
-            </span>
-          </div>
-        </div>
-
-        {/* ERROR / STATUS MESSAGE CONTAINER - FIXED HEIGHT TO PREVENT LAYOUT SHIFT */}
-        <div className="px-1 mt-2.5 min-h-[20px] sm:min-h-[22px] flex items-center">
-          {pauseError || limitError ? (
-            <p className="text-xs sm:text-sm font-semibold text-red-400 truncate">
-              {pauseError || limitError}
-            </p>
-          ) : null}
-        </div>
-
-        {/* ACTION BUTTON */}
-        <div className="mt-4 sm:mt-5">
+        {/* ACTION BUTTON (4th column on desktop) */}
+        <div className="w-full mt-2 lg:mt-0">
           {!address ? (
             <button
               onClick={() => open()}
-              className="swap-action-button w-full h-12 sm:h-14 rounded-full bg-gradient-to-b from-[#FFE596] via-[#C8952E] to-[#8C6212] hover:brightness-110 active:brightness-95 text-black font-black text-base sm:text-lg shadow-[0_4px_16px_rgba(200,149,46,0.4)] transition-all cursor-pointer tracking-wide uppercase flex items-center justify-center border border-transparent"
+              className="font-mono w-full h-12 sm:h-14 lg:h-[88px] rounded-xl bg-[#FF4D2D] hover:bg-[#E63E20] text-white font-bold text-sm sm:text-base border-2 border-[#141B4D] shadow-[4px_4px_0px_#141B4D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#141B4D] transition-all cursor-pointer tracking-wide flex items-center justify-center"
             >
               Connect Wallet
             </button>
@@ -502,10 +487,10 @@ export default function SwapWidget() {
             <button
               onClick={performSwapTxn}
               disabled={swapLoader || !(isRotated ? getAmount : sellAmount) || !!limitError || !!pauseError}
-              className={`swap-action-button w-full h-12 sm:h-14 rounded-full font-black text-base sm:text-lg transition-all tracking-wide uppercase shadow-lg flex items-center justify-center border ${
+              className={`font-mono w-full h-12 sm:h-14 lg:h-[88px] rounded-xl font-bold text-sm sm:text-base transition-all tracking-wide flex items-center justify-center border-2 border-[#141B4D] px-3 text-center ${
                 swapLoader || !(isRotated ? getAmount : sellAmount) || !!limitError || !!pauseError
-                  ? "bg-[#2A1D06] text-[#6B5323] border-[#4A3714] cursor-not-allowed"
-                  : "bg-gradient-to-b from-[#FFE596] via-[#C8952E] to-[#8C6212] hover:brightness-110 active:brightness-95 text-black border-transparent cursor-pointer shadow-[0_4px_16px_rgba(200,149,46,0.4)]"
+                  ? "bg-[#E5E0D3] text-[#141B4D]/40 cursor-not-allowed shadow-[2px_2px_0px_#141B4D]/40"
+                  : "bg-[#FF4D2D] hover:bg-[#E63E20] text-white cursor-pointer shadow-[4px_4px_0px_#141B4D] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[2px_2px_0px_#141B4D]"
               }`}
             >
               {swapLoader ? (
@@ -518,25 +503,57 @@ export default function SwapWidget() {
               ) : limitError ? (
                 "Amount out of limits"
               ) : (
-                // `${sellAsset}`
-                `Swap ${sellAsset} for ${getAsset}`
+                `Print Swap →`
               )}
             </button>
           )}
           </div>
         </div>
+        </div>
+
+        {/* ERROR / STATUS MESSAGE CONTAINER */}
+        {(pauseError || limitError) && (
+          <div className="px-1 mt-3 flex items-center">
+            <p className="font-mono text-xs font-bold text-[#FF4D2D] truncate">
+              {pauseError || limitError}
+            </p>
+          </div>
+        )}
+        </div>
+
+      {/* BOTTOM 3-COLUMN INFO STRIP (from reference) */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+        <div className="rounded-xl bg-white border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] px-4 py-2.5 flex items-center justify-between">
+          <span className="text-[#141B4D]/70 font-bold uppercase">Rate</span>
+          <span className="font-bold text-[#141B4D]">1 USDT = {getSwapRate || "1.0"} Kryvexswp</span>
+        </div>
+        <div className="rounded-xl bg-white border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] px-4 py-2.5 flex items-center justify-between">
+          <span className="text-[#141B4D]/70 font-bold uppercase">Limits</span>
+          <span className="font-bold text-[#141B4D]">
+            {minSwapAmountUSDT || "1.0"} - {maxNum > 0 ? maxSwapAmountUSDT : "10000000.0"} USDT
+          </span>
+        </div>
+        <div className="rounded-xl bg-white border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] px-4 py-2.5 flex items-center justify-between">
+          <span className="text-[#141B4D]/70 font-bold uppercase">Protocol Fee</span>
+          <span className="font-bold text-[#141B4D]">
+            {(isRotated ? usdtToKryvexswpFeeEnabled : KryvexswpToUsdtFeeEnabled)
+              ? `${((isRotated ? usdtToKryvexswpFeeBps : KryvexswpToUsdtFeeBps) / 100).toString()}%`
+              : "0%"}
+          </span>
+        </div>
+      </div>
 
         {/* TOKEN SELECTOR MODAL */}
         {isTokenModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
             <div
-              className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+              className="absolute inset-0 bg-[#141B4D]/40 backdrop-blur-xs"
               onClick={() => setIsTokenModalOpen(false)}
             />
-            <div className="relative w-full max-w-xs sm:max-w-sm bg-[#081516] border border-[#37cfa3]/40 rounded-3xl p-4 sm:p-6 shadow-[0_20px_60px_rgba(0,0,0,0.75),0_0_30px_rgba(37,192,162,0.15)]">
+            <div className="relative w-full max-w-xs sm:max-w-sm bg-[#FAF6EC] border-2 border-[#141B4D] rounded-2xl p-4 sm:p-6 shadow-[6px_6px_0px_#141B4D]">
               <div className="flex justify-between items-center mb-3 sm:mb-4">
-                <h3 className="font-bold text-lg sm:text-xl text-[#f4fbfa]">Select a token</h3>
-                <button onClick={() => setIsTokenModalOpen(false)} className="text-[#a7c7c0] hover:text-white cursor-pointer transition-colors">
+                <h3 className="font-bold text-lg sm:text-xl text-[#141B4D]">Select a token</h3>
+                <button onClick={() => setIsTokenModalOpen(false)} className="text-[#141B4D]/70 hover:text-[#141B4D] cursor-pointer transition-colors">
                   <svg className="w-5 h-5 sm:w-6 sm:h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
                   </svg>
@@ -566,14 +583,14 @@ export default function SwapWidget() {
                       setGetAmount("");
                       setIsTokenModalOpen(false);
                     }}
-                    className="flex items-center gap-3 w-full p-3 sm:p-3.5 rounded-2xl bg-[#102b27]/90 border border-[#589d91]/25 hover:border-[#34d1a6]/60 transition-colors text-left cursor-pointer"
+                    className="flex items-center gap-3 w-full p-3 sm:p-3.5 rounded-xl bg-white border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] hover:bg-[#FFE066] transition-colors text-left cursor-pointer"
                   >
-                    <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-[#31bfa2] to-[#145d63] border border-[#6ce6ca]/50 text-[#e8fffa] flex items-center justify-center font-black text-sm sm:text-base">
+                    <span className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#1D4ED8] border-2 border-[#141B4D] text-white flex items-center justify-center font-bold text-sm sm:text-base">
                       {token.symbol[0]}
                     </span>
                     <div className="flex flex-col">
-                      <span className="font-bold text-sm sm:text-base text-[#ecf8f6]">{token.symbol}</span>
-                      <span className="text-xs sm:text-sm text-[#97b6ae]">{token.name}</span>
+                      <span className="font-mono font-bold text-sm sm:text-base text-[#141B4D]">{token.symbol}</span>
+                      <span className="text-xs sm:text-sm text-[#141B4D]/70">{token.name}</span>
                     </div>
                   </button>
                 ))}
@@ -581,7 +598,6 @@ export default function SwapWidget() {
             </div>
           </div>
         )}
-      </div>
     </div>
   );
 }
