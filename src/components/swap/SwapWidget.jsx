@@ -330,7 +330,7 @@ export default function SwapWidget() {
           </button>
           <img
             className="swap-mobile-art"
-            src="/mobile/HeroCard-Mobile.png"
+            src="/mobile/HeroCardBorder.png"
             alt=""
           />
           <div className="swap-mobile-title">
