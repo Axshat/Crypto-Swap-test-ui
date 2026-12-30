@@ -54,20 +54,20 @@
 // }
 
 
-export default function Toggle({ enabled, onToggle }) {
+export default function Toggle({ enabled, onToggle, theme = "dark" }) {
   return (
     <label className="flex items-center justify-center mt-3 gap-3">
       <button
         type="button"
         onClick={() => onToggle(!enabled)}
-        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-300 cursor-pointer border ${
+        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-all duration-300 cursor-pointer border-2 border-[#141B4D] ${
           enabled
-            ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] border-[#42d6ac]/60 shadow-[0_0_12px_rgba(66,214,172,0.35)]"
-            : "bg-[#0a1d1f] border-[#42d6ac]/25"
+            ? "bg-[#FFE066] shadow-[2px_2px_0px_#141B4D]"
+            : "bg-[#FAF6EC]"
         }`}
       >
         <span
-          className={`inline-block h-5 w-5 transform rounded-full bg-white transition-transform duration-300 ${
+          className={`inline-block h-4 w-4 transform rounded-full transition-transform duration-300 bg-[#141B4D] ${
             enabled ? "translate-x-5" : "translate-x-1"
           }`}
         />

@@ -1,12 +1,12 @@
 import React from "react";
 
-const RescueInput = ({ theme, placeholder, value, setValue }) => {
+const RescueInput = ({ theme = "dark", placeholder, value, setValue }) => {
   return (
     <input
       type="text"
       value={value}
       onChange={(e) => setValue(e.target.value)}
-      className="w-full bg-[#061112]/90 border border-[#42d6ac]/30 text-[#e6f4f0] placeholder:text-[#86b8ac]/60 px-4 py-2.5 mb-2 rounded-2xl text-sm font-mono focus:outline-none focus:border-[#42d6ac]/75 focus:ring-1 focus:ring-[#42d6ac]/40 transition-all"
+      className="w-full px-4 py-3 mb-2 rounded-2xl text-sm font-mono focus:outline-none transition-all border-2 border-[#141B4D] bg-white text-[#141B4D] placeholder:text-[#141B4D]/45 focus:bg-[#FAF6EC] focus:shadow-[3px_3px_0px_#141B4D]"
       placeholder={`Enter ${placeholder}`}
     />
   );

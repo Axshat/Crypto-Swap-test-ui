@@ -311,19 +311,12 @@ export default function SwapWidget() {
     <div className="relative w-full max-w-[440px] lg:max-w-5xl mx-auto font-sans text-[#141B4D] space-y-4">
       {/* TOP RISOGRAPH BANNER CARD */}
       <div className="rounded-[18px] bg-[#141B4D] border-2 border-[#141B4D] shadow-[6px_6px_0px_#141B4D] overflow-hidden flex flex-col lg:flex-row">
-        <div className="relative h-24 lg:h-auto lg:w-[38%] bg-gradient-to-br from-[#FDE68A]/50 via-[#FAF6EC] to-[#BFDBFE]/50 flex items-center justify-center overflow-hidden p-4 border-b-2 lg:border-b-0 lg:border-r-2 border-[#141B4D]">
-          {/* Risograph halftone/orbit rings */}
-          <div className="w-20 h-20 rounded-full border-2 border-dashed border-[#1D4ED8]/50 flex items-center justify-center animate-[spin_24s_linear_infinite]">
-            <div className="w-12 h-12 rounded-full border-2 border-[#FF4D2D]/60" />
-          </div>
-          <div className="absolute flex items-center gap-6">
-            <span className="w-9 h-9 rounded-full bg-[#1D4ED8] border-2 border-[#141B4D] shadow-[2px_2px_0px_#141B4D] text-white font-mono font-bold text-xs flex items-center justify-center -rotate-6">
-              K
-            </span>
-            <span className="w-9 h-9 rounded-full bg-[#FF4D2D] border-2 border-[#141B4D] shadow-[2px_2px_0px_#141B4D] text-white font-mono font-bold text-xs flex items-center justify-center rotate-6">
-              $
-            </span>
-          </div>
+        <div className="relative h-28 sm:h-32 lg:h-auto lg:w-[38%] bg-[#FAF6EC] flex items-center justify-center overflow-hidden border-b-2 lg:border-b-0 lg:border-r-2 border-[#141B4D]">
+          <img
+            src="/risograph-banner.jpg"
+            alt="Risograph Swap Banner"
+            className="w-full h-full object-cover"
+          />
         </div>
         <div className="flex-1 text-[#FAF6EC] p-4 sm:p-5 lg:p-6 flex flex-col justify-center gap-2">
           <div className="flex items-center justify-between gap-2">

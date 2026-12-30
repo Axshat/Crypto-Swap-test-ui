@@ -308,18 +308,17 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
   ];
 
   return (
-    <div className="w-full max-w-7xl mx-auto border border-[#42d6ac]/40 bg-[#081516]/95 text-[#e6f4f0] rounded-2xl my-10 sm:rounded-3xl p-4 sm:p-6 backdrop-blur-xl shadow-2xl space-y-5">
-      
+    <div className="w-full max-w-7xl mx-auto border-2 border-[#141B4D] rounded-2xl my-10 sm:rounded-[28px] p-4 sm:p-6 bg-[#FAF6EC] text-[#141B4D] shadow-[6px_6px_0px_#141B4D] space-y-5 transition-all duration-300">
       {/* All Options Visible at Once - Flex-Wrap Pill Container */}
-      <div className="flex flex-wrap gap-2 justify-center bg-[#061112] border border-[#42d6ac]/30 rounded-2xl p-2">
+      <div className="flex flex-wrap gap-2 justify-center border-2 border-[#141B4D] bg-white rounded-2xl p-2 shadow-[3px_3px_0px_#141B4D]">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setSwapTab(tab.id)}
-            className={`flex-1 min-w-[100px] sm:min-w-0 min-h-[40px] px-3.5 py-2 rounded-full font-bold uppercase tracking-wider text-[11px] transition-all cursor-pointer text-center select-none ${
+            className={`flex-1 min-w-[100px] sm:min-w-0 min-h-[40px] px-3.5 py-2 rounded-full font-mono font-bold uppercase tracking-wider text-[11px] transition-all cursor-pointer text-center select-none border-2 ${
               swapTab === tab.id
-                ? "bg-gradient-to-b from-[#42d6ac] to-[#1f9d7a] text-[#041210] shadow-lg shadow-[#42d6ac]/20 scale-[1.02]"
-                : "bg-[#081516] border border-[#42d6ac]/30 text-[#86b8ac] hover:border-[#42d6ac]/50 hover:text-[#e6f4f0]"
+                ? "bg-[#FFE066] text-[#141B4D] border-[#141B4D] shadow-[3px_3px_0px_#141B4D]"
+                : "bg-[#FAF6EC] border-transparent text-[#141B4D]/75 hover:border-[#141B4D] hover:text-[#141B4D]"
             }`}
           >
             {tab.label}
@@ -329,53 +328,91 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
 
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">Rate</span>
-          <p className="font-mono text-sm sm:text-base font-bold text-[#e6f4f0] truncate">{getSwapRate || "0.0"}</p>
+        <div className="border-2 border-[#141B4D] bg-white rounded-xl p-3 shadow-[2px_2px_0px_#141B4D]">
+          <span className="text-[10px] font-mono uppercase block font-bold text-[#141B4D]/70">
+            Rate
+          </span>
+          <p className="font-mono text-sm sm:text-base font-bold truncate">
+            {getSwapRate || "0.0"}
+          </p>
         </div>
 
-        <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">USDT Bal</span>
-          <p className="font-mono text-sm sm:text-base font-bold text-[#e6f4f0] truncate">{tokenABalance || "0.0"}</p>
+        <div className="border-2 border-[#141B4D] bg-white rounded-xl p-3 shadow-[2px_2px_0px_#141B4D]">
+          <span className="text-[10px] font-mono uppercase block font-bold text-[#141B4D]/70">
+            USDT Bal
+          </span>
+          <p className="font-mono text-sm sm:text-base font-bold truncate">
+            {tokenABalance || "0.0"}
+          </p>
         </div>
 
-        <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">Kryvexswp Bal</span>
-          <p className="font-mono text-sm sm:text-base font-bold text-[#e6f4f0] truncate">{tokenBBalance || "0.0"}</p>
+        <div className="border-2 border-[#141B4D] bg-white rounded-xl p-3 shadow-[2px_2px_0px_#141B4D]">
+          <span className="text-[10px] font-mono uppercase block font-bold text-[#141B4D]/70">
+            Kryvexswp Bal
+          </span>
+          <p className="font-mono text-sm sm:text-base font-bold truncate">
+            {tokenBBalance || "0.0"}
+          </p>
         </div>
 
-        <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">Accrued</span>
-          <p className="font-mono text-sm sm:text-base font-bold text-[#e6f4f0] truncate">{accruedFees || "0.0"}</p>
+        <div className="border-2 border-[#141B4D] bg-white rounded-xl p-3 shadow-[2px_2px_0px_#141B4D]">
+          <span className="text-[10px] font-mono uppercase block font-bold text-[#141B4D]/70">
+            Accrued
+          </span>
+          <p className="font-mono text-sm sm:text-base font-bold truncate">
+            {accruedFees || "0.0"}
+          </p>
         </div>
 
-        <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">Min Swap</span>
-          <p className="font-mono text-xs font-semibold text-[#e6f4f0] truncate">{minSwapAmount || "0.0"}</p>
+        <div className="border-2 border-[#141B4D] bg-white rounded-xl p-3 shadow-[2px_2px_0px_#141B4D]">
+          <span className="text-[10px] font-mono uppercase block font-bold text-[#141B4D]/70">
+            Min Swap
+          </span>
+          <p className="font-mono text-xs font-semibold truncate">
+            {minSwapAmount || "0.0"}
+          </p>
         </div>
 
-        <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">Max Swap</span>
-          <p className="font-mono text-xs font-semibold text-[#e6f4f0] truncate">
+        <div className="border-2 border-[#141B4D] bg-white rounded-xl p-3 shadow-[2px_2px_0px_#141B4D]">
+          <span className="text-[10px] font-mono uppercase block font-bold text-[#141B4D]/70">
+            Max Swap
+          </span>
+          <p className="font-mono text-xs font-semibold truncate">
             {maxSwapAmount === "0.0" ? "Unlimited" : maxSwapAmount || "0.0"}
           </p>
         </div>
 
-        <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">USDT→Kryvexswp Fee</span>
-          <p className="font-mono text-xs font-semibold text-[#e6f4f0]">
+        <div className="border-2 border-[#141B4D] bg-white rounded-xl p-3 shadow-[2px_2px_0px_#141B4D]">
+          <span className="text-[10px] font-mono uppercase block font-bold text-[#141B4D]/70">
+            USDT→Kryvexswp Fee
+          </span>
+          <p className="font-mono text-xs font-semibold">
             {(Number(usdtToKryvexswpFeeCurrent) / 100).toString()}%{" "}
-            <span className={usdtToKryvexswpFeeEnabled ? "text-emerald-400" : "text-neutral-500"}>
+            <span
+              className={
+                usdtToKryvexswpFeeEnabled
+                  ? "text-[#1D4ED8]"
+                  : "text-[#141B4D]/50"
+              }
+            >
               ({usdtToKryvexswpFeeEnabled ? "On" : "Off"})
             </span>
           </p>
         </div>
 
-        <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">Kryvexswp→USDT Fee</span>
-          <p className="font-mono text-xs font-semibold text-[#e6f4f0]">
+        <div className="border-2 border-[#141B4D] bg-white rounded-xl p-3 shadow-[2px_2px_0px_#141B4D]">
+          <span className="text-[10px] font-mono uppercase block font-bold text-[#141B4D]/70">
+            Kryvexswp→USDT Fee
+          </span>
+          <p className="font-mono text-xs font-semibold">
             {(Number(KryvexswpToUsdtFeeCurrent) / 100).toString()}%{" "}
-            <span className={KryvexswpToUsdtFeeEnabled ? "text-emerald-400" : "text-neutral-500"}>
+            <span
+              className={
+                KryvexswpToUsdtFeeEnabled
+                  ? "text-[#1D4ED8]"
+                  : "text-[#141B4D]/50"
+              }
+            >
               ({KryvexswpToUsdtFeeEnabled ? "On" : "Off"})
             </span>
           </p>
@@ -383,9 +420,8 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
       </div>
 
       {/* Main Interactive Form Body */}
-      <div className="w-full bg-[#061112]/90 border border-[#42d6ac]/40 rounded-2xl p-4 sm:p-5 space-y-4">
-        
-        <h3 className="text-xs uppercase tracking-widest text-[#86b8ac] font-bold border-b border-[#42d6ac]/30 pb-2">
+      <div className="w-full border-2 border-[#141B4D] bg-white rounded-2xl p-4 sm:p-5 space-y-4 shadow-[3px_3px_0px_#141B4D]">
+        <h3 className="text-xs font-mono uppercase tracking-widest font-bold border-b-2 border-[#141B4D]/20 pb-2 text-[#141B4D]">
           {(swapTab === "swapRate" && "Set Swap Rate (1 USDT)") ||
             (swapTab === "swapLimits" && "Set Swap Limits") ||
             (swapTab === "swapFee" && "Configure Fee Rates (Basis Points)") ||
@@ -396,27 +432,29 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
         {swapTab === "swapFee" ? (
           <div className="space-y-4">
             <div className="space-y-2">
-              <label className="text-xs text-[#e6f4f0]/80 block font-medium">USDT → Kryvexswp Fee (100 = 1%)</label>
+              <label className="text-xs block font-mono font-bold text-[#141B4D]/80">
+                USDT → Kryvexswp Fee (100 = 1%)
+              </label>
               <input
                 type="text"
                 value={usdtToKryvexswpFeeInput}
                 onChange={(e) => setUsdtToKryvexswpFeeInput(e.target.value)}
-                className="w-full bg-[#081516] border border-[#42d6ac]/40 text-[#e6f4f0] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:border-[#42d6ac]"
+                className="w-full border-2 border-[#141B4D] bg-[#FAF6EC] text-[#141B4D] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:shadow-[2px_2px_0px_#141B4D] transition-all"
                 placeholder="Enter BPS (e.g. 100)"
               />
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={setUsdtToKryvexswpFeeFunction}
-                  className="h-11 rounded-full bg-gradient-to-b from-[#42d6ac] to-[#1f9d7a] text-[#041210] font-bold uppercase tracking-wider text-[11px]"
+                  className="h-11 rounded-full bg-[#FFE066] text-[#141B4D] border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] font-mono font-bold uppercase tracking-wider text-[11px] cursor-pointer hover:brightness-105 transition-all"
                 >
                   Update Rate
                 </button>
                 <button
                   onClick={toggleUsdtToKryvexswpFeeFunction}
-                  className={`h-11 rounded-full font-bold uppercase tracking-wider text-[11px] border ${
+                  className={`h-11 rounded-full font-mono font-bold uppercase tracking-wider text-[11px] border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] cursor-pointer transition-all ${
                     usdtToKryvexswpFeeEnabled
-                      ? "bg-rose-500/10 border-rose-500/30 text-rose-400"
-                      : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+                      ? "bg-[#FEE2E2] text-[#B91C1C] hover:brightness-95"
+                      : "bg-[#DBEAFE] text-[#1D4ED8] hover:brightness-95"
                   }`}
                 >
                   {usdtToKryvexswpFeeEnabled ? "Disable" : "Enable"}
@@ -425,27 +463,29 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs text-[#e6f4f0]/80 block font-medium">Kryvexswp → USDT Fee (100 = 1%)</label>
+              <label className="text-xs block font-mono font-bold text-[#141B4D]/80">
+                Kryvexswp → USDT Fee (100 = 1%)
+              </label>
               <input
                 type="text"
                 value={KryvexswpToUsdtFeeInput}
                 onChange={(e) => setKryvexswpToUsdtFeeInput(e.target.value)}
-                className="w-full bg-[#081516] border border-[#42d6ac]/40 text-[#e6f4f0] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:border-[#42d6ac]"
+                className="w-full border-2 border-[#141B4D] bg-[#FAF6EC] text-[#141B4D] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:shadow-[2px_2px_0px_#141B4D] transition-all"
                 placeholder="Enter BPS (e.g. 100)"
               />
               <div className="grid grid-cols-2 gap-2">
                 <button
                   onClick={setKryvexswpToUsdtFeeFunction}
-                  className="h-11 rounded-full bg-gradient-to-b from-[#42d6ac] to-[#1f9d7a] text-[#041210] font-bold uppercase tracking-wider text-[11px]"
+                  className="h-11 rounded-full bg-[#FFE066] text-[#141B4D] border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] font-mono font-bold uppercase tracking-wider text-[11px] cursor-pointer hover:brightness-105 transition-all"
                 >
                   Update Rate
                 </button>
                 <button
                   onClick={toggleKryvexswpToUsdtFeeFunction}
-                  className={`h-11 rounded-full font-bold uppercase tracking-wider text-[11px] border ${
+                  className={`h-11 rounded-full font-mono font-bold uppercase tracking-wider text-[11px] border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] cursor-pointer transition-all ${
                     KryvexswpToUsdtFeeEnabled
-                      ? "bg-rose-500/10 border-rose-500/30 text-rose-400"
-                      : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+                      ? "bg-[#FEE2E2] text-[#B91C1C] hover:brightness-95"
+                      : "bg-[#DBEAFE] text-[#1D4ED8] hover:brightness-95"
                   }`}
                 >
                   {KryvexswpToUsdtFeeEnabled ? "Disable" : "Enable"}
@@ -453,25 +493,27 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
               </div>
             </div>
 
-            <div className="border-t border-[#42d6ac]/30 pt-3 space-y-2">
-              <label className="text-xs uppercase text-[#86b8ac] font-bold block">Withdraw Accrued Fees</label>
+            <div className="border-t-2 border-[#141B4D]/20 pt-3 space-y-2">
+              <label className="text-xs font-mono uppercase font-bold block text-[#141B4D]">
+                Withdraw Accrued Fees
+              </label>
               <input
                 type="text"
                 value={withdrawTo}
                 onChange={(e) => setWithdrawTo(e.target.value)}
-                className="w-full bg-[#081516] border border-[#42d6ac]/40 text-[#e6f4f0] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:border-[#42d6ac]"
+                className="w-full border-2 border-[#141B4D] bg-[#FAF6EC] text-[#141B4D] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:shadow-[2px_2px_0px_#141B4D] transition-all"
                 placeholder="Recipient address (0x...)"
               />
               <input
                 type="text"
                 value={withdrawAmount}
                 onChange={(e) => setWithdrawAmount(e.target.value)}
-                className="w-full bg-[#081516] border border-[#42d6ac]/40 text-[#e6f4f0] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:border-[#42d6ac]"
+                className="w-full border-2 border-[#141B4D] bg-[#FAF6EC] text-[#141B4D] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:shadow-[2px_2px_0px_#141B4D] transition-all"
                 placeholder="Amount (USDT)"
               />
               <button
                 onClick={withdrawFeesFunction}
-                className="w-full h-11 rounded-full bg-gradient-to-b from-[#42d6ac] to-[#1f9d7a] text-[#041210] font-bold uppercase tracking-wider text-[11px] mt-1"
+                className="w-full h-11 rounded-full bg-[#FFE066] text-[#141B4D] border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] font-mono font-bold uppercase tracking-wider text-[11px] mt-1 cursor-pointer hover:brightness-105 transition-all"
               >
                 Withdraw
               </button>
@@ -480,34 +522,40 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
         ) : swapTab === "swapLimits" ? (
           <div className="space-y-3">
             <div>
-              <label className="text-xs text-[#e6f4f0]/80 block font-medium mb-1">Minimum Amount</label>
+              <label className="text-xs block font-mono font-bold mb-1 text-[#141B4D]/80">
+                Minimum Amount
+              </label>
               <input
                 type="text"
                 value={minLimitInput}
                 onChange={(e) => setMinLimitInput(e.target.value)}
-                className="w-full bg-[#081516] border border-[#42d6ac]/40 text-[#e6f4f0] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:border-[#42d6ac]"
+                className="w-full border-2 border-[#141B4D] bg-[#FAF6EC] text-[#141B4D] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:shadow-[2px_2px_0px_#141B4D] transition-all"
                 placeholder="Min USDT amount"
               />
             </div>
             <div>
-              <label className="text-xs text-[#e6f4f0]/80 block font-medium mb-1">Maximum Amount</label>
+              <label className="text-xs block font-mono font-bold mb-1 text-[#141B4D]/80">
+                Maximum Amount
+              </label>
               <input
                 type="text"
                 value={maxLimitInput}
                 onChange={(e) => setMaxLimitInput(e.target.value)}
-                className="w-full bg-[#081516] border border-[#42d6ac]/40 text-[#e6f4f0] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:border-[#42d6ac]"
+                className="w-full border-2 border-[#141B4D] bg-[#FAF6EC] text-[#141B4D] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:shadow-[2px_2px_0px_#141B4D] transition-all"
                 placeholder="Max USDT amount (0 = unlimited)"
               />
             </div>
           </div>
         ) : (
           <div className="space-y-1.5">
-            <label className="text-xs text-[#e6f4f0]/80 block font-medium">Amount</label>
+            <label className="text-xs block font-mono font-bold text-[#141B4D]/80">
+              Amount
+            </label>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              className="w-full bg-[#081516] border border-[#42d6ac]/40 text-[#e6f4f0] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:border-[#42d6ac]"
+              className="w-full border-2 border-[#141B4D] bg-[#FAF6EC] text-[#141B4D] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:bg-white focus:shadow-[2px_2px_0px_#141B4D] transition-all"
               placeholder="Enter amount"
             />
           </div>
@@ -516,7 +564,7 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
         {swapTab !== "swapFee" && (
           <button
             onClick={handleOnClick}
-            className="w-full h-11 rounded-full bg-gradient-to-b from-[#42d6ac] to-[#1f9d7a] active:scale-[0.99] text-black font-black uppercase tracking-wider text-[11px] shadow-lg cursor-pointer transition-all mt-2"
+            className="w-full h-11 rounded-full bg-[#FFE066] hover:brightness-105 active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0px_#141B4D] text-[#141B4D] border-2 border-[#141B4D] shadow-[4px_4px_0px_#141B4D] font-mono font-bold uppercase tracking-wider text-[11px] cursor-pointer transition-all mt-2"
           >
             Submit Transaction
           </button>
