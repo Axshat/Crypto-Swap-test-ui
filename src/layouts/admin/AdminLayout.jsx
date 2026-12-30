@@ -11,16 +11,14 @@ const AdminLayout = () => {
   const [adminLoginUsingWallet, setAdminLoginUsingWallet] = useState(false);
 
   return (
-    <div className="relative flex min-h-screen w-full overflow-hidden bg-[#FAF6EC] text-[#141B4D] font-sans">
-      {adminLoginUsingWallet && (
-        <Sidebar
-          theme={theme}
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          disconnect={disconnect}
-          setAdminLoginUsingWallet={setAdminLoginUsingWallet}
-        />
-      )}
+    <div className="relative flex min-h-screen w-full overflow-hidden">
+      <Sidebar
+        theme={theme}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        disconnect={disconnect}
+        setAdminLoginUsingWallet={setAdminLoginUsingWallet}
+      />
 
       <main className="flex-1 min-w-0">
         <Outlet

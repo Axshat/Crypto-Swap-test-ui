@@ -502,26 +502,35 @@ export default function AdminDashboard() {
       //     </button>
       //   </motion.div>
       // </div>
-      <div className="relative min-h-screen flex items-center justify-center p-6 overflow-hidden w-full bg-[#FAF6EC] text-[#141B4D] font-sans transition-colors duration-300">
+      <div className="relative min-h-screen flex items-center justify-center p-6 overflow-hidden w-full bg-bg-primary text-text-primary transition-colors duration-300">
+        {/* 🌌 IMMERSIVE GLOBAL BACKGROUND GLOWS */}
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
+          <div className="absolute top-[20%] left-[-10%] w-[60vw] h-[60vw] blur-[150px] rounded-full bg-brand-primary/[0.03] transition-all duration-300" />
+          <div className="absolute bottom-[20%] right-[-10%] w-[60vw] h-[60vw] blur-[180px] rounded-full bg-brand-primary/[0.03] transition-all duration-300" />
+        </div>
+
         {/* MATRIX BACKGROUND GRID */}
-        <div className="absolute inset-0 bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none z-0 opacity-15 bg-[linear-gradient(to_right,#141B4D_1px,transparent_1px),linear-gradient(to_bottom,#141B4D_1px,transparent_1px)] transition-all duration-300" />
+        <div className="absolute inset-0 bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none z-0 opacity-20 bg-[linear-gradient(to_right,var(--border-subtle)_1px,transparent_1px),linear-gradient(to_bottom,var(--border-subtle)_1px,transparent_1px)] transition-all duration-300" />
 
         {/* LOGIN CARD */}
         <motion.div
           initial={{ opacity: 0, scale: 0.9, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.6, type: "spring" }}
-          className="relative z-10 w-full max-w-md border-2 border-[#141B4D] bg-white text-[#141B4D] rounded-[28px] p-8 transition-all duration-300 shadow-[6px_6px_0px_#141B4D]"
+          className="relative z-10 w-full max-w-md border border-border-subtle bg-bg-card text-text-primary rounded-[36px] p-8 backdrop-blur-3xl transition-all duration-300 shadow-2xl"
         >
+          {/* Ambient inner glow */}
+          <div className="absolute inset-0 rounded-[36px] shadow-[inset_0_0_80px_rgba(255,255,255,0.02)] pointer-events-none" />
+
           {/* HEADER */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 rounded-2xl bg-[#FFE066] border-2 border-[#141B4D] shadow-[3px_3px_0px_#141B4D] flex items-center justify-center text-3xl mx-auto mb-4 text-[#141B4D]">
+            <div className="w-16 h-16 rounded-2xl bg-brand-primary flex items-center justify-center text-3xl mx-auto shadow-[0_0_30px_var(--color-brand-primary)] mb-4">
               ⚙️
             </div>
-            <h2 className="text-2xl font-black tracking-wide text-[#141B4D] transition-colors">
+            <h2 className="text-2xl font-black tracking-wide text-text-primary transition-colors">
               ADMIN LOGIN TERMINAL
             </h2>
-            <p className="text-[10px] font-mono uppercase tracking-widest mt-1.5 font-bold text-[#141B4D]/70 transition-colors">
+            <p className="text-[10px] uppercase tracking-widest mt-1.5 font-bold text-text-muted transition-colors">
               Authorized Operations Only
             </p>
           </div>
@@ -558,14 +567,14 @@ export default function AdminDashboard() {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-4 border-2 border-[#141B4D] bg-[#FEE2E2] text-[#B91C1C] text-xs rounded-xl font-mono text-center font-bold uppercase tracking-wider transition-colors mb-3"
+              className="p-4 border border-rose-500/20 bg-rose-500/10 text-rose-500 text-xs rounded-xl font-mono text-center font-bold uppercase tracking-wider transition-colors mb-2"
             >
               ⚠ {loginError}
             </motion.div>
           )}
           <button
             onClick={() => { open() }}
-            className="w-full py-4 rounded-full bg-[#FFE066] hover:brightness-105 text-[#141B4D] font-mono font-bold uppercase tracking-widest text-xs border-2 border-[#141B4D] shadow-[4px_4px_0px_#141B4D] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[2px_2px_0px_#141B4D] cursor-pointer transition-all disabled:opacity-50"
+            className="w-full py-4.5 rounded-2xl bg-brand-primary hover:bg-brand-primary-hover text-black font-black uppercase tracking-widest text-[11px] shadow-[0_0_20px_var(--color-brand-primary)] cursor-pointer transition-all disabled:opacity-50"
           >
             {isLoggingIn ? "Authenticating..." : "🔑 Connect wallet"}
           </button>
@@ -578,47 +587,73 @@ export default function AdminDashboard() {
     <>
       {fullPageLoader && <FullPageLoader />}
 
-      <div className="relative min-h-screen w-full bg-[#FAF6EC] text-[#141B4D] font-sans transition-colors duration-300">
+      <div
+        className={`relative min-h-screen w-full transition-colors duration-300 ${theme === "dark" ? "bg-[#050d0e] text-[#e6f4f0]" : "bg-slate-50 text-slate-900"}`}
+      >
+        {/* 🌌 IMMERSIVE GLOBAL BACKGROUND GLOWS */}
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
+          <div
+            className={`absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] blur-[150px] rounded-full transition-all duration-300 ${theme === "dark" ? "bg-[#42d6ac]/[0.06]" : "bg-[#42d6ac]/[0.03]"}`}
+          />
+          <div
+            className={`absolute bottom-[20%] right-[-10%] w-[60vw] h-[60vw] blur-[180px] rounded-full transition-all duration-300 ${theme === "dark" ? "bg-[#1f9d7a]/[0.06]" : "bg-[#1f9d7a]/[0.02]"}`}
+          />
+        </div>
+
         {/* MATRIX BACKGROUND GRID */}
-        <div className="absolute inset-0 bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none z-0 opacity-15 bg-[linear-gradient(to_right,#141B4D_1px,transparent_1px),linear-gradient(to_bottom,#141B4D_1px,transparent_1px)] transition-all duration-300" />
+        <div
+          className={`absolute inset-0 bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none z-0 transition-all duration-300 ${theme === "dark" ? "opacity-40 bg-[linear-gradient(to_right,#ffffff01_1px,transparent_1px),linear-gradient(to_bottom,#ffffff01_1px,transparent_1px)]" : "opacity-[0.02] bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)]"}`}
+        />
 
         {/* RIGHT MAIN CONTENT AREA */}
         <div className="relative z-10 min-h-screen pt-24 pb-16 px-6 lg:px-8 overflow-y-auto w-full flex flex-col justify-start">
           <div className="max-w-7xl mx-auto w-full">
             {/* HEADER SECTION */}
-            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12 border-b-2 border-[#141B4D]/20 pb-8 transition-colors duration-300">
+            <div
+              className={`flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12 border-b pb-8 transition-colors duration-300 ${theme === "dark" ? "border-[#42d6ac]/15" : "border-slate-200"}`}
+            >
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#1D4ED8] animate-pulse" />
-                  <span className="text-xs font-mono uppercase tracking-[0.25em] text-[#1D4ED8] font-bold">
+                  <span className="w-2 h-2 rounded-full bg-[#42d6ac] animate-pulse shadow-[0_0_8px_#42d6ac]" />
+                  <span className="text-xs uppercase tracking-[0.25em] text-[#42d6ac] font-bold">
                     Kryvex Admin
                   </span>
                 </div>
-                <h1 className="text-4xl font-black text-[#141B4D]">
+                <h1
+                  className={`text-4xl font-black transition-colors ${theme === "dark" ? "bg-gradient-to-r from-[#e6f4f0] via-[#a4f4dd] to-[#42d6ac] bg-clip-text text-transparent" : "text-slate-900"}`}
+                >
                   DeFi Control Center
                 </h1>
-                <p className="text-sm mt-1 text-[#141B4D]/75 font-mono">
+                <p
+                  className={`text-sm mt-1 transition-colors ${theme === "dark" ? "text-[#86b8ac]" : "text-slate-600"}`}
+                >
                   Configure active markets, adjust oracle prices, and audit
                   protocol swap logs.
                 </p>
               </div>
 
-              <div className="lg:hidden flex flex-wrap items-center gap-3 border-2 border-[#141B4D] bg-white rounded-2xl p-1.5 shadow-[3px_3px_0px_#141B4D]">
+              <div
+                className={`lg:hidden flex flex-wrap items-center gap-3 border rounded-2xl p-1.5 backdrop-blur-md transition-colors ${theme === "dark" ? "bg-[#081516]/85 border-[#42d6ac]/25" : "bg-white border-slate-200 shadow-sm"}`}
+              >
                 <div className="grid grid-cols-2 gap-1.5 flex-1 flex">
                   <button
                     onClick={() => setActiveTab("tokens")}
-                    className={`px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer border-2 ${activeTab === "tokens"
-                        ? "bg-[#FFE066] text-[#141B4D] border-[#141B4D] shadow-[2px_2px_0px_#141B4D]"
-                        : "border-transparent text-[#141B4D]/75 hover:text-[#141B4D] hover:bg-[#FAF6EC]"
+                    className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeTab === "tokens"
+                        ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] text-[#041210] shadow-[0_0_15px_rgba(66,214,172,0.3)]"
+                        : theme === "dark"
+                          ? "text-[#86b8ac] hover:text-[#e6f4f0]"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                   >
                     🪙 Token Config
                   </button>
                   <button
                     onClick={() => setActiveTab("transactions")}
-                    className={`px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer border-2 ${activeTab === "transactions"
-                        ? "bg-[#FFE066] text-[#141B4D] border-[#141B4D] shadow-[2px_2px_0px_#141B4D]"
-                        : "border-transparent text-[#141B4D]/75 hover:text-[#141B4D] hover:bg-[#FAF6EC]"
+                    className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeTab === "transactions"
+                        ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] text-[#041210] shadow-[0_0_15px_rgba(66,214,172,0.3)]"
+                        : theme === "dark"
+                          ? "text-[#86b8ac] hover:text-[#e6f4f0]"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                   >
                     📊 Auditor ({transactions.length})
@@ -629,7 +664,7 @@ export default function AdminDashboard() {
                     disconnect();
                     setAdminLoginUsingWallet(false);
                   }}
-                  className="px-4 py-2 rounded-xl text-xs font-mono font-bold uppercase tracking-wider text-[#B91C1C] bg-[#FEE2E2] border-2 border-[#141B4D] cursor-pointer transition-all"
+                  className="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider text-rose-500 hover:bg-rose-500/10 cursor-pointer transition-all font-bold"
                 >
                   🚪 Logout
                 </button>
@@ -638,105 +673,105 @@ export default function AdminDashboard() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
               {/* Card 1 */}
-              <div className="relative overflow-hidden rounded-[24px] border-2 border-[#141B4D] bg-white text-[#141B4D] p-5 shadow-[4px_4px_0px_#141B4D] transition-all duration-200 hover:-translate-y-0.5">
-                <div className="absolute inset-x-0 top-0 h-1.5 bg-[#FFE066] border-b border-[#141B4D]" />
+              <div className="relative overflow-hidden rounded-[28px] border border-border-subtle bg-bg-surface text-text-primary p-5 backdrop-blur-md transition-all duration-300 shadow-[0_12px_30px_rgba(15,23,42,0.22)]">
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-primary to-brand-primary-hover" />
                 <div className="relative">
                   <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#141B4D] bg-[#FFE066] text-lg shadow-[2px_2px_0px_#141B4D]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-brand-primary/25 bg-brand-primary/10 text-lg shadow-[0_0_18px_rgba(99,102,241,0.18)]">
                       🪙
                     </div>
-                    <span className="rounded-full border-2 border-[#141B4D] bg-[#DBEAFE] px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">
+                    <span className="rounded-full border border-brand-primary/25 bg-brand-primary/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-brand-primary">
                       Live
                     </span>
                   </div>
 
-                  <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#141B4D]/70 font-bold">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-text-muted font-bold">
                     Active Assets
                   </p>
-                  <h2 className="mt-3 text-3xl font-black font-mono text-[#141B4D]">
+                  <h2 className="mt-3 text-3xl font-black font-mono text-text-primary transition-colors">
                     {tokensLoading ? "..." : Object.keys(tokens).length}
                   </h2>
-                  <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-[#1D4ED8] font-mono">
-                    <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
+                  <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-brand-primary font-mono">
+                    <span className="h-2 w-2 rounded-full bg-brand-primary" />
                     <span>Systems Operational</span>
                   </div>
                 </div>
               </div>
 
               {/* Card 2 */}
-              <div className="relative overflow-hidden rounded-[24px] border-2 border-[#141B4D] bg-white text-[#141B4D] p-5 shadow-[4px_4px_0px_#141B4D] transition-all duration-200 hover:-translate-y-0.5">
-                <div className="absolute inset-x-0 top-0 h-1.5 bg-[#FFE066] border-b border-[#141B4D]" />
+              <div className="relative overflow-hidden rounded-[28px] border border-border-subtle bg-bg-surface text-text-primary p-5 backdrop-blur-md transition-all duration-300 shadow-[0_12px_30px_rgba(15,23,42,0.22)]">
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-primary to-brand-primary-hover" />
                 <div className="relative">
                   <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#141B4D] bg-[#FFE066] text-lg shadow-[2px_2px_0px_#141B4D]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-brand-primary/25 bg-brand-primary/10 text-lg shadow-[0_0_18px_rgba(99,102,241,0.18)]">
                       📈
                     </div>
-                    <span className="rounded-full border-2 border-[#141B4D] bg-[#DBEAFE] px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">
+                    <span className="rounded-full border border-brand-primary/25 bg-brand-primary/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-brand-primary">
                       Audit
                     </span>
                   </div>
 
-                  <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#141B4D]/70 font-bold">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-text-muted font-bold">
                     Logged Swaps
                   </p>
-                  <h2 className="mt-3 text-3xl font-black font-mono text-[#141B4D]">
+                  <h2 className="mt-3 text-3xl font-black font-mono text-text-primary transition-colors">
                     {txsLoading ? "..." : transactions.length}
                   </h2>
-                  <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-[#1D4ED8] font-mono">
-                    <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
+                  <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-brand-primary font-mono">
+                    <span className="h-2 w-2 rounded-full bg-brand-primary" />
                     <span>Complete Auditor Log</span>
                   </div>
                 </div>
               </div>
 
               {/* Card 3 */}
-              <div className="relative overflow-hidden rounded-[24px] border-2 border-[#141B4D] bg-white text-[#141B4D] p-5 shadow-[4px_4px_0px_#141B4D] transition-all duration-200 hover:-translate-y-0.5">
-                <div className="absolute inset-x-0 top-0 h-1.5 bg-[#1D4ED8] border-b border-[#141B4D]" />
+              <div className="relative overflow-hidden rounded-[28px] border border-border-subtle bg-bg-surface text-text-primary p-5 backdrop-blur-md transition-all duration-300 shadow-[0_12px_30px_rgba(15,23,42,0.22)]">
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-brand-primary" />
                 <div className="relative">
                   <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#141B4D] bg-[#FAF6EC] text-lg shadow-[2px_2px_0px_#141B4D]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-lg shadow-[0_0_18px_rgba(16,185,129,0.16)]">
                       ⛓️
                     </div>
-                    <span className="rounded-full border-2 border-[#141B4D] bg-[#DBEAFE] px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">
+                    <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-emerald-500">
                       Verified
                     </span>
                   </div>
 
-                  <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#141B4D]/70 font-bold">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-text-muted font-bold">
                     Latest Tx status
                   </p>
-                  <h2 className="mt-3 truncate text-xl font-bold font-mono text-[#141B4D]">
+                  <h2 className="mt-3 truncate text-xl font-bold font-mono text-text-primary transition-colors">
                     {transactions.length > 0
                       ? transactions[0].txHash.substring(0, 14) + "..."
                       : "No Swaps"}
                   </h2>
-                  <div className="mt-4 flex items-center gap-2 text-[10px] font-mono font-bold text-[#1D4ED8]">
-                    <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
+                  <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-emerald-500">
+                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
                     <span>Verified Block Index</span>
                   </div>
                 </div>
               </div>
 
               {/* Card 4 */}
-              <div className="relative overflow-hidden rounded-[24px] border-2 border-[#141B4D] bg-white text-[#141B4D] p-5 shadow-[4px_4px_0px_#141B4D] transition-all duration-200 hover:-translate-y-0.5">
-                <div className="absolute inset-x-0 top-0 h-1.5 bg-[#1D4ED8] border-b border-[#141B4D]" />
+              <div className="relative overflow-hidden rounded-[28px] border border-border-subtle bg-bg-surface text-text-primary p-5 backdrop-blur-md transition-all duration-300 shadow-[0_12px_30px_rgba(15,23,42,0.22)]">
+                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 to-emerald-500" />
                 <div className="relative">
                   <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#141B4D] bg-[#FAF6EC] text-lg shadow-[2px_2px_0px_#141B4D]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-400/25 bg-amber-400/10 text-lg shadow-[0_0_18px_rgba(251,191,36,0.16)]">
                       🛰️
                     </div>
-                    <span className="rounded-full border-2 border-[#141B4D] bg-[#FFE066] px-2.5 py-0.5 text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-[#141B4D]">
+                    <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-amber-400">
                       Sync
                     </span>
                   </div>
 
-                  <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#141B4D]/70 font-bold">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-text-muted font-bold">
                     Oracle Sync State
                   </p>
-                  <h2 className="mt-3 text-3xl font-black font-mono text-[#1D4ED8]">
+                  <h2 className="mt-3 text-3xl font-black font-mono text-emerald-500 transition-colors">
                     100%
                   </h2>
-                  <div className="mt-4 text-[10px] font-mono text-[#141B4D]/70">
+                  <div className="mt-4 text-[10px] text-text-muted">
                     Sync: simulated LP oracle
                   </div>
                 </div>
@@ -760,7 +795,10 @@ export default function AdminDashboard() {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -15 }}
-                  className="border-2 border-[#141B4D] rounded-[28px] p-6 lg:p-8 bg-white text-[#141B4D] shadow-[6px_6px_0px_#141B4D] transition-all duration-300"
+                  className={`border rounded-[32px] p-6 lg:p-8 backdrop-blur-xl transition-all duration-300 ${theme === "dark"
+                      ? "bg-[#0a0a0c]/60 border-white/5 text-white"
+                      : "bg-white border-slate-200 shadow-xl text-slate-900"
+                    }`}
                 >
                   <SwapStatusFunctions
                     theme={theme}
@@ -773,10 +811,16 @@ export default function AdminDashboard() {
 
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
                     <div>
-                      <h2 className="text-2xl font-black text-[#141B4D]">
+                      <h2
+                        className={`text-2xl font-black transition-colors ${theme === "dark" ? "text-white" : "text-slate-900"
+                          }`}
+                      >
                         Swap Auditor & logs
                       </h2>
-                      <p className="text-xs mt-1 font-mono text-[#141B4D]/70">
+                      <p
+                        className={`text-xs mt-1 transition-colors ${theme === "dark" ? "text-slate-500" : "text-slate-500"
+                          }`}
+                      >
                         Real-time audit log of user swap routes and verified
                         transaction hashes.
                       </p>
@@ -787,26 +831,32 @@ export default function AdminDashboard() {
                         type="text"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full border-2 border-[#141B4D] bg-[#FAF6EC] text-[#141B4D] placeholder:text-[#141B4D]/45 px-4 py-2.5 pl-10 rounded-2xl text-xs font-mono focus:outline-none focus:bg-white focus:shadow-[2px_2px_0px_#141B4D] transition-all"
+                        className={`w-full border px-4 py-2.5 pl-10 rounded-2xl text-xs focus:outline-none transition-all ${theme === "dark"
+                            ? "bg-slate-950/80 border-white/10 focus:border-brand-primary/30 text-white placeholder-slate-600"
+                            : "bg-slate-50 border-slate-200 focus:border-brand-primary/30 text-slate-900 placeholder-slate-400"
+                          }`}
                         placeholder="Search by User, Asset, or Hash..."
                       />
-                      <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#141B4D]/60 text-xs pointer-events-none">
+                      <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">
                         🔍
                       </div>
                     </div>
                   </div>
 
                   {txsLoading ? (
-                    <div className="text-center py-12 text-[#141B4D]/60 font-mono text-xs uppercase tracking-wider">
+                    <div className="text-center py-12 text-slate-500 font-mono text-xs uppercase tracking-wider">
                       Loading auditing indexes...
                     </div>
                   ) : (
                     <div className="flex flex-col gap-10">
                       <div>
-                        <h3 className="text-sm font-black font-mono uppercase tracking-wider mb-4 flex items-center gap-2 text-[#141B4D]">
-                          <span className="text-[#1D4ED8]">USDT</span>
-                          <span className="text-[#141B4D]/50">→</span>
-                          <span className="text-[#1D4ED8]">Kryvexswp</span>
+                        <h3
+                          className={`text-sm font-black uppercase tracking-wider mb-4 flex items-center gap-2 ${theme === "dark" ? "text-white" : "text-slate-900"
+                            }`}
+                        >
+                          <span className="text-brand-primary">USDT</span>
+                          <span className="text-slate-500">→</span>
+                          <span className="text-brand-primary">Kryvexswp</span>
                         </h3>
                         {renderTxTable(
                           filteredTxs.filter((tx) => tx.tokenIn === "USDT"),
@@ -815,10 +865,13 @@ export default function AdminDashboard() {
                       </div>
 
                       <div>
-                        <h3 className="text-sm font-black font-mono uppercase tracking-wider mb-4 flex items-center gap-2 text-[#141B4D]">
-                          <span className="text-[#1D4ED8]">Kryvexswp</span>
-                          <span className="text-[#141B4D]/50">→</span>
-                          <span className="text-[#1D4ED8]">USDT</span>
+                        <h3
+                          className={`text-sm font-black uppercase tracking-wider mb-4 flex items-center gap-2 ${theme === "dark" ? "text-white" : "text-slate-900"
+                            }`}
+                        >
+                          <span className="text-brand-primary">Kryvexswp</span>
+                          <span className="text-slate-500">→</span>
+                          <span className="text-brand-primary">USDT</span>
                         </h3>
                         {renderTxTable(
                           filteredTxs.filter((tx) => tx.tokenIn === "Kryvexswp"),

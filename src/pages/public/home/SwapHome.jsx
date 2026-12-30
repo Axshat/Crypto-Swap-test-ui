@@ -3,9 +3,34 @@ import SwapWidget from "../../../components/swap/SwapWidget";
 
 const SwapHome = () => {
   return (
-    <main className="min-h-screen bg-[#FAF6EC] lg:bg-[url('/desktop-bg.jpg')] lg:bg-cover lg:bg-center lg:bg-no-repeat text-[#141B4D] pt-24 pb-12 px-4 sm:px-6 md:px-8 font-sans flex items-center">
-      <div className="w-full max-w-5xl mx-auto" id="swap-widget">
-        <SwapWidget />
+    <main className="swap-home">
+      <div className="swap-hero-layout">
+        <section className="swap-workbench-banner" aria-labelledby="swap-hero-title">
+          <div className="swap-workbench-art">
+            <picture>
+              <source media="(max-width: 767px)" srcSet="/brand/1.hero-card.jpg" />
+              <img src="/brand/hero-card.jpg" alt="Kryvex Token Press" />
+            </picture>
+          </div>
+          <div className="swap-workbench-content">
+            <div className="swap-workbench-top">
+              <div className="swap-eyebrow">
+                <span className="swap-status-dot" />
+                Workbench Mode
+              </div>
+              <span className="swap-workbench-meta">1 USDT = 1.0 Kryvexswp</span>
+            </div>
+            <h1 id="swap-hero-title">
+              Side-by-Side <span>Token Press</span>
+            </h1>
+            <p className="swap-hero-subtitle">
+              Compare input and settlement side by side on a wide desk with instant on-chain execution.
+            </p>
+          </div>
+        </section>
+        <div className="swap-widget-position" id="swap-widget">
+          <SwapWidget />
+        </div>
       </div>
     </main>
   );

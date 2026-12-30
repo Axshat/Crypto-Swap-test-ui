@@ -140,55 +140,55 @@ const SwapStatusFunctions = ({ theme, setFullPageLoader }) => {
   };
 
   return (
-    <div className="mb-12 rounded-[28px] border-2 border-[#141B4D] bg-[#FAF6EC] p-4 shadow-[6px_6px_0px_#141B4D]">
+    <div className="mb-12 rounded-[30px] border border-[#42d6ac]/30 bg-[#081516]/75 p-4 shadow-[0_20px_55px_rgba(0,0,0,0.45),0_0_28px_rgba(66,214,172,0.12)] backdrop-blur-xl">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-[#141B4D] bg-white p-4 text-center text-[#141B4D] shadow-[3px_3px_0px_#141B4D] transition-all duration-200 hover:-translate-y-0.5">
-          <div className="absolute inset-x-0 top-0 h-1.5 bg-[#FFE066] border-b border-[#141B4D]" />
-          <p className="mb-2 mt-1 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#141B4D]/70">
+        <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
             USDT→Kryvexswp Fee Status
           </p>
-          <p className="mb-4 text-xs text-[#141B4D]/80 font-mono">
-            Rate: <span className="font-bold text-[#141B4D]">{(usdtToKryvexswpFeeBps / 100).toString()}%</span>
+          <p className="mb-4 text-xs text-[#86b8ac]">
+            Rate: <span className="font-bold text-[#e6f4f0]">{(usdtToKryvexswpFeeBps / 100).toString()}%</span>
           </p>
           <Toggle enabled={usdtToKryvexswpFeeEnabled} onToggle={handleToggleUsdtToKryvexswp} />
         </div>
 
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-[#141B4D] bg-white p-4 text-center text-[#141B4D] shadow-[3px_3px_0px_#141B4D] transition-all duration-200 hover:-translate-y-0.5">
-          <div className="absolute inset-x-0 top-0 h-1.5 bg-[#FFE066] border-b border-[#141B4D]" />
-          <p className="mb-2 mt-1 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#141B4D]/70">
+        <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
             Kryvexswp→USDT Fee Status
           </p>
-          <p className="mb-4 text-xs text-[#141B4D]/80 font-mono">
-            Rate: <span className="font-bold text-[#141B4D]">{(KryvexswpToUsdtFeeBps / 100).toString()}%</span>
+          <p className="mb-4 text-xs text-[#86b8ac]">
+            Rate: <span className="font-bold text-[#e6f4f0]">{(KryvexswpToUsdtFeeBps / 100).toString()}%</span>
           </p>
           <Toggle enabled={KryvexswpToUsdtFeeEnabled} onToggle={handleToggleKryvexswpToUsdt} />
         </div>
 
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-[#141B4D] bg-white p-4 text-center text-[#141B4D] shadow-[3px_3px_0px_#141B4D] transition-all duration-200 hover:-translate-y-0.5">
-          <div className="absolute inset-x-0 top-0 h-1.5 bg-[#1D4ED8] border-b border-[#141B4D]" />
-          <p className="mb-2 mt-1 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#141B4D]/70">
+        <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
             USDT→Kryvexswp Swap Status
           </p>
-          <p className="mb-4 text-xs font-mono">
+          <p className="mb-4 text-xs text-[#86b8ac]">
             {usdtToKryvexswpSwapEnabled ? (
-              <span className="font-bold text-[#1D4ED8]">Active</span>
+              <span className="font-bold text-[#42d6ac]">Active</span>
             ) : (
-              <span className="font-bold text-[#B91C1C]">Paused</span>
+              <span className="font-bold text-amber-300">Paused</span>
             )}
           </p>
           <Toggle enabled={usdtToKryvexswpSwapEnabled} onToggle={handleToggleUsdtToKryvexswpSwap} />
         </div>
 
-        <div className="relative overflow-hidden rounded-[22px] border-2 border-[#141B4D] bg-white p-4 text-center text-[#141B4D] shadow-[3px_3px_0px_#141B4D] transition-all duration-200 hover:-translate-y-0.5">
-          <div className="absolute inset-x-0 top-0 h-1.5 bg-[#1D4ED8] border-b border-[#141B4D]" />
-          <p className="mb-2 mt-1 text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#141B4D]/70">
+        <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
             Kryvexswp→USDT Swap Status
           </p>
-          <p className="mb-4 text-xs font-mono">
+          <p className="mb-4 text-xs text-[#86b8ac]">
             {KryvexswpToUsdtSwapEnabled ? (
-              <span className="font-bold text-[#1D4ED8]">Active</span>
+              <span className="font-bold text-[#42d6ac]">Active</span>
             ) : (
-              <span className="font-bold text-[#B91C1C]">Paused</span>
+              <span className="font-bold text-amber-300">Paused</span>
             )}
           </p>
           <Toggle enabled={KryvexswpToUsdtSwapEnabled} onToggle={handleToggleBftToUsdtSwap} />
