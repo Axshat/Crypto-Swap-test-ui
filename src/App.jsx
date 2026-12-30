@@ -24,10 +24,10 @@ const projectId = "55d7f9031955d1519907302764bbf696";
 
 // 2. Create a metadata object - optional
 const metadata = {
-  name: "Kryvex",
-  description: "Kryvex Swap Network",
-  url: "https://kryvexswap.com", // must be a full URL; origin must match your domain & subdomain
-  icons: ["https://kryvexswap.com/logo.png"], // must point to an image, not a page
+  name: "Toknix",
+  description: "Toknix Swap Network",
+  url: "https://toknixswap.com", // must be a full URL; origin must match your domain & subdomain
+  icons: ["https://toknixswap.com/logo.png"], // must point to an image, not a page
 };
 
 const env = import.meta.env.VITE_ENV;

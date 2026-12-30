@@ -8,7 +8,7 @@
       },
       {
         "internalType": "address",
-        "name": "_tokenKryvexswp",
+        "name": "_tokenToknixSWP",
         "type": "address"
       },
       {
@@ -141,7 +141,7 @@
         "type": "bool"
       }
     ],
-    "name": "KryvexswpToUsdtFeeEnabledUpdated",
+    "name": "ToknixSWPToUsdtFeeEnabledUpdated",
     "type": "event"
   },
   {
@@ -160,7 +160,7 @@
         "type": "uint256"
       }
     ],
-    "name": "KryvexswpToUsdtFeeUpdated",
+    "name": "ToknixSWPToUsdtFeeUpdated",
     "type": "event"
   },
   {
@@ -173,7 +173,7 @@
         "type": "bool"
       }
     ],
-    "name": "KryvexswpToUsdtSwapEnabledUpdated",
+    "name": "ToknixSWPToUsdtSwapEnabledUpdated",
     "type": "event"
   },
   {
@@ -207,7 +207,7 @@
       {
         "indexed": false,
         "internalType": "uint256",
-        "name": "amountKryvexswp",
+        "name": "amountToknixSWP",
         "type": "uint256"
       },
       {
@@ -223,7 +223,7 @@
         "type": "uint256"
       }
     ],
-    "name": "swapKryvexswptoUSDT",
+    "name": "swapToknixSWPtoUSDT",
     "type": "event"
   },
   {
@@ -282,7 +282,7 @@
       {
         "indexed": false,
         "internalType": "uint256",
-        "name": "amountKryvexswp",
+        "name": "amountToknixSWP",
         "type": "uint256"
       },
       {
@@ -292,7 +292,7 @@
         "type": "uint256"
       }
     ],
-    "name": "swapUSDTtoKryvexswp",
+    "name": "swapUSDTtoToknixSWP",
     "type": "event"
   },
   {
@@ -305,7 +305,7 @@
         "type": "bool"
       }
     ],
-    "name": "usdtToKryvexswpFeeEnabledUpdated",
+    "name": "usdtToToknixSWPFeeEnabledUpdated",
     "type": "event"
   },
   {
@@ -324,7 +324,7 @@
         "type": "uint256"
       }
     ],
-    "name": "usdtToKryvexswpFeeUpdated",
+    "name": "usdtToToknixSWPFeeUpdated",
     "type": "event"
   },
   {
@@ -337,7 +337,7 @@
         "type": "bool"
       }
     ],
-    "name": "usdtToKryvexswpSwapEnabledUpdated",
+    "name": "usdtToToknixSWPSwapEnabledUpdated",
     "type": "event"
   },
   {
@@ -435,7 +435,7 @@
   },
   {
     "inputs": [],
-    "name": "KryvexswpToUsdtFeeBps",
+    "name": "ToknixSWPToUsdtFeeBps",
     "outputs": [
       {
         "internalType": "uint256",
@@ -448,7 +448,7 @@
   },
   {
     "inputs": [],
-    "name": "KryvexswpToUsdtFeeEnabled",
+    "name": "ToknixSWPToUsdtFeeEnabled",
     "outputs": [
       {
         "internalType": "bool",
@@ -461,7 +461,7 @@
   },
   {
     "inputs": [],
-    "name": "KryvexswpToUsdtSwapEnabled",
+    "name": "ToknixSWPToUsdtSwapEnabled",
     "outputs": [
       {
         "internalType": "bool",
@@ -496,7 +496,7 @@
       },
       {
         "internalType": "uint256",
-        "name": "tokenKryvexswpAmount",
+        "name": "tokenToknixSWPAmount",
         "type": "uint256"
       }
     ],
@@ -505,7 +505,7 @@
   },
   {
     "inputs": [],
-    "name": "getTokenKryvexswpBalance",
+    "name": "getTokenToknixSWPBalance",
     "outputs": [
       {
         "internalType": "uint256",
@@ -580,7 +580,7 @@
     "outputs": [
       {
         "internalType": "uint256",
-        "name": "amountKryvexswp",
+        "name": "amountToknixSWP",
         "type": "uint256"
       },
       {
@@ -601,7 +601,7 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "amountKryvexswp",
+        "name": "amountToknixSWP",
         "type": "uint256"
       }
     ],
@@ -641,7 +641,7 @@
         "type": "uint256"
       }
     ],
-    "name": "setKryvexswpToUsdtFeeBps",
+    "name": "setToknixSWPToUsdtFeeBps",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -654,7 +654,7 @@
         "type": "bool"
       }
     ],
-    "name": "setKryvexswpToUsdtFeeEnabled",
+    "name": "setToknixSWPToUsdtFeeEnabled",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -667,7 +667,7 @@
         "type": "bool"
       }
     ],
-    "name": "setKryvexswpToUsdtSwapEnabled",
+    "name": "setToknixSWPToUsdtSwapEnabled",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -711,7 +711,7 @@
         "type": "uint256"
       }
     ],
-    "name": "setUsdtToKryvexswpFeeBps",
+    "name": "setUsdtToToknixSWPFeeBps",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -724,7 +724,7 @@
         "type": "bool"
       }
     ],
-    "name": "setUsdtToKryvexswpFeeEnabled",
+    "name": "setUsdtToToknixSWPFeeEnabled",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -737,7 +737,7 @@
         "type": "bool"
       }
     ],
-    "name": "setUsdtToKryvexswpSwapEnabled",
+    "name": "setUsdtToToknixSWPSwapEnabled",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -746,11 +746,11 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "amountKryvexswp",
+        "name": "amountToknixSWP",
         "type": "uint256"
       }
     ],
-    "name": "swapKryvexswp",
+    "name": "swapToknixSWP",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -783,7 +783,7 @@
   },
   {
     "inputs": [],
-    "name": "tokenKryvexswp",
+    "name": "tokenToknixSWP",
     "outputs": [
       {
         "internalType": "contract IERC20",
@@ -822,7 +822,7 @@
   },
   {
     "inputs": [],
-    "name": "usdtToKryvexswpFeeBps",
+    "name": "usdtToToknixSWPFeeBps",
     "outputs": [
       {
         "internalType": "uint256",
@@ -835,7 +835,7 @@
   },
   {
     "inputs": [],
-    "name": "usdtToKryvexswpFeeEnabled",
+    "name": "usdtToToknixSWPFeeEnabled",
     "outputs": [
       {
         "internalType": "bool",
@@ -848,7 +848,7 @@
   },
   {
     "inputs": [],
-    "name": "usdtToKryvexswpSwapEnabled",
+    "name": "usdtToToknixSWPSwapEnabled",
     "outputs": [
       {
         "internalType": "bool",

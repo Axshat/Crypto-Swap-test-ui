@@ -19,11 +19,11 @@ export default function SwapWidget() {
   const swapContractAddress = import.meta.env.VITE_SWAP_CONTRACT_ADDRESS;
   const mockUsdtContractAddress = import.meta.env
     .VITE_MOCKUSDT_CONTRACT_ADDRESS;
-  const mockKryvexswpContractAddress = import.meta.env.VITE_MOCKKRYVEXSWP_CONTRACT_ADDRESS;
+  const mockToknixSWPContractAddress = import.meta.env.VITE_MOCKTOKNIXSWP_CONTRACT_ADDRESS;
 
   const debounceRef = useRef(null);
   const [isRotated, setIsRotated] = useState(false);
-  const [sellAsset, setSellAsset] = useState("Kryvexswp");
+  const [sellAsset, setSellAsset] = useState("ToknixSWP");
   const [getAsset, setGetAsset] = useState("USDT");
   const [sellAmount, setSellAmount] = useState("");
   const [getAmount, setGetAmount] = useState("");
@@ -35,16 +35,16 @@ export default function SwapWidget() {
   const [isTokenModalOpen, setIsTokenModalOpen] = useState(false);
   const [modalTarget, setModalTarget] = useState(null);
   const [mockUsdtBalance, setMockUsdtBalance] = useState("");
-  const [mockKryvexswpBalance, setMockKryvexswpBalance] = useState("");
+  const [mockToknixSWPBalance, setMockToknixSWPBalance] = useState("");
   const [getSwapRate, setGetSwapRate] = useState("");
   const [minSwapAmountUSDT, setMinSwapAmountUSDT] = useState("0");
   const [maxSwapAmountUSDT, setMaxSwapAmountUSDT] = useState("0");
-  const [usdtToKryvexswpFeeEnabled, setUsdtToKryvexswpFeeEnabled] = useState(false);
-  const [KryvexswpToUsdtFeeEnabled, setKryvexswpToUsdtFeeEnabled] = useState(false);
-  const [usdtToKryvexswpFeeBps, setUsdtToKryvexswpFeeBps] = useState(0);
-  const [KryvexswpToUsdtFeeBps, setKryvexswpToUsdtFeeBps] = useState(0);
-  const [usdtToKryvexswpSwapEnabled, setUsdtToKryvexswpSwapEnabled] = useState(true);
-  const [KryvexswpToUsdtSwapEnabled, setKryvexswpToUsdtSwapEnabled] = useState(true);
+  const [usdtToToknixSWPFeeEnabled, setUsdtToToknixSWPFeeEnabled] = useState(false);
+  const [ToknixSWPToUsdtFeeEnabled, setToknixSWPToUsdtFeeEnabled] = useState(false);
+  const [usdtToToknixSWPFeeBps, setUsdtToToknixSWPFeeBps] = useState(0);
+  const [ToknixSWPToUsdtFeeBps, setToknixSWPToUsdtFeeBps] = useState(0);
+  const [usdtToToknixSWPSwapEnabled, setUsdtToToknixSWPSwapEnabled] = useState(true);
+  const [ToknixSWPToUsdtSwapEnabled, setToknixSWPToUsdtSwapEnabled] = useState(true);
   const [txState, setTxState] = useState({ status: "idle", hash: "", error: "" });
 
   const TOKENS = [
@@ -56,11 +56,11 @@ export default function SwapWidget() {
       address: mockUsdtContractAddress,
     },
     {
-      symbol: "Kryvexswp",
-      name: "Kryvex Token",
-      balance: mockKryvexswpBalance,
+      symbol: "ToknixSWP",
+      name: "Toknix Token",
+      balance: mockToknixSWPBalance,
       decimals: 18,
-      address: mockKryvexswpContractAddress,
+      address: mockToknixSWPContractAddress,
     },
   ];
 
@@ -90,7 +90,7 @@ export default function SwapWidget() {
       const signer = await provider.getSigner();
       const swapContract = new ethers.Contract(swapContractAddress, SwapAbi, signer);
       const preview = await swapContract.previewSwapAtoB(parsedAmount);
-      const formatted = ethers.utils.formatUnits(preview.amountKryvexswp, 18);
+      const formatted = ethers.utils.formatUnits(preview.amountToknixSWP, 18);
       setSellAmount(formatted);
     } catch (error) {
       console.error("Error in getPreviewSwapBtoA:", error);
@@ -121,7 +121,7 @@ export default function SwapWidget() {
     const provider = new ethers.providers.Web3Provider(walletProvider);
     const signer = await provider.getSigner();
     const tokenContract = new ethers.Contract(
-      isRotated ? mockUsdtContractAddress : mockKryvexswpContractAddress,
+      isRotated ? mockUsdtContractAddress : mockToknixSWPContractAddress,
       TokenAbi,
       signer,
     );
@@ -146,7 +146,7 @@ export default function SwapWidget() {
 
       const swap = isRotated
         ? await swapContract.swapUSDT(parsedAmount, { gasLimit: 210000 })
-        : await swapContract.swapKryvexswp(parsedAmount, { gasLimit: 210000 });
+        : await swapContract.swapToknixSWP(parsedAmount, { gasLimit: 210000 });
 
       setTxState({ status: "pending", hash: swap.hash, error: "" });
       const receipt = await swap.wait();
@@ -199,8 +199,8 @@ export default function SwapWidget() {
       const usdtBalance = await getTokenBalance(mockUsdtContractAddress);
       setMockUsdtBalance(ethers.utils.formatUnits(usdtBalance, 18));
 
-      const KryvexswpBalance = await getTokenBalance(mockKryvexswpContractAddress);
-      setMockKryvexswpBalance(ethers.utils.formatUnits(KryvexswpBalance, 18));
+      const ToknixSWPBalance = await getTokenBalance(mockToknixSWPContractAddress);
+      setMockToknixSWPBalance(ethers.utils.formatUnits(ToknixSWPBalance, 18));
     } catch (error) {
       console.error("Error fetching balances:", error);
     }
@@ -244,17 +244,17 @@ export default function SwapWidget() {
           const provider = new ethers.providers.Web3Provider(walletProvider);
           const signer = await provider.getSigner();
           const contract = new Contract(swapContractAddress, SwapAbi, signer);
-          const [usdtToKryvexswpEnabled, KryvexswpToUsdtEnabled, usdtToKryvexswpBps, KryvexswpToUsdtBps] =
+          const [usdtToToknixSWPEnabled, ToknixSWPToUsdtEnabled, usdtToToknixSWPBps, ToknixSWPToUsdtBps] =
             await Promise.all([
-              contract.usdtToKryvexswpFeeEnabled(),
-              contract.KryvexswpToUsdtFeeEnabled(),
-              contract.usdtToKryvexswpFeeBps(),
-              contract.KryvexswpToUsdtFeeBps(),
+              contract.usdtToToknixSWPFeeEnabled(),
+              contract.ToknixSWPToUsdtFeeEnabled(),
+              contract.usdtToToknixSWPFeeBps(),
+              contract.ToknixSWPToUsdtFeeBps(),
             ]);
-          setUsdtToKryvexswpFeeEnabled(usdtToKryvexswpEnabled);
-          setKryvexswpToUsdtFeeEnabled(KryvexswpToUsdtEnabled);
-          setUsdtToKryvexswpFeeBps(Number(usdtToKryvexswpBps));
-          setKryvexswpToUsdtFeeBps(Number(KryvexswpToUsdtBps));
+          setUsdtToToknixSWPFeeEnabled(usdtToToknixSWPEnabled);
+          setToknixSWPToUsdtFeeEnabled(ToknixSWPToUsdtEnabled);
+          setUsdtToToknixSWPFeeBps(Number(usdtToToknixSWPBps));
+          setToknixSWPToUsdtFeeBps(Number(ToknixSWPToUsdtBps));
         } catch (error) {
           console.log(error);
         }
@@ -266,12 +266,12 @@ export default function SwapWidget() {
           const provider = new ethers.providers.Web3Provider(walletProvider);
           const signer = await provider.getSigner();
           const contract = new Contract(swapContractAddress, SwapAbi, signer);
-          const [usdtToKryvexswpOn, KryvexswpToUsdtOn] = await Promise.all([
-            contract.usdtToKryvexswpSwapEnabled(),
-            contract.KryvexswpToUsdtSwapEnabled(),
+          const [usdtToToknixSWPOn, ToknixSWPToUsdtOn] = await Promise.all([
+            contract.usdtToToknixSWPSwapEnabled(),
+            contract.ToknixSWPToUsdtSwapEnabled(),
           ]);
-          setUsdtToKryvexswpSwapEnabled(usdtToKryvexswpOn);
-          setKryvexswpToUsdtSwapEnabled(KryvexswpToUsdtOn);
+          setUsdtToToknixSWPSwapEnabled(usdtToToknixSWPOn);
+          setToknixSWPToUsdtSwapEnabled(ToknixSWPToUsdtOn);
         } catch (error) {
           console.log(error);
         }
@@ -281,7 +281,7 @@ export default function SwapWidget() {
   }, [isConnected]);
 
   const sellDisplayValue = isRotated || sellAsset === "USDT" ? getAmount : sellAmount;
-  const getDisplayValue = isRotated || getAsset === "Kryvexswp" ? sellAmount : getAmount;
+  const getDisplayValue = isRotated || getAsset === "ToknixSWP" ? sellAmount : getAmount;
   const usdtInputAmount = sellAsset === "USDT" ? sellDisplayValue : getDisplayValue;
 
   const usdtAmountNum = parseFloat(usdtInputAmount);
@@ -297,8 +297,8 @@ export default function SwapWidget() {
       : "";
 
   const pauseError = isRotated
-    ? !usdtToKryvexswpSwapEnabled && "USDT→Kryvexswp swaps are currently paused"
-    : !KryvexswpToUsdtSwapEnabled && "Kryvexswp→USDT swaps are currently paused";
+    ? !usdtToToknixSWPSwapEnabled && "USDT→ToknixSWP swaps are currently paused"
+    : !ToknixSWPToUsdtSwapEnabled && "ToknixSWP→USDT swaps are currently paused";
 
   const getInputFontSize = (amount) => {
     const len = String(amount || "").length;
@@ -312,7 +312,7 @@ export default function SwapWidget() {
       <div className="swap-widget-shell relative w-full mx-auto rounded-[28px] p-[2px] bg-gradient-to-b from-brand-primary-hover via-brand-primary to-brand-muted shadow-lg shadow-brand-primary/20">
         <div
           className="swap-widget-panel bg-gradient-to-b from-brand-muted via-brand-subtle to-bg-base bg-cover bg-center bg-no-repeat rounded-[26px] w-full h-full p-4 sm:p-6 shadow-inner"
-          style={{ backgroundImage: "url('/mobile/kryvex-bg.png')" }}
+          style={{ backgroundImage: "url('/mobile/toknix-bg.png')" }}
         >
           <div className="swap-mobile-heading">
             <div className="swap-mobile-brand">
@@ -334,7 +334,7 @@ export default function SwapWidget() {
             </button>
             <div className="swap-mobile-title">
               <div>
-                <span className="swap-mobile-eyebrow">Kryvexswp / USDT</span>
+                <span className="swap-mobile-eyebrow">ToknixSWP / USDT</span>
                 <h1>Swap Ticket</h1>
               </div>
               <span className="swap-mobile-slippage">Low slippage</span>
@@ -346,7 +346,7 @@ export default function SwapWidget() {
             <h3 className="font-black text-xl sm:text-2xl text-transparent bg-clip-text bg-gradient-to-b from-brand-primary-hover to-brand-primary drop-shadow-md">
               Swap Ticket
             </h3>
-            <span className="swap-desktop-pair">Kryvexswp / USDT</span>
+            <span className="swap-desktop-pair">ToknixSWP / USDT</span>
             <button
               type="button"
               className="swap-heading-wallet"
@@ -365,7 +365,7 @@ export default function SwapWidget() {
                 <div className="flex justify-between items-center mb-1.5 text-xs sm:text-sm">
                   <label className="font-bold text-text-brand uppercase tracking-wider">Send</label>
                   <span className="text-text-brand font-semibold text-xs truncate max-w-[160px]">
-                    Bal: {sellAsset === "Kryvexswp" ? (mockKryvexswpBalance || "0") : (mockUsdtBalance || "0")}
+                    Bal: {sellAsset === "ToknixSWP" ? (mockToknixSWPBalance || "0") : (mockUsdtBalance || "0")}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
@@ -424,7 +424,7 @@ export default function SwapWidget() {
                 <div className="flex justify-between items-center mb-1.5 text-xs sm:text-sm">
                   <label className="font-bold text-text-brand uppercase tracking-wider">Receive</label>
                   <span className="text-text-brand font-semibold text-xs truncate max-w-[160px]">
-                    Bal: {getAsset === "Kryvexswp" ? (mockKryvexswpBalance || "0") : (mockUsdtBalance || "0")}
+                    Bal: {getAsset === "ToknixSWP" ? (mockToknixSWPBalance || "0") : (mockUsdtBalance || "0")}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
@@ -435,9 +435,9 @@ export default function SwapWidget() {
                   ) : (
                     <input
                       type="text"
-                      value={isRotated || getAsset === "Kryvexswp" ? sellAmount : getAmount}
+                      value={isRotated || getAsset === "ToknixSWP" ? sellAmount : getAmount}
                       onChange={(e) => {
-                        isRotated || getAsset === "Kryvexswp"
+                        isRotated || getAsset === "ToknixSWP"
                           ? handleSellChange(e.target.value)
                           : handleGetChange(e.target.value);
                       }}
@@ -516,7 +516,7 @@ export default function SwapWidget() {
       <div className="swap-details swap-stats-row text-xs sm:text-sm text-text-brand">
         <div className="swap-stat-card yswap-rate-row flex justify-between items-center">
           <span className="font-medium text-xs uppercase tracking-wider">Rate</span>
-          <span className="font-bold text-xs sm:text-sm text-text-primary">1 USDT = {getSwapRate || "1.0"} Kryvexswp</span>
+          <span className="font-bold text-xs sm:text-sm text-text-primary">1 USDT = {getSwapRate || "1.0"} ToknixSWP</span>
         </div>
         <div className="swap-stat-card swap-limits-row flex justify-between items-center">
           <span className="font-medium text-xs uppercase tracking-wider">Limits</span>
@@ -527,8 +527,8 @@ export default function SwapWidget() {
         <div className="swap-stat-card swap-fee-row flex justify-between items-center">
           <span className="font-medium text-xs uppercase tracking-wider">Protocol Fee</span>
           <span className="font-bold text-xs sm:text-sm text-text-primary">
-            {(isRotated ? usdtToKryvexswpFeeEnabled : KryvexswpToUsdtFeeEnabled)
-              ? `${((isRotated ? usdtToKryvexswpFeeBps : KryvexswpToUsdtFeeBps) / 100).toString()}%`
+            {(isRotated ? usdtToToknixSWPFeeEnabled : ToknixSWPToUsdtFeeEnabled)
+              ? `${((isRotated ? usdtToToknixSWPFeeBps : ToknixSWPToUsdtFeeBps) / 100).toString()}%`
               : "0%"}
           </span>
         </div>

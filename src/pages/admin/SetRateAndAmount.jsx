@@ -11,7 +11,7 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
   const provider = walletProvider ? new ethers.providers.Web3Provider(walletProvider) : null;
   const swapContractAddress = import.meta.env.VITE_SWAP_CONTRACT_ADDRESS;
   const tokenAAddress = import.meta.env.VITE_MOCKUSDT_CONTRACT_ADDRESS;
-  const tokenBAddress = import.meta.env.VITE_MOCKBFT_CONTRACT_ADDRESS;
+  const tokenBAddress = import.meta.env.VITE_MOCKTOKNIXSWP_CONTRACT_ADDRESS;
 
   const [swapTab, setSwapTab] = useState("swapRate");
   const [input, setInput] = useState("");
@@ -22,12 +22,12 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
   const [maxSwapAmount, setMaxSwapAmount] = useState("");
   const [tokenABalance, setTokenABalance] = useState("");
   const [tokenBBalance, setTokenBBalance] = useState("");
-  const [usdtToBftFeeInput, setUsdtToBftFeeInput] = useState("");
-  const [KryvexswpToUsdtFeeInput, setKryvexswpToUsdtFeeInput] = useState("");
-  const [usdtToKryvexswpFeeCurrent, setUsdtToKryvexswpFeeCurrent] = useState("0");
-  const [KryvexswpToUsdtFeeCurrent, setKryvexswpToUsdtFeeCurrent] = useState("0");
-  const [usdtToKryvexswpFeeEnabled, setUsdtToKryvexswpFeeEnabled] = useState(false);
-  const [KryvexswpToUsdtFeeEnabled, setKryvexswpToUsdtFeeEnabled] = useState(false);
+  const [usdtToToknixSWPFeeInput, setUsdtToToknixSWPFeeInput] = useState("");
+  const [ToknixSWPToUsdtFeeInput, setToknixSWPToUsdtFeeInput] = useState("");
+  const [usdtToToknixSWPFeeCurrent, setUsdtToToknixSWPFeeCurrent] = useState("0");
+  const [ToknixSWPToUsdtFeeCurrent, setToknixSWPToUsdtFeeCurrent] = useState("0");
+  const [usdtToToknixSWPFeeEnabled, setUsdtToToknixSWPFeeEnabled] = useState(false);
+  const [ToknixSWPToUsdtFeeEnabled, setToknixSWPToUsdtFeeEnabled] = useState(false);
   const [accruedFees, setAccruedFees] = useState("0");
   const [withdrawTo, setWithdrawTo] = useState("");
   const [withdrawAmount, setWithdrawAmount] = useState("");
@@ -103,35 +103,35 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
       if (!provider) return;
       const signer = await provider.getSigner();
       const contract = new Contract(swapContractAddress, SwapAbi, signer);
-      const [usdtToKryvexswpEnabled, KryvexswpToUsdtEnabled, usdtToKryvexswpBps, KryvexswpToUsdtBps, accrued] =
+      const [usdtToToknixSWPEnabled, ToknixSWPToUsdtEnabled, usdtToToknixSWPBps, ToknixSWPToUsdtBps, accrued] =
         await Promise.all([
-          contract.usdtToKryvexswpFeeEnabled(),
-          contract.KryvexswpToUsdtFeeEnabled(),
-          contract.usdtToKryvexswpFeeBps(),
-          contract.KryvexswpToUsdtFeeBps(),
+          contract.usdtToToknixSWPFeeEnabled(),
+          contract.ToknixSWPToUsdtFeeEnabled(),
+          contract.usdtToToknixSWPFeeBps(),
+          contract.ToknixSWPToUsdtFeeBps(),
           contract.accruedFeesUSDT(),
         ]);
-      setUsdtToKryvexswpFeeEnabled(usdtToKryvexswpEnabled);
-      setKryvexswpToUsdtFeeEnabled(KryvexswpToUsdtEnabled);
-      setUsdtToKryvexswpFeeCurrent(usdtToKryvexswpBps.toString());
-      setKryvexswpToUsdtFeeCurrent(KryvexswpToUsdtBps.toString());
+      setUsdtToToknixSWPFeeEnabled(usdtToToknixSWPEnabled);
+      setToknixSWPToUsdtFeeEnabled(ToknixSWPToUsdtEnabled);
+      setUsdtToToknixSWPFeeCurrent(usdtToToknixSWPBps.toString());
+      setToknixSWPToUsdtFeeCurrent(ToknixSWPToUsdtBps.toString());
       setAccruedFees(ethers.utils.formatUnits(accrued, 18));
     } catch (error) {
       console.error(error);
     }
   };
 
-  const setUsdtToKryvexswpFeeFunction = async () => {
+  const setUsdtToToknixSWPFeeFunction = async () => {
     try {
       setFullPageLoader(true);
       const signer = await provider.getSigner();
       const contract = new Contract(swapContractAddress, SwapAbi, signer);
-      const tx = await contract.setUsdtToKryvexswpFeeBps(usdtToKryvexswpFeeInput);
+      const tx = await contract.setUsdtToToknixSWPFeeBps(usdtToToknixSWPFeeInput);
       await tx.wait();
-      setUsdtToKryvexswpFeeInput("");
+      setUsdtToToknixSWPFeeInput("");
       getSwapFeeFunction();
       setFullPageLoader(false);
-      toast.success("USDT→Kryvexswp fee rate updated", { position: "top-center" });
+      toast.success("USDT→ToknixSWP fee rate updated", { position: "top-center" });
     } catch (error) {
       console.error(error);
       setFullPageLoader(false);
@@ -139,17 +139,17 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
     }
   };
 
-  const setKryvexswpToUsdtFeeFunction = async () => {
+  const setToknixSWPToUsdtFeeFunction = async () => {
     try {
       setFullPageLoader(true);
       const signer = await provider.getSigner();
       const contract = new Contract(swapContractAddress, SwapAbi, signer);
-      const tx = await contract.setKryvexswpToUsdtFeeBps(KryvexswpToUsdtFeeInput);
+      const tx = await contract.setToknixSWPToUsdtFeeBps(ToknixSWPToUsdtFeeInput);
       await tx.wait();
-      setKryvexswpToUsdtFeeInput("");
+      setToknixSWPToUsdtFeeInput("");
       getSwapFeeFunction();
       setFullPageLoader(false);
-      toast.success("Kryvexswp→USDT fee rate updated", { position: "top-center" });
+      toast.success("ToknixSWP→USDT fee rate updated", { position: "top-center" });
     } catch (error) {
       console.error(error);
       setFullPageLoader(false);
@@ -157,16 +157,16 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
     }
   };
 
-  const toggleUsdtToKryvexswpFeeFunction = async () => {
+  const toggleUsdtToToknixSWPFeeFunction = async () => {
     try {
       setFullPageLoader(true);
       const signer = await provider.getSigner();
       const contract = new Contract(swapContractAddress, SwapAbi, signer);
-      const tx = await contract.setUsdtToKryvexswpFeeEnabled(!usdtToKryvexswpFeeEnabled);
+      const tx = await contract.setUsdtToToknixSWPFeeEnabled(!usdtToToknixSWPFeeEnabled);
       await tx.wait();
       getSwapFeeFunction();
       setFullPageLoader(false);
-      toast.success(`USDT→Kryvexswp fee ${!usdtToKryvexswpFeeEnabled ? "enabled" : "disabled"}`, {
+      toast.success(`USDT→ToknixSWP fee ${!usdtToToknixSWPFeeEnabled ? "enabled" : "disabled"}`, {
         position: "top-center",
       });
     } catch (error) {
@@ -176,16 +176,16 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
     }
   };
 
-  const toggleKryvexswpToUsdtFeeFunction = async () => {
+  const toggleToknixSWPToUsdtFeeFunction = async () => {
     try {
       setFullPageLoader(true);
       const signer = await provider.getSigner();
       const contract = new Contract(swapContractAddress, SwapAbi, signer);
-      const tx = await contract.setKryvexswpToUsdtFeeEnabled(!KryvexswpToUsdtFeeEnabled);
+      const tx = await contract.setToknixSWPToUsdtFeeEnabled(!ToknixSWPToUsdtFeeEnabled);
       await tx.wait();
       getSwapFeeFunction();
       setFullPageLoader(false);
-      toast.success(`Kryvexswp→USDT fee ${!KryvexswpToUsdtFeeEnabled ? "enabled" : "disabled"}`, {
+      toast.success(`ToknixSWP→USDT fee ${!ToknixSWPToUsdtFeeEnabled ? "enabled" : "disabled"}`, {
         position: "top-center",
       });
     } catch (error) {
@@ -221,7 +221,7 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
       const signer = await provider.getSigner();
       const contract = new Contract(swapContractAddress, SwapAbi, signer);
       const tokenABal = await contract.getUSDTBalance();
-      const tokenBBal = await contract.getTokenKryvexswpBalance();
+      const tokenBBal = await contract.getTokenToknixSWPBalance();
       setTokenABalance(ethers.utils.formatEther(tokenABal));
       setTokenBBalance(ethers.utils.formatEther(tokenBBal));
     } catch (error) {
@@ -256,14 +256,14 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
       const estimatedGas =
         swaptab === "swapA"
           ? await contract.estimateGas.swapUSDT(parsedAmount)
-          : await contract.estimateGas.swapKryvexswp(parsedAmount);
+          : await contract.estimateGas.swapToknixSWP(parsedAmount);
 
       const gasLimit = estimatedGas.mul(120).div(100);
 
       const swap =
         swaptab === "swapA"
           ? await contract.swapUSDT(parsedAmount, { gasPrice, gasLimit })
-          : await contract.swapKryvexswp(parsedAmount, { gasPrice, gasLimit });
+          : await contract.swapToknixSWP(parsedAmount, { gasPrice, gasLimit });
 
       await swap.wait();
       getTokensBalance();
@@ -304,7 +304,7 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
     { id: "swapLimits", label: "Limits" },
     { id: "swapFee", label: "Fees" },
     { id: "swapA", label: "Swap USDT" },
-    { id: "swapB", label: "Swap Kryvexswp" },
+    { id: "swapB", label: "Swap ToknixSWP" },
   ];
 
   return (
@@ -340,7 +340,7 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
         </div>
 
         <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">Kryvexswp Bal</span>
+          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">ToknixSWP Bal</span>
           <p className="font-mono text-sm sm:text-base font-bold text-[#e6f4f0] truncate">{tokenBBalance || "0.0"}</p>
         </div>
 
@@ -362,21 +362,21 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
         </div>
 
         <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">USDT→Kryvexswp Fee</span>
+          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">USDT→ToknixSWP Fee</span>
           <p className="font-mono text-xs font-semibold text-[#e6f4f0]">
-            {(Number(usdtToKryvexswpFeeCurrent) / 100).toString()}%{" "}
-            <span className={usdtToKryvexswpFeeEnabled ? "text-emerald-400" : "text-neutral-500"}>
-              ({usdtToKryvexswpFeeEnabled ? "On" : "Off"})
+            {(Number(usdtToToknixSWPFeeCurrent) / 100).toString()}%{" "}
+            <span className={usdtToToknixSWPFeeEnabled ? "text-emerald-400" : "text-neutral-500"}>
+              ({usdtToToknixSWPFeeEnabled ? "On" : "Off"})
             </span>
           </p>
         </div>
 
         <div className="bg-[#061112]/80 border border-[#42d6ac]/20 rounded-xl p-3">
-          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">Kryvexswp→USDT Fee</span>
+          <span className="text-[10px] uppercase text-[#86b8ac] block font-medium">ToknixSWP→USDT Fee</span>
           <p className="font-mono text-xs font-semibold text-[#e6f4f0]">
-            {(Number(KryvexswpToUsdtFeeCurrent) / 100).toString()}%{" "}
-            <span className={KryvexswpToUsdtFeeEnabled ? "text-emerald-400" : "text-neutral-500"}>
-              ({KryvexswpToUsdtFeeEnabled ? "On" : "Off"})
+            {(Number(ToknixSWPToUsdtFeeCurrent) / 100).toString()}%{" "}
+            <span className={ToknixSWPToUsdtFeeEnabled ? "text-emerald-400" : "text-neutral-500"}>
+              ({ToknixSWPToUsdtFeeEnabled ? "On" : "Off"})
             </span>
           </p>
         </div>
@@ -390,65 +390,65 @@ const SetRateAndAmount = ({ theme, setFullPageLoader }) => {
             (swapTab === "swapLimits" && "Set Swap Limits") ||
             (swapTab === "swapFee" && "Configure Fee Rates (Basis Points)") ||
             (swapTab === "swapA" && "Swap USDT") ||
-            (swapTab === "swapB" && "Swap Kryvexswp")}
+            (swapTab === "swapB" && "Swap ToknixSWP")}
         </h3>
 
         {swapTab === "swapFee" ? (
           <div className="space-y-4">
             <div className="space-y-2">
-              <label className="text-xs text-[#e6f4f0]/80 block font-medium">USDT → Kryvexswp Fee (100 = 1%)</label>
+              <label className="text-xs text-[#e6f4f0]/80 block font-medium">USDT → ToknixSWP Fee (100 = 1%)</label>
               <input
                 type="text"
-                value={usdtToKryvexswpFeeInput}
-                onChange={(e) => setUsdtToKryvexswpFeeInput(e.target.value)}
+                value={usdtToToknixSWPFeeInput}
+                onChange={(e) => setUsdtToToknixSWPFeeInput(e.target.value)}
                 className="w-full bg-[#081516] border border-[#42d6ac]/40 text-[#e6f4f0] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:border-[#42d6ac]"
                 placeholder="Enter BPS (e.g. 100)"
               />
               <div className="grid grid-cols-2 gap-2">
                 <button
-                  onClick={setUsdtToKryvexswpFeeFunction}
+                  onClick={setUsdtToToknixSWPFeeFunction}
                   className="h-11 rounded-full bg-gradient-to-b from-[#42d6ac] to-[#1f9d7a] text-[#041210] font-bold uppercase tracking-wider text-[11px]"
                 >
                   Update Rate
                 </button>
                 <button
-                  onClick={toggleUsdtToKryvexswpFeeFunction}
+                  onClick={toggleUsdtToToknixSWPFeeFunction}
                   className={`h-11 rounded-full font-bold uppercase tracking-wider text-[11px] border ${
-                    usdtToKryvexswpFeeEnabled
+                    usdtToToknixSWPFeeEnabled
                       ? "bg-rose-500/10 border-rose-500/30 text-rose-400"
                       : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
                   }`}
                 >
-                  {usdtToKryvexswpFeeEnabled ? "Disable" : "Enable"}
+                  {usdtToToknixSWPFeeEnabled ? "Disable" : "Enable"}
                 </button>
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs text-[#e6f4f0]/80 block font-medium">Kryvexswp → USDT Fee (100 = 1%)</label>
+              <label className="text-xs text-[#e6f4f0]/80 block font-medium">ToknixSWP → USDT Fee (100 = 1%)</label>
               <input
                 type="text"
-                value={KryvexswpToUsdtFeeInput}
-                onChange={(e) => setKryvexswpToUsdtFeeInput(e.target.value)}
+                value={ToknixSWPToUsdtFeeInput}
+                onChange={(e) => setToknixSWPToUsdtFeeInput(e.target.value)}
                 className="w-full bg-[#081516] border border-[#42d6ac]/40 text-[#e6f4f0] px-3.5 h-11 rounded-xl text-sm font-mono focus:outline-none focus:border-[#42d6ac]"
                 placeholder="Enter BPS (e.g. 100)"
               />
               <div className="grid grid-cols-2 gap-2">
                 <button
-                  onClick={setKryvexswpToUsdtFeeFunction}
+                  onClick={setToknixSWPToUsdtFeeFunction}
                   className="h-11 rounded-full bg-gradient-to-b from-[#42d6ac] to-[#1f9d7a] text-[#041210] font-bold uppercase tracking-wider text-[11px]"
                 >
                   Update Rate
                 </button>
                 <button
-                  onClick={toggleKryvexswpToUsdtFeeFunction}
+                  onClick={toggleToknixSWPToUsdtFeeFunction}
                   className={`h-11 rounded-full font-bold uppercase tracking-wider text-[11px] border ${
-                    KryvexswpToUsdtFeeEnabled
+                    ToknixSWPToUsdtFeeEnabled
                       ? "bg-rose-500/10 border-rose-500/30 text-rose-400"
                       : "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
                   }`}
                 >
-                  {KryvexswpToUsdtFeeEnabled ? "Disable" : "Enable"}
+                  {ToknixSWPToUsdtFeeEnabled ? "Disable" : "Enable"}
                 </button>
               </div>
             </div>

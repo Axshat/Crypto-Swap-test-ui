@@ -125,8 +125,8 @@ export const WalletProvider = ({ children }) => {
       setTokens({
         TST: {
           address:    TST_ADDRESS,
-          name:       "Bitfly Token",
-          symbol:     "BFT",
+          name:       "Toknix Token",
+          symbol:     "ToknixSWP",
           decimals:   18,
           priceInUSD: 0.01
         },

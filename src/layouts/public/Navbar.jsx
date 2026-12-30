@@ -36,7 +36,7 @@ export default function Navbar() {
             <img className="brand-logo h-15 w-15" src="/brand/toknix-logo.jpg" alt="TOKNIX" />
           {/* </span> */}
           <span className="brand-wordmark brand-wordmark-desktop">Toknix</span>
-          <span className="brand-wordmark brand-wordmark-mobile">KRYVEX</span>
+          <span className="brand-wordmark brand-wordmark-mobile">TOKNIX</span>
         </Link>
 
         {/* DESKTOP MENU */}

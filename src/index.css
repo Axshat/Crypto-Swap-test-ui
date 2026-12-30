@@ -176,7 +176,7 @@ main>*:last-child {
   -ms-overflow-style: none;
 }
 
-/* Kryvex swap landing page */
+/* Toknix swap landing page */
 .site-navbar {
   border-bottom: 1px solid rgba(133, 183, 184, 0.12);
   background: rgba(4, 10, 15, 0.72);
@@ -728,7 +728,9 @@ main.swap-home>.swap-hero-layout {
     display: flex;
     justify-content: center;
     padding-top: env(safe-area-inset-top, 0px);
-    background: rgba(5, 11, 20, 0.84);
+    background: rgba(5, 11, 20, 0.52);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(56, 189, 248, 0.14);
   }
 
@@ -807,11 +809,13 @@ main.swap-home>.swap-hero-layout {
   }
 
   .swap-home::before {
-    display: none;
+    display: block;
+    background: url("/mobile/mobile-hero-bg.jpg") center center / cover no-repeat;
+    opacity: 0.92;
   }
 
   .swap-home::after {
-    background: radial-gradient(ellipse at 50% 10%, rgba(14, 165, 233, 0.2), transparent 58%);
+    background: linear-gradient(180deg, rgba(4, 10, 20, 0.12) 0%, rgba(4, 10, 20, 0.28) 55%, rgba(4, 10, 20, 0.42) 100%);
   }
 
   .swap-hero-layout {
