@@ -5,9 +5,10 @@ import SwapAbi from "../../utils/swap.abi.json";
 import { toast } from "react-toastify";
 import Toggle from "./Toggle";
 
-const SwapStatusFunctions = ({ theme, setFullPageLoader }) => {
+const SwapStatusFunctions = ({ theme = "dark", setFullPageLoader }) => {
   const { walletProvider } = useAppKitProvider("eip155");
   const swapContractAddress = import.meta.env.VITE_SWAP_CONTRACT_ADDRESS;
+  const isDark = theme === "dark";
 
   const [usdtToToknixSWPFeeEnabled, setUsdtToToknixSWPFeeEnabled] = useState(false);
   const [ToknixSWPToUsdtFeeEnabled, setToknixSWPToUsdtFeeEnabled] = useState(false);
@@ -139,60 +140,142 @@ const SwapStatusFunctions = ({ theme, setFullPageLoader }) => {
     }
   };
 
+  const cards = [
+    {
+      title: "USDT→ToknixSWP Fee",
+      subtitle: "Fee collection switch",
+      enabled: usdtToToknixSWPFeeEnabled,
+      onToggle: handleToggleUsdtToToknixSWP,
+      metaLabel: "Rate",
+      metaValue: `${(usdtToToknixSWPFeeBps / 100).toString()}%`,
+      badgeOn: "On",
+      badgeOff: "Off",
+      accent: "from-[#67e8f9] via-[#00D4FF] to-[#1E88FF]",
+    },
+    {
+      title: "ToknixSWP→USDT Fee",
+      subtitle: "Fee collection switch",
+      enabled: ToknixSWPToUsdtFeeEnabled,
+      onToggle: handleToggleToknixSWPToUsdt,
+      metaLabel: "Rate",
+      metaValue: `${(ToknixSWPToUsdtFeeBps / 100).toString()}%`,
+      badgeOn: "On",
+      badgeOff: "Off",
+      accent: "from-[#67e8f9] via-[#00D4FF] to-[#1E88FF]",
+    },
+    {
+      title: "USDT→ToknixSWP Swap",
+      subtitle: "Market direction state",
+      enabled: usdtToToknixSWPSwapEnabled,
+      onToggle: handleToggleUsdtToToknixSWPSwap,
+      metaLabel: "Status",
+      metaValue: usdtToToknixSWPSwapEnabled ? "Active" : "Paused",
+      badgeOn: "Active",
+      badgeOff: "Paused",
+      accent: usdtToToknixSWPSwapEnabled
+        ? "from-emerald-400 to-[#00D4FF]"
+        : "from-amber-400 to-orange-500",
+    },
+    {
+      title: "ToknixSWP→USDT Swap",
+      subtitle: "Market direction state",
+      enabled: ToknixSWPToUsdtSwapEnabled,
+      onToggle: handleToggleToknixSWPToUsdtSwap,
+      metaLabel: "Status",
+      metaValue: ToknixSWPToUsdtSwapEnabled ? "Active" : "Paused",
+      badgeOn: "Active",
+      badgeOff: "Paused",
+      accent: ToknixSWPToUsdtSwapEnabled
+        ? "from-emerald-400 to-[#00D4FF]"
+        : "from-amber-400 to-orange-500",
+    },
+  ];
+
   return (
-    <div className="mb-12 rounded-[30px] border border-[#42d6ac]/30 bg-[#081516]/75 p-4 shadow-[0_20px_55px_rgba(0,0,0,0.45),0_0_28px_rgba(66,214,172,0.12)] backdrop-blur-xl">
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-        <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
-            USDT→ToknixSWP Fee Status
+    <div
+      className={`mb-8 rounded-3xl border p-4 sm:p-5 backdrop-blur-xl transition-colors duration-300 ${
+        isDark
+          ? "border-slate-800/90 bg-[#060B16]/80"
+          : "border-slate-200 bg-slate-50/90"
+      }`}
+    >
+      <div className="mb-4 flex items-center justify-between px-1">
+        <div>
+          <h3
+            className={`text-sm font-black uppercase tracking-wider ${
+              isDark ? "text-slate-100" : "text-slate-900"
+            }`}
+          >
+            Protocol Switches
+          </h3>
+          <p
+            className={`text-[11px] ${
+              isDark ? "text-slate-400" : "text-slate-500"
+            }`}
+          >
+            Toggle directional swap availability and fee collection live on-chain.
           </p>
-          <p className="mb-4 text-xs text-[#86b8ac]">
-            Rate: <span className="font-bold text-[#e6f4f0]">{(usdtToToknixSWPFeeBps / 100).toString()}%</span>
-          </p>
-          <Toggle enabled={usdtToToknixSWPFeeEnabled} onToggle={handleToggleUsdtToToknixSWP} />
         </div>
+      </div>
 
-        <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
-            ToknixSWP→USDT Fee Status
-          </p>
-          <p className="mb-4 text-xs text-[#86b8ac]">
-            Rate: <span className="font-bold text-[#e6f4f0]">{(ToknixSWPToUsdtFeeBps / 100).toString()}%</span>
-          </p>
-          <Toggle enabled={ToknixSWPToUsdtFeeEnabled} onToggle={handleToggleToknixSWPToUsdt} />
-        </div>
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map((card) => (
+          <div
+            key={card.title}
+            className={`relative flex flex-col justify-between overflow-hidden rounded-2xl border p-4 text-center transition-all duration-200 hover:-translate-y-0.5 ${
+              isDark
+                ? "border-slate-800/90 bg-[#0B1220]/90 text-slate-100 hover:border-sky-400/40"
+                : "border-slate-200 bg-white text-slate-900 hover:border-sky-300 shadow-sm"
+            }`}
+          >
+            <div
+              className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${card.accent}`}
+            />
 
-        <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
-            USDT→ToknixSWP Swap Status
-          </p>
-          <p className="mb-4 text-xs text-[#86b8ac]">
-            {usdtToToknixSWPSwapEnabled ? (
-              <span className="font-bold text-[#42d6ac]">Active</span>
-            ) : (
-              <span className="font-bold text-amber-300">Paused</span>
-            )}
-          </p>
-          <Toggle enabled={usdtToToknixSWPSwapEnabled} onToggle={handleToggleUsdtToToknixSWPSwap} />
-        </div>
+            <div className="space-y-1">
+              <p
+                className={`text-[10px] font-bold uppercase tracking-[0.16em] ${
+                  isDark ? "text-slate-300" : "text-slate-700"
+                }`}
+              >
+                {card.title}
+              </p>
+              <p
+                className={`text-[11px] ${
+                  isDark ? "text-slate-500" : "text-slate-400"
+                }`}
+              >
+                {card.subtitle}
+              </p>
+            </div>
 
-        <div className="relative overflow-hidden rounded-[24px] border border-[#42d6ac]/25 bg-[#061112]/90 p-4 text-center text-[#e6f4f0] shadow-[inset_0_2px_8px_rgba(0,0,0,0.6)] transition-all duration-300 hover:translate-y-[-1px] hover:border-[#42d6ac]/50">
-          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#a4f4dd] via-[#42d6ac] to-[#1f9d7a]" />
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-[#86b8ac]">
-            ToknixSWP→USDT Swap Status
-          </p>
-          <p className="mb-4 text-xs text-[#86b8ac]">
-            {ToknixSWPToUsdtSwapEnabled ? (
-              <span className="font-bold text-[#42d6ac]">Active</span>
-            ) : (
-              <span className="font-bold text-amber-300">Paused</span>
-            )}
-          </p>
-          <Toggle enabled={ToknixSWPToUsdtSwapEnabled} onToggle={handleToggleToknixSWPToUsdtSwap} />
-        </div>
+            <div className="my-3 flex items-center justify-center gap-2 text-xs">
+              <span className={isDark ? "text-slate-400" : "text-slate-500"}>
+                {card.metaLabel}:
+              </span>
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-bold tabular-nums border ${
+                  card.enabled
+                    ? isDark
+                      ? "bg-sky-500/10 border-sky-400/30 text-sky-300"
+                      : "bg-sky-50 border-sky-200 text-sky-700"
+                    : isDark
+                      ? "bg-amber-500/10 border-amber-400/30 text-amber-300"
+                      : "bg-amber-50 border-amber-200 text-amber-700"
+                }`}
+              >
+                {card.metaValue}
+              </span>
+            </div>
+
+            <Toggle
+              enabled={card.enabled}
+              onToggle={card.onToggle}
+              theme={theme}
+              label={`Toggle ${card.title}`}
+            />
+          </div>
+        ))}
       </div>
     </div>
   );

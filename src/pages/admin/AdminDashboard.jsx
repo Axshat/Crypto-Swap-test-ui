@@ -45,6 +45,7 @@ export default function AdminDashboard() {
   } = useWallet();
 
   const theme = outletContext.theme ?? walletTheme ?? "dark";
+  const isDark = theme === "dark";
 
   // Admin Login States
   const [loginUsername, setLoginUsername] = useState("");
@@ -285,43 +286,68 @@ export default function AdminDashboard() {
     if (txs.length === 0) {
       return (
         <div
-          className={`text-center py-12 font-mono text-xs uppercase tracking-wider border border-dashed rounded-2xl ${theme === "dark"
-              ? "bg-black/20 border-white/5 text-slate-500"
-              : "bg-slate-50 border-slate-300 text-slate-600"
-            }`}
+          className={`flex flex-col items-center justify-center gap-2 text-center py-12 px-4 font-mono text-xs uppercase tracking-wider border border-dashed rounded-2xl ${
+            isDark
+              ? "bg-[#060B16]/70 border-slate-800 text-slate-500"
+              : "bg-slate-50 border-slate-300 text-slate-500"
+          }`}
         >
-          {emptyLabel}
+          <svg
+            className={`h-6 w-6 ${isDark ? "text-slate-600" : "text-slate-400"}`}
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <line x1="7" y1="9" x2="17" y2="9" />
+            <line x1="7" y1="13" x2="13" y2="13" />
+          </svg>
+          <span>{emptyLabel}</span>
         </div>
       );
     }
     return (
-      <div className="overflow-x-auto" style={{ scrollbarWidth: "thin" }}>
+      <div
+        className={`overflow-x-auto rounded-2xl border ${
+          isDark ? "border-slate-800/90 bg-[#060B16]/60" : "border-slate-200 bg-white"
+        }`}
+        style={{ scrollbarWidth: "thin" }}
+      >
         <table className="w-full text-left text-xs border-collapse">
           <thead>
             <tr
-              className={`border-b text-slate-400 font-bold text-[10px] uppercase tracking-wider transition-colors ${theme === "dark" ? "border-white/10" : "border-slate-200"
-                }`}
+              className={`border-b font-bold text-[10px] uppercase tracking-wider whitespace-nowrap ${
+                isDark
+                  ? "border-slate-800/90 bg-[#0B1220]/90 text-slate-400"
+                  : "border-slate-200 bg-slate-50 text-slate-500"
+              }`}
             >
-              <th className="py-4 pl-2">Time</th>
-              <th className="py-4">Sender</th>
-              <th className="py-4 text-right">Sell Amount</th>
-              <th className="py-4 text-right">Get Amount</th>
-              <th className="py-4 pl-6">Transaction Hash</th>
-              <th className="py-4 pr-2 text-right">Fee (USDT)</th>
+              <th className="py-3.5 pl-4 pr-3">Time</th>
+              <th className="py-3.5 px-3">Sender</th>
+              <th className="py-3.5 px-3 text-right">Sell Amount</th>
+              <th className="py-3.5 px-3 text-right">Get Amount</th>
+              <th className="py-3.5 pl-5 pr-3">Transaction Hash</th>
+              <th className="py-3.5 pl-3 pr-4 text-right">Fee (USDT)</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-transparent">
             {txs.map((tx) => (
               <tr
                 key={tx.id}
-                className={`border-b transition-colors ${theme === "dark"
-                    ? "border-white/5 hover:bg-white/[0.02]"
-                    : "border-slate-100 hover:bg-slate-50/50"
-                  }`}
+                className={`border-b last:border-b-0 transition-colors whitespace-nowrap ${
+                  isDark
+                    ? "border-slate-800/60 hover:bg-sky-500/[0.04]"
+                    : "border-slate-100 hover:bg-slate-50/80"
+                }`}
               >
                 <td
-                  className={`py-4 pl-2 font-mono text-[11px] transition-colors ${theme === "dark" ? "text-slate-400" : "text-slate-600"
-                    }`}
+                  className={`py-3.5 pl-4 pr-3 font-mono text-[11px] tabular-nums ${
+                    isDark ? "text-slate-400" : "text-slate-600"
+                  }`}
                 >
                   {new Date(tx.timestamp).toLocaleString(undefined, {
                     month: "short",
@@ -331,64 +357,106 @@ export default function AdminDashboard() {
                   })}
                 </td>
                 <td
-                  className={`py-4 font-mono text-[11px] transition-colors ${theme === "dark" ? "text-slate-400" : "text-slate-600"
-                    }`}
+                  className={`py-3.5 px-3 font-mono text-[11px] ${
+                    isDark ? "text-slate-300" : "text-slate-700"
+                  }`}
                 >
-                  <span className="hidden md:inline">{tx.user}</span>
-                  <span className="inline md:hidden">{`${tx.user.substring(0, 6)}...${tx.user.substring(38)}`}</span>
+                  <span className="hidden xl:inline">{tx.user}</span>
+                  <span className="inline xl:hidden">{`${tx.user.substring(0, 6)}...${tx.user.substring(38)}`}</span>
                 </td>
                 <td
-                  className={`py-4 text-right font-mono font-bold text-sm transition-colors ${theme === "dark" ? "text-white" : "text-slate-800"
-                    }`}
+                  className={`py-3.5 px-3 text-right font-mono font-bold text-xs sm:text-sm tabular-nums ${
+                    isDark ? "text-slate-100" : "text-slate-800"
+                  }`}
                 >
                   {parseFloat(tx.amountIn).toLocaleString(undefined, {
                     maximumFractionDigits: 6,
                   })}{" "}
-                  {tx.tokenIn}
+                  <span className={isDark ? "text-slate-400 text-[11px]" : "text-slate-500 text-[11px]"}>
+                    {tx.tokenIn}
+                  </span>
                 </td>
-                <td className="py-4 text-right font-mono font-bold text-emerald-500 text-sm">
+                <td className="py-3.5 px-3 text-right font-mono font-bold text-emerald-400 text-xs sm:text-sm tabular-nums">
                   {parseFloat(tx.amountOut).toLocaleString(undefined, {
                     maximumFractionDigits: 6,
                   })}{" "}
-                  {tx.tokenOut}
+                  <span className="text-emerald-500/80 text-[11px]">{tx.tokenOut}</span>
                 </td>
-                <td className="py-4 pl-6">
+                <td className="py-3.5 pl-5 pr-3">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`font-mono text-[10px] transition-colors ${theme === "dark" ? "text-slate-400" : "text-slate-600"
-                        }`}
+                      className={`font-mono text-[11px] ${
+                        isDark ? "text-slate-400" : "text-slate-600"
+                      }`}
                     >
-                      {`${tx.txHash.substring(0, 16)}...${tx.txHash.substring(58)}`}
+                      {`${tx.txHash.substring(0, 14)}...${tx.txHash.substring(58)}`}
                     </span>
                     <button
+                      type="button"
                       onClick={() => {
                         navigator.clipboard.writeText(tx.txHash);
                         alert("Transaction Hash Copied!");
                       }}
-                      className="p-1 hover:bg-white/5 rounded-md text-[10px] text-slate-500 hover:text-white transition-colors cursor-pointer"
+                      className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
+                        isDark
+                          ? "text-slate-400 hover:bg-slate-800 hover:text-sky-300"
+                          : "text-slate-500 hover:bg-slate-100 hover:text-sky-700"
+                      }`}
                       title="Copy Hash"
+                      aria-label="Copy transaction hash"
                     >
-                      📋
+                      <svg
+                        className="h-3.5 w-3.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
                     </button>
                     <a
                       href={`https://testnet.bscscan.com/tx/${tx.txHash}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[10px] transition-colors text-brand-primary hover:text-brand-primary"
+                      className={`p-1.5 rounded-lg transition-colors ${
+                        isDark
+                          ? "text-sky-400 hover:bg-sky-500/10 hover:text-sky-300"
+                          : "text-sky-600 hover:bg-sky-50 hover:text-sky-700"
+                      }`}
                       title="View on BscScan"
+                      aria-label="View transaction on BscScan"
                     >
-                      ↗
+                      <svg
+                        className="h-3.5 w-3.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                        <polyline points="15 3 21 3 21 9" />
+                        <line x1="10" y1="14" x2="21" y2="3" />
+                      </svg>
                     </a>
                   </div>
                 </td>
                 <td
-                  className={`py-4 pr-2 text-right font-mono font-bold text-sm transition-colors ${theme === "dark" ? "text-white" : "text-slate-800"
-                    }`}
+                  className={`py-3.5 pl-3 pr-4 text-right font-mono font-bold text-xs sm:text-sm tabular-nums ${
+                    isDark ? "text-slate-100" : "text-slate-800"
+                  }`}
                 >
                   {Number(tx.feeUSDT) > 0
                     ? parseFloat(tx.feeUSDT).toLocaleString(undefined, {
-                      maximumFractionDigits: 6,
-                    })
+                        maximumFractionDigits: 6,
+                      })
                     : "—"}
                 </td>
               </tr>
@@ -412,370 +480,435 @@ export default function AdminDashboard() {
 
   if (!adminLoginUsingWallet || !address) {
     return (
-      // <div
-      //   className={`relative min-h-screen flex items-center justify-center p-6 overflow-hidden w-full transition-colors duration-300 ${theme === "dark" ? "bg-[#020617] text-white" : "bg-slate-50 text-slate-900"}`}
-      // >
-      //   {/* 🌌 IMMERSIVE GLOBAL BACKGROUND GLOWS */}
-      //   <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
-      //     <div
-      //       className={`absolute top-[20%] left-[-10%] w-[60vw] h-[60vw] blur-[150px] rounded-full transition-all duration-300 ${theme === "dark" ? "bg-brand-primary/[0.04]" : "bg-brand-primary/[0.02]"}`}
-      //     />
-      //     <div
-      //       className={"absolute bottom-[20%] right-[-10%] w-[60vw] h-[60vw] blur-[180px] rounded-full transition-all duration-300  bg-brand-primary"}
-      //     />
-      //   </div>
-
-      //   {/* MATRIX BACKGROUND GRID */}
-      //   <div
-      //     className={`absolute inset-0 bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none z-0 transition-all duration-300 ${theme === "dark" ? "opacity-40 bg-[linear-gradient(to_right,#ffffff01_1px,transparent_1px),linear-gradient(to_bottom,#ffffff01_1px,transparent_1px)]" : "opacity-[0.03] bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)]"}`}
-      //   />
-
-      //   {/* LOGIN CARD */}
-      //   <motion.div
-      //     initial={{ opacity: 0, scale: 0.9, y: 30 }}
-      //     animate={{ opacity: 1, scale: 1, y: 0 }}
-      //     transition={{ duration: 0.6, type: "spring" }}
-      //     className={`relative z-10 w-full max-w-md border rounded-[36px] p-8 backdrop-blur-3xl transition-all duration-300 ${theme === "dark" ? "bg-white/[0.02] border-white/10 shadow-[0_30px_100px_rgba(0,0,0,0.8)]" : "bg-white border-slate-200 shadow-2xl"}`}
-      //   >
-      //     {/* Ambient inner glow */}
-      //     <div className="absolute inset-0 rounded-[36px] shadow-[inset_0_0_80px_rgba(255,255,255,0.02)] pointer-events-none" />
-
-      //     {/* HEADER */}
-      //     <div className="text-center mb-8">
-      //       <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-primary via-brand-primary to-brand-primary flex items-center justify-center text-3xl mx-auto shadow-[0_0_30px_rgba(59,130,246,0.4)] mb-4">
-      //         ⚙️
-      //       </div>
-      //       <h2
-      //         className={`text-2xl font-black tracking-wide transition-colors ${theme === "dark" ? "bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent" : "text-slate-900"}`}
-      //       >
-      //         ADMIN LOGIN TERMINAL
-      //       </h2>
-      //       <p
-      //         className={`text-[10px] uppercase tracking-widest mt-1.5 font-bold transition-colors ${theme === "dark" ? "text-slate-500" : "text-slate-655"}`}
-      //       >
-      //         Authorized Operations Only
-      //       </p>
-      //     </div>
-
-      //     {/* FORM */}
-      //     <form onSubmit={handleAdminLogin} className="space-y-6 relative z-10">
-      //       {/* <div>
-      //         <label className={`block text-[10px] uppercase tracking-widest font-black mb-2 pl-1 transition-colors ${theme === 'dark' ? 'text-slate-450' : 'text-slate-600'}`}>
-      //           Username
-      //         </label>
-      //         <input
-      //           type="text"
-      //           value={loginUsername}
-      //           onChange={(e) => setLoginUsername(e.target.value)}
-      //           className={`w-full border px-4 py-3.5 rounded-2xl text-sm font-mono focus:outline-none transition-all ${theme === 'dark' ? 'bg-slate-950/80 border-white/10 text-white focus:border-brand-primary/50 placeholder-slate-700' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-brand-primary/50 placeholder-slate-400'}`}
-      //           placeholder="Enter Username (default: admin)"
-      //         />
-      //       </div> */}
-
-      //       {/* <div>
-      //         <label className={`block text-[10px] uppercase tracking-widest font-black mb-2 pl-1 transition-colors ${theme === 'dark' ? 'text-slate-455' : 'text-slate-600'}`}>
-      //           Password
-      //         </label>
-      //         <input
-      //           type="password"
-      //           value={loginPassword}
-      //           onChange={(e) => setLoginPassword(e.target.value)}
-      //           className={`w-full border px-4 py-3.5 rounded-2xl text-sm font-mono focus:outline-none transition-all ${theme === 'dark' ? 'bg-slate-950/80 border-white/10 text-white focus:border-brand-primary/50 placeholder-slate-700' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-brand-primary/50 placeholder-slate-400'}`}
-      //           placeholder="Enter Password"
-      //         />
-      //       </div> */}
-      //     </form>
-      //     {loginError && (
-      //       <motion.div
-      //         initial={{ opacity: 0, y: -10 }}
-      //         animate={{ opacity: 1, y: 0 }}
-      //         className={`p-4 border text-xs rounded-xl font-mono text-center font-bold uppercase tracking-wider transition-colors mb-2 ${theme === "dark" ? "bg-rose-500/10 border-rose-500/20 text-rose-450" : "bg-rose-55 border-rose-200 text-rose-600"}`}
-      //       >
-      //         ⚠ {loginError}
-      //       </motion.div>
-      //     )}
-      //     <button
-      //       onClick={open}
-      //       className="w-full py-4.5 rounded-2xl bg-gradient-to-r from-brand-primary via-brand-primary to-brand-primary text-black font-black uppercase tracking-widest text-[11px] shadow-[0_0_20px_rgba(99,102,241,0.2)] hover:shadow-[0_0_30px_rgba(99,102,241,0.4)] cursor-pointer transition-all disabled:opacity-50"
-      //     >
-      //       {isLoggingIn ? "Authenticating..." : "🔑 Connect wallet"}
-      //     </button>
-      //   </motion.div>
-      // </div>
-      <div className="relative min-h-screen flex items-center justify-center p-6 overflow-hidden w-full bg-bg-primary text-text-primary transition-colors duration-300">
-        {/* 🌌 IMMERSIVE GLOBAL BACKGROUND GLOWS */}
+      <div
+        className={`relative min-h-screen flex items-center justify-center p-6 pt-24 overflow-hidden w-full transition-colors duration-300 ${
+          isDark ? "bg-[#04070D] text-slate-50" : "bg-slate-50 text-slate-900"
+        }`}
+      >
+        {/* Ambient Glows */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
-          <div className="absolute top-[20%] left-[-10%] w-[60vw] h-[60vw] blur-[150px] rounded-full bg-brand-primary/[0.03] transition-all duration-300" />
-          <div className="absolute bottom-[20%] right-[-10%] w-[60vw] h-[60vw] blur-[180px] rounded-full bg-brand-primary/[0.03] transition-all duration-300" />
+          <div
+            className={`absolute top-[15%] left-[-10%] w-[55vw] h-[55vw] blur-[150px] rounded-full ${
+              isDark ? "bg-[#00D4FF]/[0.06]" : "bg-[#00D4FF]/[0.05]"
+            }`}
+          />
+          <div
+            className={`absolute bottom-[10%] right-[-10%] w-[55vw] h-[55vw] blur-[170px] rounded-full ${
+              isDark ? "bg-[#1E88FF]/[0.07]" : "bg-[#1E88FF]/[0.05]"
+            }`}
+          />
         </div>
 
-        {/* MATRIX BACKGROUND GRID */}
-        <div className="absolute inset-0 bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none z-0 opacity-20 bg-[linear-gradient(to_right,var(--border-subtle)_1px,transparent_1px),linear-gradient(to_bottom,var(--border-subtle)_1px,transparent_1px)] transition-all duration-300" />
+        {/* Subtle Grid */}
+        <div
+          className={`absolute inset-0 bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none z-0 ${
+            isDark
+              ? "opacity-40 bg-[linear-gradient(to_right,rgba(148,163,184,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.06)_1px,transparent_1px)]"
+              : "opacity-60 bg-[linear-gradient(to_right,rgba(15,23,42,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.04)_1px,transparent_1px)]"
+          }`}
+        />
 
         {/* LOGIN CARD */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9, y: 30 }}
+          initial={{ opacity: 0, scale: 0.94, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.6, type: "spring" }}
-          className="relative z-10 w-full max-w-md border border-border-subtle bg-bg-card text-text-primary rounded-[36px] p-8 backdrop-blur-3xl transition-all duration-300 shadow-2xl"
+          transition={{ duration: 0.5, type: "spring", stiffness: 220, damping: 24 }}
+          className={`relative z-10 w-full max-w-md border rounded-3xl p-8 backdrop-blur-2xl transition-all duration-300 ${
+            isDark
+              ? "border-slate-800/90 bg-[#090E1A]/90 shadow-[0_30px_90px_rgba(0,0,0,0.75)]"
+              : "border-slate-200 bg-white/95 shadow-2xl shadow-slate-200/70"
+          }`}
         >
-          {/* Ambient inner glow */}
-          <div className="absolute inset-0 rounded-[36px] shadow-[inset_0_0_80px_rgba(255,255,255,0.02)] pointer-events-none" />
+          <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#00D4FF]/60 to-transparent" />
 
           {/* HEADER */}
           <div className="text-center mb-8">
-            <div className="w-16 h-16 rounded-2xl bg-brand-primary flex items-center justify-center text-3xl mx-auto shadow-[0_0_30px_var(--color-brand-primary)] mb-4">
-              ⚙️
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#67e8f9] via-[#00D4FF] to-[#1E88FF] flex items-center justify-center mx-auto shadow-[0_0_32px_rgba(0,212,255,0.32)] mb-5 text-[#031525]">
+              <svg
+                className="h-8 w-8"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 2 4 6v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V6l-8-4Z" />
+                <rect x="9" y="10" width="6" height="5" rx="1" />
+                <path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10" />
+              </svg>
             </div>
-            <h2 className="text-2xl font-black tracking-wide text-text-primary transition-colors">
-              ADMIN LOGIN TERMINAL
+            <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-3 py-1 mb-3">
+              <span className="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-400">
+                Toknix Security Gate
+              </span>
+            </div>
+            <h2
+              className={`text-2xl font-black tracking-tight ${
+                isDark ? "text-slate-50" : "text-slate-900"
+              }`}
+            >
+              Admin Login Terminal
             </h2>
-            <p className="text-[10px] uppercase tracking-widest mt-1.5 font-bold text-text-muted transition-colors">
-              Authorized Operations Only
+            <p
+              className={`text-xs mt-2 leading-relaxed ${
+                isDark ? "text-slate-400" : "text-slate-500"
+              }`}
+            >
+              Connect the authorized contract owner wallet to access protocol
+              controls and audit logs.
             </p>
           </div>
 
           {/* FORM */}
-          <form onSubmit={handleAdminLogin} className="space-y-6 relative z-10">
-            {/* <div>
-        <label className={`block text-[10px] uppercase tracking-widest font-black mb-2 pl-1 transition-colors ${theme === 'dark' ? 'text-slate-450' : 'text-slate-600'}`}>
-          Username
-        </label>
-        <input
-          type="text"
-          value={loginUsername}
-          onChange={(e) => setLoginUsername(e.target.value)}
-          className={`w-full border px-4 py-3.5 rounded-2xl text-sm font-mono focus:outline-none transition-all ${theme === 'dark' ? 'bg-slate-950/80 border-white/10 text-white focus:border-brand-primary/50 placeholder-slate-700' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-brand-primary/50 placeholder-slate-400'}`}
-          placeholder="Enter Username (default: admin)"
-        />
-      </div> */}
+          <form onSubmit={handleAdminLogin} className="space-y-4 relative z-10" />
 
-            {/* <div>
-        <label className={`block text-[10px] uppercase tracking-widest font-black mb-2 pl-1 transition-colors ${theme === 'dark' ? 'text-slate-455' : 'text-slate-600'}`}>
-          Password
-        </label>
-        <input
-          type="password"
-          value={loginPassword}
-          onChange={(e) => setLoginPassword(e.target.value)}
-          className={`w-full border px-4 py-3.5 rounded-2xl text-sm font-mono focus:outline-none transition-all ${theme === 'dark' ? 'bg-slate-950/80 border-white/10 text-white focus:border-brand-primary/50 placeholder-slate-700' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-brand-primary/50 placeholder-slate-400'}`}
-          placeholder="Enter Password"
-        />
-      </div> */}
-          </form>
           {loginError && (
             <motion.div
-              initial={{ opacity: 0, y: -10 }}
+              initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-4 border border-rose-500/20 bg-rose-500/10 text-rose-500 text-xs rounded-xl font-mono text-center font-bold uppercase tracking-wider transition-colors mb-2"
+              role="alert"
+              className={`flex items-center justify-center gap-2 p-3.5 border text-xs rounded-xl font-mono text-center font-semibold mb-4 ${
+                isDark
+                  ? "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                  : "border-rose-200 bg-rose-50 text-rose-600"
+              }`}
             >
-              ⚠ {loginError}
+              <svg
+                className="h-4 w-4 shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+              <span>{loginError}</span>
             </motion.div>
           )}
+
           <button
-            onClick={() => { open() }}
-            className="w-full py-4.5 rounded-2xl bg-brand-primary hover:bg-brand-primary-hover text-black font-black uppercase tracking-widest text-[11px] shadow-[0_0_20px_var(--color-brand-primary)] cursor-pointer transition-all disabled:opacity-50"
+            type="button"
+            onClick={() => {
+              open();
+            }}
+            className="w-full min-h-[48px] flex items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-r from-[#67e8f9] via-[#00D4FF] to-[#1E88FF] hover:brightness-110 active:scale-[0.99] text-[#031525] font-black uppercase tracking-widest text-xs shadow-[0_0_26px_rgba(0,212,255,0.3)] cursor-pointer transition-all disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300"
           >
-            {isLoggingIn ? "Authenticating..." : "🔑 Connect wallet"}
+            <svg
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
+              <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
+              <path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
+            </svg>
+            <span>{isLoggingIn ? "Authenticating..." : "Connect Wallet"}</span>
           </button>
+
+          <p
+            className={`mt-5 text-center text-[10px] font-mono uppercase tracking-widest ${
+              isDark ? "text-slate-500" : "text-slate-400"
+            }`}
+          >
+            Authorized Operations Only
+          </p>
         </motion.div>
       </div>
     );
   }
+
+  const usdtToToknixTxs = filteredTxs.filter((tx) => tx.tokenIn === "USDT");
+  const toknixToUsdtTxs = filteredTxs.filter((tx) => tx.tokenIn === "ToknixSWP");
+
+  const kpiCards = [
+    {
+      label: "Active Assets",
+      value: tokensLoading ? "..." : Object.keys(tokens).length,
+      badge: "Live",
+      footer: "Systems Operational",
+      accent: "from-[#67e8f9] via-[#00D4FF] to-[#1E88FF]",
+      badgeClass: isDark
+        ? "border-sky-400/25 bg-sky-500/10 text-sky-300"
+        : "border-sky-200 bg-sky-50 text-sky-700",
+      iconBg: isDark
+        ? "border-sky-400/25 bg-sky-500/10 text-sky-300"
+        : "border-sky-200 bg-sky-50 text-sky-600",
+      footerColor: isDark ? "text-sky-400" : "text-sky-700",
+      dotColor: "bg-sky-400",
+      icon: (
+        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v10" />
+          <path d="M15 9.5a2.5 2.5 0 0 0-5 0c0 2 5 2 5 4.5a2.5 2.5 0 0 1-5 0" />
+        </svg>
+      ),
+    },
+    {
+      label: "Logged Swaps",
+      value: txsLoading ? "..." : transactions.length,
+      badge: "Audit",
+      footer: "Complete Auditor Log",
+      accent: "from-[#00D4FF] to-[#1E88FF]",
+      badgeClass: isDark
+        ? "border-blue-400/25 bg-blue-500/10 text-blue-300"
+        : "border-blue-200 bg-blue-50 text-blue-700",
+      iconBg: isDark
+        ? "border-blue-400/25 bg-blue-500/10 text-blue-300"
+        : "border-blue-200 bg-blue-50 text-blue-600",
+      footerColor: isDark ? "text-blue-400" : "text-blue-700",
+      dotColor: "bg-blue-400",
+      icon: (
+        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18" />
+          <path d="m19 9-5 5-4-4-3 3" />
+        </svg>
+      ),
+    },
+    {
+      label: "Latest Tx Status",
+      value:
+        transactions.length > 0
+          ? transactions[0].txHash.substring(0, 12) + "..."
+          : "No Swaps",
+      isCompactValue: true,
+      badge: "Verified",
+      footer: "Verified Block Index",
+      accent: "from-emerald-400 to-[#00D4FF]",
+      badgeClass: isDark
+        ? "border-emerald-400/25 bg-emerald-500/10 text-emerald-300"
+        : "border-emerald-200 bg-emerald-50 text-emerald-700",
+      iconBg: isDark
+        ? "border-emerald-400/25 bg-emerald-500/10 text-emerald-300"
+        : "border-emerald-200 bg-emerald-50 text-emerald-600",
+      footerColor: isDark ? "text-emerald-400" : "text-emerald-700",
+      dotColor: "bg-emerald-400",
+      icon: (
+        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </svg>
+      ),
+    },
+    {
+      label: "Oracle Sync State",
+      value: "100%",
+      valueColor: isDark ? "text-emerald-400" : "text-emerald-600",
+      badge: "Sync",
+      footer: "Sync: simulated LP oracle",
+      accent: "from-amber-400 to-emerald-400",
+      badgeClass: isDark
+        ? "border-amber-400/25 bg-amber-500/10 text-amber-300"
+        : "border-amber-200 bg-amber-50 text-amber-700",
+      iconBg: isDark
+        ? "border-amber-400/25 bg-amber-500/10 text-amber-300"
+        : "border-amber-200 bg-amber-50 text-amber-600",
+      footerColor: isDark ? "text-slate-400" : "text-slate-500",
+      icon: (
+        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+          <path d="M16 16h5v5" />
+        </svg>
+      ),
+    },
+  ];
 
   return (
     <>
       {fullPageLoader && <FullPageLoader />}
 
       <div
-        className={`relative min-h-screen w-full transition-colors duration-300 ${theme === "dark" ? "bg-[#050d0e] text-[#e6f4f0]" : "bg-slate-50 text-slate-900"}`}
+        className={`relative min-h-screen w-full transition-colors duration-300 ${
+          isDark ? "bg-[#04070D] text-slate-50" : "bg-slate-50 text-slate-900"
+        }`}
       >
-        {/* 🌌 IMMERSIVE GLOBAL BACKGROUND GLOWS */}
+        {/* Ambient Background Glows */}
         <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden select-none">
           <div
-            className={`absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] blur-[150px] rounded-full transition-all duration-300 ${theme === "dark" ? "bg-[#42d6ac]/[0.06]" : "bg-[#42d6ac]/[0.03]"}`}
+            className={`absolute top-[6%] left-[-8%] w-[48vw] h-[48vw] blur-[150px] rounded-full transition-all duration-300 ${
+              isDark ? "bg-[#00D4FF]/[0.05]" : "bg-[#00D4FF]/[0.03]"
+            }`}
           />
           <div
-            className={`absolute bottom-[20%] right-[-10%] w-[60vw] h-[60vw] blur-[180px] rounded-full transition-all duration-300 ${theme === "dark" ? "bg-[#1f9d7a]/[0.06]" : "bg-[#1f9d7a]/[0.02]"}`}
+            className={`absolute bottom-[15%] right-[-10%] w-[55vw] h-[55vw] blur-[170px] rounded-full transition-all duration-300 ${
+              isDark ? "bg-[#1E88FF]/[0.05]" : "bg-[#1E88FF]/[0.03]"
+            }`}
           />
         </div>
 
-        {/* MATRIX BACKGROUND GRID */}
+        {/* Subtle Background Grid */}
         <div
-          className={`absolute inset-0 bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none z-0 transition-all duration-300 ${theme === "dark" ? "opacity-40 bg-[linear-gradient(to_right,#ffffff01_1px,transparent_1px),linear-gradient(to_bottom,#ffffff01_1px,transparent_1px)]" : "opacity-[0.02] bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)]"}`}
+          className={`absolute inset-0 bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_45%,transparent_100%)] pointer-events-none z-0 transition-all duration-300 ${
+            isDark
+              ? "opacity-40 bg-[linear-gradient(to_right,rgba(148,163,184,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.05)_1px,transparent_1px)]"
+              : "opacity-50 bg-[linear-gradient(to_right,rgba(15,23,42,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(15,23,42,0.03)_1px,transparent_1px)]"
+          }`}
         />
 
         {/* RIGHT MAIN CONTENT AREA */}
-        <div className="relative z-10 min-h-screen pt-24 pb-16 px-6 lg:px-8 overflow-y-auto w-full flex flex-col justify-start">
+        <div className="relative z-10 min-h-screen pt-20 sm:pt-24 pb-16 px-4 sm:px-6 lg:px-8 w-full flex flex-col justify-start">
           <div className="max-w-7xl mx-auto w-full">
             {/* HEADER SECTION */}
-            <div
-              className={`flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12 border-b pb-8 transition-colors duration-300 ${theme === "dark" ? "border-[#42d6ac]/15" : "border-slate-200"}`}
+            <header
+              className={`flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-8 lg:mb-10 border-b pb-6 lg:pb-8 transition-colors duration-300 ${
+                isDark ? "border-slate-800/80" : "border-slate-200"
+              }`}
             >
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="w-2 h-2 rounded-full bg-[#42d6ac] animate-pulse shadow-[0_0_8px_#42d6ac]" />
-                  <span className="text-xs uppercase tracking-[0.25em] text-[#42d6ac] font-bold">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#00D4FF] animate-pulse shadow-[0_0_10px_#00D4FF]" />
+                  <span
+                    className={`text-[11px] uppercase tracking-[0.22em] font-bold ${
+                      isDark ? "text-sky-400" : "text-sky-700"
+                    }`}
+                  >
                     Toknix Admin
                   </span>
                 </div>
                 <h1
-                  className={`text-4xl font-black transition-colors ${theme === "dark" ? "bg-gradient-to-r from-[#e6f4f0] via-[#a4f4dd] to-[#42d6ac] bg-clip-text text-transparent" : "text-slate-900"}`}
+                  className={`text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight transition-colors ${
+                    isDark
+                      ? "bg-gradient-to-r from-slate-50 via-sky-200 to-[#00D4FF] bg-clip-text text-transparent"
+                      : "text-slate-900"
+                  }`}
                 >
                   DeFi Control Center
                 </h1>
                 <p
-                  className={`text-sm mt-1 transition-colors ${theme === "dark" ? "text-[#86b8ac]" : "text-slate-600"}`}
+                  className={`text-xs sm:text-sm max-w-2xl transition-colors ${
+                    isDark ? "text-slate-400" : "text-slate-600"
+                  }`}
                 >
-                  Configure active markets, adjust oracle prices, and audit
-                  protocol swap logs.
+                  Configure active markets, adjust swap rates and fees, and audit
+                  on-chain protocol swap logs.
                 </p>
               </div>
 
+              {/* Mobile / Tablet Navigation Bar */}
               <div
-                className={`lg:hidden flex flex-wrap items-center gap-3 border rounded-2xl p-1.5 backdrop-blur-md transition-colors ${theme === "dark" ? "bg-[#081516]/85 border-[#42d6ac]/25" : "bg-white border-slate-200 shadow-sm"}`}
+                className={`lg:hidden flex flex-wrap items-center gap-2 border rounded-2xl p-1.5 backdrop-blur-md transition-colors w-full md:w-auto ${
+                  isDark
+                    ? "bg-[#090E1A]/90 border-slate-800/90"
+                    : "bg-white border-slate-200 shadow-sm"
+                }`}
               >
-                <div className="grid grid-cols-2 gap-1.5 flex-1 flex">
+                <div className="grid grid-cols-2 gap-1.5 flex-1 min-w-[230px]">
                   <button
+                    type="button"
                     onClick={() => setActiveTab("tokens")}
-                    className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeTab === "tokens"
-                        ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] text-[#041210] shadow-[0_0_15px_rgba(66,214,172,0.3)]"
-                        : theme === "dark"
-                          ? "text-[#86b8ac] hover:text-[#e6f4f0]"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
+                    className={`px-3.5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                      activeTab === "tokens"
+                        ? "bg-gradient-to-r from-[#67e8f9] to-[#1E88FF] text-[#031525] shadow-[0_0_16px_rgba(0,212,255,0.28)]"
+                        : isDark
+                          ? "text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                    }`}
                   >
-                    🪙 Token Config
+                    Token Config
                   </button>
                   <button
+                    type="button"
                     onClick={() => setActiveTab("transactions")}
-                    className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all duration-300 cursor-pointer ${activeTab === "transactions"
-                        ? "bg-gradient-to-r from-[#42d6ac] to-[#1f9d7a] text-[#041210] shadow-[0_0_15px_rgba(66,214,172,0.3)]"
-                        : theme === "dark"
-                          ? "text-[#86b8ac] hover:text-[#e6f4f0]"
-                          : "text-slate-600 hover:text-slate-900"
-                      }`}
+                    className={`px-3.5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                      activeTab === "transactions"
+                        ? "bg-gradient-to-r from-[#67e8f9] to-[#1E88FF] text-[#031525] shadow-[0_0_16px_rgba(0,212,255,0.28)]"
+                        : isDark
+                          ? "text-slate-400 hover:text-slate-100 hover:bg-slate-800/60"
+                          : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                    }`}
                   >
-                    📊 Auditor ({transactions.length})
+                    Swap Config ({transactions.length})
                   </button>
                 </div>
                 <button
+                  type="button"
                   onClick={() => {
                     disconnect();
                     setAdminLoginUsingWallet(false);
                   }}
-                  className="px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider text-rose-500 hover:bg-rose-500/10 cursor-pointer transition-all font-bold"
+                  className={`px-3.5 py-2.5 rounded-xl text-[11px] font-bold uppercase tracking-wider cursor-pointer transition-all whitespace-nowrap ${
+                    isDark
+                      ? "text-rose-300 hover:bg-rose-500/15"
+                      : "text-rose-600 hover:bg-rose-50"
+                  }`}
                 >
-                  🚪 Logout
+                  Logout
                 </button>
               </div>
-            </div>
+            </header>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-              {/* Card 1 */}
-              <div className="relative overflow-hidden rounded-[28px] border border-border-subtle bg-bg-surface text-text-primary p-5 backdrop-blur-md transition-all duration-300 shadow-[0_12px_30px_rgba(15,23,42,0.22)]">
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-primary to-brand-primary-hover" />
-                <div className="relative">
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-brand-primary/25 bg-brand-primary/10 text-lg shadow-[0_0_18px_rgba(99,102,241,0.18)]">
-                      🪙
+            {/* KPI SUMMARY CARDS */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 mb-8 lg:mb-10">
+              {kpiCards.map((card) => (
+                <div
+                  key={card.label}
+                  className={`relative overflow-hidden rounded-3xl border p-5 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 ${
+                    isDark
+                      ? "border-slate-800/90 bg-[#090E1A]/85 shadow-[0_14px_34px_rgba(0,0,0,0.35)] hover:border-sky-400/35"
+                      : "border-slate-200 bg-white shadow-lg shadow-slate-200/40 hover:border-sky-300"
+                  }`}
+                >
+                  <div
+                    className={`absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r ${card.accent}`}
+                  />
+                  <div className="relative">
+                    <div className="mb-4 flex items-center justify-between">
+                      <div
+                        className={`flex h-10 w-10 items-center justify-center rounded-xl border ${card.iconBg}`}
+                      >
+                        {card.icon}
+                      </div>
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.16em] ${card.badgeClass}`}
+                      >
+                        {card.badge}
+                      </span>
                     </div>
-                    <span className="rounded-full border border-brand-primary/25 bg-brand-primary/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-brand-primary">
-                      Live
-                    </span>
-                  </div>
 
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-text-muted font-bold">
-                    Active Assets
-                  </p>
-                  <h2 className="mt-3 text-3xl font-black font-mono text-text-primary transition-colors">
-                    {tokensLoading ? "..." : Object.keys(tokens).length}
-                  </h2>
-                  <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-brand-primary font-mono">
-                    <span className="h-2 w-2 rounded-full bg-brand-primary" />
-                    <span>Systems Operational</span>
+                    <p
+                      className={`text-[10px] uppercase tracking-[0.2em] font-bold ${
+                        isDark ? "text-slate-400" : "text-slate-500"
+                      }`}
+                    >
+                      {card.label}
+                    </p>
+                    <h2
+                      className={`mt-2 font-mono font-black tabular-nums truncate ${
+                        card.isCompactValue ? "text-lg sm:text-xl pt-1" : "text-2xl sm:text-3xl"
+                      } ${
+                        card.valueColor ||
+                        (isDark ? "text-slate-50" : "text-slate-900")
+                      }`}
+                    >
+                      {card.value}
+                    </h2>
+                    <div
+                      className={`mt-3.5 flex items-center gap-2 text-[11px] font-semibold ${card.footerColor}`}
+                    >
+                      {card.dotColor && (
+                        <span
+                          className={`h-1.5 w-1.5 rounded-full ${card.dotColor}`}
+                        />
+                      )}
+                      <span className="truncate">{card.footer}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Card 2 */}
-              <div className="relative overflow-hidden rounded-[28px] border border-border-subtle bg-bg-surface text-text-primary p-5 backdrop-blur-md transition-all duration-300 shadow-[0_12px_30px_rgba(15,23,42,0.22)]">
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-primary to-brand-primary-hover" />
-                <div className="relative">
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-brand-primary/25 bg-brand-primary/10 text-lg shadow-[0_0_18px_rgba(99,102,241,0.18)]">
-                      📈
-                    </div>
-                    <span className="rounded-full border border-brand-primary/25 bg-brand-primary/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-brand-primary">
-                      Audit
-                    </span>
-                  </div>
-
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-text-muted font-bold">
-                    Logged Swaps
-                  </p>
-                  <h2 className="mt-3 text-3xl font-black font-mono text-text-primary transition-colors">
-                    {txsLoading ? "..." : transactions.length}
-                  </h2>
-                  <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-brand-primary font-mono">
-                    <span className="h-2 w-2 rounded-full bg-brand-primary" />
-                    <span>Complete Auditor Log</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 3 */}
-              <div className="relative overflow-hidden rounded-[28px] border border-border-subtle bg-bg-surface text-text-primary p-5 backdrop-blur-md transition-all duration-300 shadow-[0_12px_30px_rgba(15,23,42,0.22)]">
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-500 to-brand-primary" />
-                <div className="relative">
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-lg shadow-[0_0_18px_rgba(16,185,129,0.16)]">
-                      ⛓️
-                    </div>
-                    <span className="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-emerald-500">
-                      Verified
-                    </span>
-                  </div>
-
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-text-muted font-bold">
-                    Latest Tx status
-                  </p>
-                  <h2 className="mt-3 truncate text-xl font-bold font-mono text-text-primary transition-colors">
-                    {transactions.length > 0
-                      ? transactions[0].txHash.substring(0, 14) + "..."
-                      : "No Swaps"}
-                  </h2>
-                  <div className="mt-4 flex items-center gap-2 text-[10px] font-bold text-emerald-500">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                    <span>Verified Block Index</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 4 */}
-              <div className="relative overflow-hidden rounded-[28px] border border-border-subtle bg-bg-surface text-text-primary p-5 backdrop-blur-md transition-all duration-300 shadow-[0_12px_30px_rgba(15,23,42,0.22)]">
-                <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-amber-400 to-emerald-500" />
-                <div className="relative">
-                  <div className="mb-5 flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-400/25 bg-amber-400/10 text-lg shadow-[0_0_18px_rgba(251,191,36,0.16)]">
-                      🛰️
-                    </div>
-                    <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-amber-400">
-                      Sync
-                    </span>
-                  </div>
-
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-text-muted font-bold">
-                    Oracle Sync State
-                  </p>
-                  <h2 className="mt-3 text-3xl font-black font-mono text-emerald-500 transition-colors">
-                    100%
-                  </h2>
-                  <div className="mt-4 text-[10px] text-text-muted">
-                    Sync: simulated LP oracle
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
 
             {activeTab === "tokens" && (
@@ -788,17 +921,18 @@ export default function AdminDashboard() {
 
             {/* MAIN BODY AREA */}
             <AnimatePresence mode="wait">
-
               {activeTab === "transactions" && (
                 <motion.div
                   key="transactions"
-                  initial={{ opacity: 0, y: 15 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -15 }}
-                  className={`border rounded-[32px] p-6 lg:p-8 backdrop-blur-xl transition-all duration-300 ${theme === "dark"
-                      ? "bg-[#0a0a0c]/60 border-white/5 text-white"
-                      : "bg-white border-slate-200 shadow-xl text-slate-900"
-                    }`}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.25 }}
+                  className={`border rounded-3xl p-4 sm:p-6 lg:p-8 backdrop-blur-xl transition-all duration-300 ${
+                    isDark
+                      ? "bg-[#090E1A]/85 border-slate-800/90 text-slate-50 shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+                      : "bg-white border-slate-200 shadow-xl shadow-slate-200/50 text-slate-900"
+                  }`}
                 >
                   <SwapStatusFunctions
                     theme={theme}
@@ -809,72 +943,117 @@ export default function AdminDashboard() {
                     setFullPageLoader={setFullPageLoader}
                   />
 
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                     <div>
                       <h2
-                        className={`text-2xl font-black transition-colors ${theme === "dark" ? "text-white" : "text-slate-900"
-                          }`}
+                        className={`text-xl sm:text-2xl font-black tracking-tight ${
+                          isDark ? "text-slate-50" : "text-slate-900"
+                        }`}
                       >
-                        Swap Auditor & logs
+                        Swap Auditor & Logs
                       </h2>
                       <p
-                        className={`text-xs mt-1 transition-colors ${theme === "dark" ? "text-slate-500" : "text-slate-500"
-                          }`}
+                        className={`text-xs mt-1 ${
+                          isDark ? "text-slate-400" : "text-slate-500"
+                        }`}
                       >
                         Real-time audit log of user swap routes and verified
                         transaction hashes.
                       </p>
                     </div>
 
-                    <div className="relative max-w-xs w-full">
+                    <div className="relative sm:max-w-xs w-full">
                       <input
                         type="text"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className={`w-full border px-4 py-2.5 pl-10 rounded-2xl text-xs focus:outline-none transition-all ${theme === "dark"
-                            ? "bg-slate-950/80 border-white/10 focus:border-brand-primary/30 text-white placeholder-slate-600"
-                            : "bg-slate-50 border-slate-200 focus:border-brand-primary/30 text-slate-900 placeholder-slate-400"
-                          }`}
+                        aria-label="Search transactions by user, asset, or hash"
+                        className={`w-full border px-4 py-2.5 pl-10 rounded-xl text-xs font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/50 transition-all ${
+                          isDark
+                            ? "bg-[#060B16] border-slate-700/80 focus:border-sky-400 text-slate-100 placeholder:text-slate-500"
+                            : "bg-slate-50 border-slate-300 focus:border-sky-500 focus:bg-white text-slate-900 placeholder:text-slate-400"
+                        }`}
                         placeholder="Search by User, Asset, or Hash..."
                       />
-                      <div className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none">
-                        🔍
-                      </div>
+                      <svg
+                        className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                      </svg>
                     </div>
                   </div>
 
                   {txsLoading ? (
-                    <div className="text-center py-12 text-slate-500 font-mono text-xs uppercase tracking-wider">
-                      Loading auditing indexes...
+                    <div
+                      className={`flex flex-col items-center justify-center gap-3 py-14 rounded-2xl border border-dashed font-mono text-xs uppercase tracking-wider ${
+                        isDark
+                          ? "border-slate-800 bg-[#060B16]/50 text-slate-400"
+                          : "border-slate-200 bg-slate-50 text-slate-500"
+                      }`}
+                    >
+                      <div className="h-5 w-5 border-2 border-sky-400/30 border-t-sky-400 rounded-full animate-spin" />
+                      <span>Loading auditing indexes...</span>
                     </div>
                   ) : (
-                    <div className="flex flex-col gap-10">
+                    <div className="flex flex-col gap-8">
                       <div>
-                        <h3
-                          className={`text-sm font-black uppercase tracking-wider mb-4 flex items-center gap-2 ${theme === "dark" ? "text-white" : "text-slate-900"
+                        <div className="flex items-center justify-between mb-3">
+                          <h3
+                            className={`text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2 ${
+                              isDark ? "text-slate-100" : "text-slate-900"
                             }`}
-                        >
-                          <span className="text-brand-primary">USDT</span>
-                          <span className="text-slate-500">→</span>
-                          <span className="text-brand-primary">ToknixSWP</span>
-                        </h3>
+                          >
+                            <span className="text-[#00D4FF]">USDT</span>
+                            <span className="text-slate-500">→</span>
+                            <span className="text-[#00D4FF]">ToknixSWP</span>
+                          </h3>
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold font-mono tabular-nums border ${
+                              isDark
+                                ? "bg-sky-500/10 border-sky-400/25 text-sky-300"
+                                : "bg-sky-50 border-sky-200 text-sky-700"
+                            }`}
+                          >
+                            {usdtToToknixTxs.length} swaps
+                          </span>
+                        </div>
                         {renderTxTable(
-                          filteredTxs.filter((tx) => tx.tokenIn === "USDT"),
+                          usdtToToknixTxs,
                           "No USDT→ToknixSWP swaps found in the logs.",
                         )}
                       </div>
 
                       <div>
-                        <h3
-                          className={`text-sm font-black uppercase tracking-wider mb-4 flex items-center gap-2 ${theme === "dark" ? "text-white" : "text-slate-900"
+                        <div className="flex items-center justify-between mb-3">
+                          <h3
+                            className={`text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2 ${
+                              isDark ? "text-slate-100" : "text-slate-900"
                             }`}
-                        >
-                          <span className="text-brand-primary">ToknixSWP</span>
-                          <span className="text-slate-500">→</span>
-                          <span className="text-brand-primary">USDT</span>
-                        </h3>
+                          >
+                            <span className="text-[#00D4FF]">ToknixSWP</span>
+                            <span className="text-slate-500">→</span>
+                            <span className="text-[#00D4FF]">USDT</span>
+                          </h3>
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold font-mono tabular-nums border ${
+                              isDark
+                                ? "bg-sky-500/10 border-sky-400/25 text-sky-300"
+                                : "bg-sky-50 border-sky-200 text-sky-700"
+                            }`}
+                          >
+                            {toknixToUsdtTxs.length} swaps
+                          </span>
+                        </div>
                         {renderTxTable(
-                          filteredTxs.filter((tx) => tx.tokenIn === "ToknixSWP"),
+                          toknixToUsdtTxs,
                           "No ToknixSWP→USDT swaps found in the logs.",
                         )}
                       </div>
@@ -889,4 +1068,3 @@ export default function AdminDashboard() {
     </>
   );
 }
-
