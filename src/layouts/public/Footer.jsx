@@ -26,7 +26,7 @@ export default function Footer() {
         {/* LEFT BRAND PANEL MODULE */}
         <div className="lg:col-span-2 flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <span className=" rounded-full "><img className="w-20" src="/brand/toknix-logo.jpg" alt="TOKNIX logo" /></span>
+            <span className=" rounded-full "><img className="w-20" src="/brand/toknix-logo.png" alt="TOKNIX logo" /></span>
             <h3 className="text-xl md:text-2xl font-black tracking-widest bg-gradient-to-r from-brand-primary via-brand-muted to-brand-subtle bg-clip-text text-transparent uppercase font-mono">
               Bitfly Network
             </h3>

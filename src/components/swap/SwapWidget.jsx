@@ -317,7 +317,7 @@ export default function SwapWidget() {
           <div className="swap-mobile-heading">
             <div className="swap-mobile-brand">
               <span className="swap-mobile-logo-frame">
-                <img src="/brand/toknix-logo.jpg" alt="TOKNIX" />
+                <img src="/brand/toknix-logo.png" alt="TOKNIX" />
               </span>
               <span>Toknix</span>
             </div>

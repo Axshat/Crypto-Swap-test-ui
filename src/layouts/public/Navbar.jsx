@@ -33,7 +33,7 @@ export default function Navbar() {
         {/* LOGO */}
         <Link to="/" className="flex items-center gap-2.5 group">
           {/* <span className="brand-logo-frame group-hover:scale-105 transition-transform duration-300"> */}
-            <img className="brand-logo h-15 w-15" src="/brand/toknix-logo.jpg" alt="TOKNIX" />
+            <img className="brand-logo h-15 w-15" src="/brand/toknix-logo.png" alt="TOKNIX" />
           {/* </span> */}
           <span className="brand-wordmark brand-wordmark-desktop">Toknix</span>
           <span className="brand-wordmark brand-wordmark-mobile">TOKNIX</span>
